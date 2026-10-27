@@ -262,6 +262,141 @@ def check_triplet_on_random_articles(
     }
 
 
+def evaluate_triplets_on_articles_batch(
+    triplets: List[Union[Dict[str, str], List[str], Tuple[str, ...], str]],
+    articles_df: pd.DataFrame,
+    x: int = 10000,
+    threshold: float = 0.5,
+    model: Optional[SentenceTransformer] = None,
+    window_size: int = 1,
+    step: int = 1,
+    batch_size: int = 256,
+    article_chunk_size: int = 2500,
+    random_state: Optional[int] = DEFAULT_RANDOM_SEED,
+    print_summary: bool = True,
+) -> List[Dict[str, Any]]:
+    """
+    High-throughput, memory-safe batched semantic evaluation of multiple triplets across articles.
+    Streams articles in manageable chunks (default 2500 articles per chunk) to keep RAM usage
+    minimal (< 500 MB) and avoid Out-Of-Memory (OOM) kills on large datasets (e.g. 100k+ articles).
+
+    Returns:
+        list of dicts matching evaluate_triplets_on_articles format:
+            [{'triplet': ..., 'triplet_str': ..., 'checked_articles': ..., 'found_articles': ..., 'matches': [...]}, ...]
+    """
+    if model is None:
+        model = get_embedding_model()
+
+    if not triplets:
+        return []
+
+    n_samples = min(x, len(articles_df))
+    sampled_df = articles_df.sample(n=n_samples, random_state=random_state)
+
+    triplet_strings = [triplet_to_string(t) for t in triplets]
+    # Pre-encode target triplets once: shape (num_triplets, embed_dim)
+    triplet_embeddings = model.encode(
+        triplet_strings,
+        convert_to_numpy=True,
+        normalize_embeddings=True,
+    )
+
+    all_matches: List[List[Dict[str, Any]]] = [[] for _ in triplets]
+    total_valid_articles = 0
+
+    # Stream articles in chunks to prevent memory explosion
+    num_chunks = int(np.ceil(n_samples / article_chunk_size))
+    for chunk_idx in range(num_chunks):
+        start_row = chunk_idx * article_chunk_size
+        end_row = min(start_row + article_chunk_size, n_samples)
+        chunk_slice = sampled_df.iloc[start_row:end_row]
+
+        chunk_sentences: List[str] = []
+        # (row_index, headline, date, start_idx, end_idx)
+        article_spans: List[Tuple[Any, Any, Any, int, int]] = []
+
+        for idx, row in chunk_slice.iterrows():
+            article_text = row.get("Article")
+            if not isinstance(article_text, str) or not article_text.strip():
+                continue
+
+            windows = chunk_text_into_sliding_windows(article_text, window_size=window_size, step=step)
+            if not windows:
+                continue
+
+            s_idx = len(chunk_sentences)
+            chunk_sentences.extend(windows)
+            e_idx = len(chunk_sentences)
+            article_spans.append((idx, row.get("Headline", "N/A"), row.get("Date", "N/A"), s_idx, e_idx))
+
+        if not chunk_sentences:
+            continue
+
+        total_valid_articles += len(article_spans)
+
+        # Batch encode sentences for this slice
+        chunk_embeddings = model.encode(
+            chunk_sentences,
+            batch_size=batch_size,
+            show_progress_bar=False,
+            convert_to_numpy=True,
+            normalize_embeddings=True,
+        )
+
+        # Matrix multiply: (num_triplets, len(chunk_sentences))
+        sim_matrix = np.dot(triplet_embeddings, chunk_embeddings.T)
+
+        for t_idx in range(len(triplets)):
+            t_sims = sim_matrix[t_idx]
+            for row_idx, headline, date, s_idx, e_idx in article_spans:
+                span_sims = t_sims[s_idx:e_idx]
+                max_local_idx = int(np.argmax(span_sims))
+                max_sim = float(span_sims[max_local_idx])
+
+                if max_sim >= threshold:
+                    all_matches[t_idx].append(
+                        {
+                            "article_idx": row_idx,
+                            "headline": headline,
+                            "date": date,
+                            "max_similarity": max_sim,
+                            "best_match": chunk_sentences[s_idx + max_local_idx],
+                        }
+                    )
+
+        # Free temporary allocations explicitly
+        del chunk_sentences
+        del article_spans
+        del chunk_embeddings
+        del sim_matrix
+
+    all_results: List[Dict[str, Any]] = []
+    for t_idx, (triplet, triplet_str) in enumerate(zip(triplets, triplet_strings)):
+        matches = all_matches[t_idx]
+        all_results.append(
+            {
+                "triplet": triplet,
+                "triplet_str": triplet_str,
+                "checked_articles": total_valid_articles,
+                "found_articles": len(matches),
+                "matches": matches,
+            }
+        )
+
+    if print_summary:
+        print("\n" + "=" * 80)
+        print("FINAL SUMMARY ACROSS ALL TRIPLETS")
+        print("=" * 80)
+        for res in all_results:
+            print(f"- Triplet: \"{res['triplet_str']}\" -> Found in {res['found_articles']}/{res['checked_articles']} articles")
+            for match in res["matches"][:5]:
+                print(f"               Sentence: {match['best_match']}, similarity: {match['max_similarity']:.4f}")
+            if len(res["matches"]) > 5:
+                print(f"               ... and {len(res['matches']) - 5} more matching articles.")
+
+    return all_results
+
+
 def evaluate_triplets_on_articles(
     triplets: List[Union[Dict[str, str], List[str], str]],
     articles_df: pd.DataFrame,
@@ -272,11 +407,24 @@ def evaluate_triplets_on_articles(
     random_state: Optional[int] = DEFAULT_RANDOM_SEED,
     verbose: bool = False,
     print_summary: bool = True,
+    use_batch: bool = True,
 ) -> List[Dict[str, Any]]:
     """
     Evaluates a collection of triplets against randomly sampled articles from `articles_df`.
-    Prints a formatted summary if `print_summary=True`.
+    Uses high-throughput batching by default when evaluating multiple articles.
     """
+    if use_batch and len(triplets) > 1 and x >= 10:
+        return evaluate_triplets_on_articles_batch(
+            triplets=triplets,
+            articles_df=articles_df,
+            x=x,
+            threshold=threshold,
+            model=model,
+            window_size=window_size,
+            random_state=random_state,
+            print_summary=print_summary,
+        )
+
     if model is None:
         model = get_embedding_model()
 

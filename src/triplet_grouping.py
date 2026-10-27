@@ -322,7 +322,8 @@ def get_best_triplets_per_group(
     result = group_triplets(triplets=triplets, model=model, method=method, **kwargs)
     return result["best_triplets"]
 
-def get_only_groupes_with_multiple_members(
+
+def get_groupes_with_multiple_members(
     triplets: List[Union[Dict[str, str], List[str], Tuple[str, ...], str]],
     model: Optional[SentenceTransformer] = None,
     method: str = "agglomerative",
@@ -334,6 +335,25 @@ def get_only_groupes_with_multiple_members(
     """
     result = group_triplets(triplets=triplets, model=model, method=method, **kwargs)
     return [g["best_triplet"] for g in result["groups"] if g["size"] > 1]
+
+
+# Backward compatibility alias
+get_only_groupes_with_multiple_members = get_groupes_with_multiple_members
+
+
+def get_groups_top_k_by_size(
+    triplets: List[Union[Dict[str, str], List[str], Tuple[str, ...], str]],
+    k: int = 5,
+    model: Optional[SentenceTransformer] = None,
+    method: str = "agglomerative",
+    **kwargs,
+) -> List[Dict[str, Any]]:
+    """
+    Convenience function that groups triplets and returns the top-k largest groups
+    (with their best triplet and members).
+    """
+    result = group_triplets(triplets=triplets, model=model, method=method, **kwargs)
+    return result["groups"][:k]
 
 
 def print_triplet_groups(grouping_result: Dict[str, Any], show_all_members: bool = True) -> None:
