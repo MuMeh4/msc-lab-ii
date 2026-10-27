@@ -1,0 +1,21 @@
+Cluster 0
+we (57), they (54), people (11), joly (9), ub (8), sear (7), the boj (6), constellation (4), place (4), the class (4), 
+
+Cluster 1
+the bank (16), investor (10), bank (7), a deal (5), the market (5), whose bank (5), borrower (4), loan (4), the central bank (4), the regulator and jersey resident (4), 
+
+Cluster 2
+it (131), he (85), which (66), that (27), i (20), what (8), a decision (5), all (5), heavy loss (5), plan (5), 
+
+Cluster 3
+analyst (12), rakoff (7), reporter (7), the sec (7), a spokesman (4), executive (4), posner (4), lawyer (3), official (3), the judge (3), 
+
+Cluster 4
+million (17), billion (14), percent (7), one (6), cent (4), 200 000 barrel (3), a number (3), bonus (3), capacity (3), earning (3), 
+
+Cluster 5
+the deal (8), customer (7), regulator (7), the commission (7), the machine (6), the battery (5), the union (5), an agreement (4), management (4), the contract (4), 
+
+Cluster 6
+the company (37), share (8), best buy (6), the plane (6), airline (5), company (5), shareholder (5), the firm (5), biosite (4), insider trading (4), 
+

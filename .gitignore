@@ -1,0 +1,9 @@
+.vscode
+.venv
+.relatio.venv
+
+data
+lib
+**/__pycache__
+
+.env

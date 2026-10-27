@@ -1,0 +1,155 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 1600px;
+                 height: 1000px;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#97c2fc", "id": "analyst", "label": "analyst", "shape": "dot", "value": 17}, {"color": "#97c2fc", "id": "the deal", "label": "the deal", "shape": "dot", "value": 21}, {"color": "#97c2fc", "id": "we", "label": "we", "shape": "dot", "value": 43}, {"color": "#97c2fc", "id": "it", "label": "it", "shape": "dot", "value": 60}, {"color": "#97c2fc", "id": "the company", "label": "the company", "shape": "dot", "value": 31}, {"color": "#97c2fc", "id": "million", "label": "million", "shape": "dot", "value": 13}, {"color": "#97c2fc", "id": "the bank", "label": "the bank", "shape": "dot", "value": 15}]);
+                  edges = new vis.DataSet([{"arrows": "to", "from": "analyst", "hidden": false, "label": "tell", "to": "analyst", "value": 7}, {"arrows": "to", "from": "analyst", "hidden": false, "label": "tell", "to": "the deal", "value": 5}, {"arrows": "to", "from": "analyst", "hidden": false, "label": "have", "to": "it", "value": 4}, {"arrows": "to", "from": "analyst", "hidden": false, "label": "step", "to": "it", "value": 2}, {"arrows": "to", "from": "analyst", "hidden": false, "label": "signal", "to": "it", "value": 2}, {"arrows": "to", "from": "analyst", "hidden": false, "label": "welcome", "to": "it", "value": 2}, {"arrows": "to", "from": "analyst", "hidden": false, "label": "note", "to": "it", "value": 2}, {"arrows": "to", "from": "analyst", "hidden": false, "label": "call", "to": "it", "value": 2}, {"arrows": "to", "from": "analyst", "hidden": false, "label": "tell", "to": "the bank", "value": 2}, {"arrows": "to", "from": "analyst", "hidden": false, "label": "launch", "to": "the bank", "value": 2}, {"arrows": "to", "from": "analyst", "hidden": false, "label": "break", "to": "we", "value": 2}, {"arrows": "to", "from": "the deal", "hidden": false, "label": "have", "to": "it", "value": 4}, {"arrows": "to", "from": "the deal", "hidden": false, "label": "reverse", "to": "it", "value": 2}, {"arrows": "to", "from": "the deal", "hidden": false, "label": "raise", "to": "it", "value": 2}, {"arrows": "to", "from": "the deal", "hidden": false, "label": "stop", "to": "it", "value": 2}, {"arrows": "to", "from": "the deal", "hidden": false, "label": "own", "to": "the company", "value": 3}, {"arrows": "to", "from": "the deal", "hidden": false, "label": "include", "to": "the deal", "value": 2}, {"arrows": "to", "from": "the deal", "hidden": false, "label": "allege", "to": "we", "value": 2}, {"arrows": "to", "from": "the deal", "hidden": false, "label": "emit", "to": "we", "value": 2}, {"arrows": "to", "from": "the deal", "hidden": false, "label": "clean", "to": "we", "value": 2}, {"arrows": "to", "from": "the deal", "hidden": false, "label": "uphold", "to": "analyst", "value": 2}, {"arrows": "to", "from": "we", "hidden": false, "label": "do", "to": "it", "value": 5}, {"arrows": "to", "from": "we", "hidden": false, "label": "give", "to": "it", "value": 3}, {"arrows": "to", "from": "we", "hidden": false, "label": "have", "to": "it", "value": 3}, {"arrows": "to", "from": "we", "hidden": false, "label": "bear", "to": "it", "value": 3}, {"arrows": "to", "from": "we", "hidden": false, "label": "make", "to": "it", "value": 2}, {"arrows": "to", "from": "we", "hidden": false, "label": "need", "to": "it", "value": 2}, {"arrows": "to", "from": "we", "hidden": false, "label": "reduce", "to": "it", "value": 2}, {"arrows": "to", "from": "we", "hidden": false, "label": "provide", "to": "it", "value": 2}, {"arrows": "to", "from": "we", "hidden": false, "label": "see", "to": "it", "value": 2}, {"arrows": "to", "from": "we", "hidden": false, "label": "have", "to": "million", "value": 4}, {"arrows": "to", "from": "we", "hidden": false, "label": "give", "to": "million", "value": 2}, {"arrows": "to", "from": "we", "hidden": false, "label": "own", "to": "million", "value": 2}, {"arrows": "to", "from": "we", "hidden": false, "label": "post", "to": "million", "value": 2}, {"arrows": "to", "from": "we", "hidden": false, "label": "have", "to": "the bank", "value": 3}, {"arrows": "to", "from": "we", "hidden": false, "label": "streamline", "to": "the bank", "value": 2}, {"arrows": "to", "from": "we", "hidden": false, "label": "tell", "to": "analyst", "value": 3}, {"arrows": "to", "from": "we", "hidden": false, "label": "grow", "to": "analyst", "value": 2}, {"arrows": "to", "from": "we", "hidden": false, "label": "keep", "to": "the company", "value": 2}, {"arrows": "to", "from": "we", "hidden": false, "label": "do", "to": "the deal", "value": 2}, {"arrows": "to", "from": "we", "hidden": false, "label": "follow", "to": "the deal", "value": 2}, {"arrows": "to", "from": "we", "hidden": false, "label": "complete", "to": "the deal", "value": 2}, {"arrows": "to", "from": "we", "hidden": false, "label": "take", "to": "we", "value": 2}, {"arrows": "to", "from": "we", "hidden": false, "label": "purchase", "to": "we", "value": 2}, {"arrows": "to", "from": "we", "hidden": false, "label": "reduce", "to": "we", "value": 2}, {"arrows": "to", "from": "it", "hidden": false, "label": "tell", "to": "the deal", "value": 4}, {"arrows": "to", "from": "it", "hidden": false, "label": "seek", "to": "the deal", "value": 2}, {"arrows": "to", "from": "it", "hidden": false, "label": "offer", "to": "we", "value": 4}, {"arrows": "to", "from": "it", "hidden": false, "label": "import", "to": "we", "value": 3}, {"arrows": "to", "from": "it", "hidden": false, "label": "sell", "to": "we", "value": 3}, {"arrows": "to", "from": "it", "hidden": false, "label": "include", "to": "we", "value": 2}, {"arrows": "to", "from": "it", "hidden": false, "label": "eliminate", "to": "we", "value": 2}, {"arrows": "to", "from": "it", "hidden": false, "label": "make", "to": "it", "value": 4}, {"arrows": "to", "from": "it", "hidden": false, "label": "offer", "to": "it", "value": 3}, {"arrows": "to", "from": "it", "hidden": false, "label": "post", "to": "it", "value": 3}, {"arrows": "to", "from": "it", "hidden": false, "label": "have", "to": "it", "value": 2}, {"arrows": "to", "from": "it", "hidden": false, "label": "take", "to": "it", "value": 2}, {"arrows": "to", "from": "it", "hidden": false, "label": "undermine", "to": "it", "value": 2}, {"arrows": "to", "from": "it", "hidden": false, "label": "reignite", "to": "it", "value": 2}, {"arrows": "to", "from": "it", "hidden": false, "label": "address", "to": "it", "value": 2}, {"arrows": "to", "from": "it", "hidden": false, "label": "reduce", "to": "million", "value": 2}, {"arrows": "to", "from": "it", "hidden": false, "label": "cut", "to": "million", "value": 2}, {"arrows": "to", "from": "it", "hidden": false, "label": "beat", "to": "million", "value": 2}, {"arrows": "to", "from": "it", "hidden": false, "label": "force", "to": "analyst", "value": 2}, {"arrows": "to", "from": "it", "hidden": false, "label": "tell", "to": "analyst", "value": 2}, {"arrows": "to", "from": "it", "hidden": false, "label": "hurt", "to": "the company", "value": 2}, {"arrows": "to", "from": "it", "hidden": false, "label": "sell", "to": "the company", "value": 2}, {"arrows": "to", "from": "it", "hidden": false, "label": "push", "to": "the company", "value": 2}, {"arrows": "to", "from": "it", "hidden": false, "label": "investigate", "to": "the company", "value": 2}, {"arrows": "to", "from": "it", "hidden": false, "label": "leave", "to": "the company", "value": 2}, {"arrows": "to", "from": "the company", "hidden": false, "label": "lose", "to": "million", "value": 5}, {"arrows": "to", "from": "the company", "hidden": false, "label": "make", "to": "million", "value": 2}, {"arrows": "to", "from": "the company", "hidden": false, "label": "spend", "to": "million", "value": 2}, {"arrows": "to", "from": "the company", "hidden": false, "label": "expect", "to": "it", "value": 4}, {"arrows": "to", "from": "the company", "hidden": false, "label": "have", "to": "it", "value": 3}, {"arrows": "to", "from": "the company", "hidden": false, "label": "approve", "to": "it", "value": 2}, {"arrows": "to", "from": "the company", "hidden": false, "label": "exceed", "to": "the company", "value": 3}, {"arrows": "to", "from": "the company", "hidden": false, "label": "have", "to": "the company", "value": 3}, {"arrows": "to", "from": "the company", "hidden": false, "label": "own", "to": "the company", "value": 2}, {"arrows": "to", "from": "the company", "hidden": false, "label": "operate", "to": "the company", "value": 2}, {"arrows": "to", "from": "the company", "hidden": false, "label": "have", "to": "the deal", "value": 3}, {"arrows": "to", "from": "the company", "hidden": false, "label": "open", "to": "the deal", "value": 2}, {"arrows": "to", "from": "the company", "hidden": false, "label": "need", "to": "we", "value": 2}, {"arrows": "to", "from": "the company", "hidden": false, "label": "change", "to": "we", "value": 2}, {"arrows": "to", "from": "the company", "hidden": false, "label": "put", "to": "we", "value": 2}, {"arrows": "to", "from": "the company", "hidden": false, "label": "sue", "to": "we", "value": 2}, {"arrows": "to", "from": "the company", "hidden": false, "label": "sell", "to": "we", "value": 2}, {"arrows": "to", "from": "the company", "hidden": false, "label": "assemble", "to": "we", "value": 2}, {"arrows": "to", "from": "million", "hidden": false, "label": "include", "to": "million", "value": 3}, {"arrows": "to", "from": "million", "hidden": false, "label": "experienced", "to": "we", "value": 2}, {"arrows": "to", "from": "the bank", "hidden": false, "label": "make", "to": "it", "value": 3}, {"arrows": "to", "from": "the bank", "hidden": false, "label": "tell", "to": "it", "value": 2}, {"arrows": "to", "from": "the bank", "hidden": false, "label": "buy", "to": "it", "value": 2}, {"arrows": "to", "from": "the bank", "hidden": false, "label": "replace", "to": "it", "value": 2}, {"arrows": "to", "from": "the bank", "hidden": false, "label": "have", "to": "it", "value": 2}, {"arrows": "to", "from": "the bank", "hidden": false, "label": "tell", "to": "the deal", "value": 2}, {"arrows": "to", "from": "the bank", "hidden": false, "label": "put", "to": "the deal", "value": 2}, {"arrows": "to", "from": "the bank", "hidden": false, "label": "pursue", "to": "the company", "value": 2}, {"arrows": "to", "from": "the bank", "hidden": false, "label": "spin", "to": "the company", "value": 2}, {"arrows": "to", "from": "the bank", "hidden": false, "label": "have", "to": "the bank", "value": 2}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>

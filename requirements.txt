@@ -1,0 +1,14 @@
+tqdm
+ipywidgets
+python-dotenv
+
+numpy
+pandas
+datasets
+matplotlib
+
+scikit-learn
+
+genai-sdk
+zai-sdk
+mistralai
