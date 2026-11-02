@@ -16,7 +16,7 @@ import json
 import os
 from pathlib import Path
 import sys
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 # Ensure project root is in sys.path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -34,6 +34,9 @@ from src.triplet_extraction import (
     NEWS_SYSTEM_INSTRUCTION,
     extract_text_triplets_batch,
     get_mistral_client,
+    get_deepseek_client,
+    get_gemini_client,
+    get_zai_client,
 )
 from src.triplet_grouping import group_triplets
 from src.triplet_verification import (
@@ -41,90 +44,221 @@ from src.triplet_verification import (
     get_embedding_model,
     triplet_to_string,
 )
+from src.market_correlation import (
+    generate_ticker_config_template,
+    run_market_cross_correlation_analysis,
+)
 
 
 def parse_arguments() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Triplet Extraction, Grouping, Evaluation, and Plotting Pipeline"
+        description="Triplet Extraction, Grouping, Evaluation, and Market Cross-Correlation Pipeline"
     )
-    parser.add_argument(
+
+    # Subparsers for commands
+    subparsers = parser.add_subparsers(dest="command", help="Command to execute")
+
+    # 1. Pipeline command (triplet extraction, grouping, evaluation, and plotting)
+    pipeline_parser = subparsers.add_parser(
+        "pipeline",
+        help="Run the end-to-end triplet extraction, grouping, evaluation, and plotting pipeline",
+    )
+    pipeline_parser.add_argument(
         "--num-extract",
         type=int,
         default=250,
         help="Number of articles to extract triplets from via Mistral (default: 250)",
     )
-    parser.add_argument(
+    pipeline_parser.add_argument(
         "--num-eval",
         type=int,
         default=10000,
         help="Number of articles to evaluate extracted triplets against (default: 10000)",
     )
-    parser.add_argument(
+    pipeline_parser.add_argument(
         "--top-k",
         type=int,
         default=10,
         help="Number of top triplet groups to evaluate by group size (default: 10)",
     )
-    parser.add_argument(
+    pipeline_parser.add_argument(
+        "--model-provider",
+        type=str,
+        default="mistral",
+        help="Model provider (default: mistral)",
+    )
+    pipeline_parser.add_argument(
         "--model",
         type=str,
-        default="ministral-8b-2512",
-        help="Mistral model name (default: ministral-8b-2512)",
+        default="",
+        help="Model name (default: ministral-8b-2512 for Mistral, deepseek-flash for DeepSeek, gemini-3.5-flash-lite for Gemini, glm-4.7-lite for Zai)",
     )
-    parser.add_argument(
+    pipeline_parser.add_argument(
         "--threshold",
         type=float,
         default=0.50,
         help="Cosine similarity threshold for occurrence detection (default: 0.50)",
     )
-    parser.add_argument(
+    pipeline_parser.add_argument(
         "--distance-threshold",
         type=float,
         default=0.35,
         help="Distance threshold for agglomerative clustering (default: 0.35)",
     )
-    parser.add_argument(
+    pipeline_parser.add_argument(
         "--wait-time",
         type=float,
         default=0.3,
         help="Wait time between Mistral API calls in seconds (default: 0.3)",
     )
-    parser.add_argument(
+    pipeline_parser.add_argument(
         "--output-dir",
         type=str,
         default="output",
         help="Output directory for results and plots (default: output)",
     )
-    parser.add_argument(
+    pipeline_parser.add_argument(
         "--extracted-triplets-path",
         type=str,
         default=None,
         help="Path to save or load extracted triplets (default: <output-dir>/news_triplets_<num-extract>.json)",
     )
-    parser.add_argument(
+    pipeline_parser.add_argument(
         "--force-extract",
         action="store_true",
         help="Force re-extraction of triplets even if extracted JSON already exists",
     )
-    parser.add_argument(
+    pipeline_parser.add_argument(
         "--batch-size",
         type=int,
         default=256,
         help="Batch size for sentence embedding encoding (default: 256)",
     )
-    parser.add_argument(
+    pipeline_parser.add_argument(
         "--article-chunk-size",
         type=int,
         default=2500,
         help="Number of articles to stream and evaluate per chunk to stay within RAM limits (default: 2500)",
     )
-    parser.add_argument(
+    pipeline_parser.add_argument(
         "--seed",
         type=int,
         default=DEFAULT_RANDOM_SEED,
         help=f"Random seed for sampling (default: {DEFAULT_RANDOM_SEED})",
     )
+    pipeline_parser.add_argument(
+        "--entity-check",
+        action="store_true",
+        help="Require agent and patient phrase matches after semantic retrieval",
+    )
+
+    # 2. Analyze command (market alignment, stationarity ADF, and cross-correlation)
+    analyze_parser = subparsers.add_parser(
+        "analyze",
+        help="Run financial market data alignment, stationarity testing, and cross-correlation analysis",
+    )
+    analyze_parser.add_argument(
+        "--evaluated-triplets-path",
+        type=str,
+        default="output/evaluated_triplets.json",
+        help="Path to saved evaluated triplets JSON (default: output/evaluated_triplets.json)",
+    )
+    analyze_parser.add_argument(
+        "--market-files",
+        type=str,
+        nargs="*",
+        default=None,
+        help="Path(s) to local market data CSV/Parquet file(s) (optional; fallback to SPY download if omitted)",
+    )
+    analyze_parser.add_argument(
+        "--ticker",
+        type=str,
+        default="SPY",
+        help="Fallback market ticker if no files or config provided (default: SPY)",
+    )
+    analyze_parser.add_argument(
+        "--ticker-config",
+        type=str,
+        default=None,
+        help="Path to JSON file specifying 0+ tickers for each triplet group (e.g. [{'rank': 1, 'tickers': ['SPY', '^TNX']}, ...])",
+    )
+    analyze_parser.add_argument(
+        "--generate-ticker-config",
+        type=str,
+        default=None,
+        help="Path to generate a starter JSON ticker config template from evaluated triplets and exit",
+    )
+    analyze_parser.add_argument(
+        "--metrics",
+        type=str,
+        default="log_return,abs_return,log_volume_change",
+        help="Comma-separated financial metrics to analyze (e.g. log_return,abs_return,sq_return,garman_klass_vol,log_volume_change)",
+    )
+    analyze_parser.add_argument(
+        "--max-lags",
+        type=int,
+        default=5,
+        help="Maximum lag days for cross-correlation analysis in both directions (default: 5)",
+    )
+    analyze_parser.add_argument(
+        "--top-k",
+        type=int,
+        default=10,
+        help="Number of top triplet groups to analyze individually (-1 for all, default: 10)",
+    )
+    analyze_parser.add_argument(
+        "--alpha",
+        type=float,
+        default=0.05,
+        help="Significance level for ADF stationarity test and 95%% confidence intervals (default: 0.05)",
+    )
+    analyze_parser.add_argument(
+        "--output-dir",
+        type=str,
+        default="output",
+        help="Output directory for plots and summary tables (default: output)",
+    )
+    analyze_parser.add_argument(
+        "--start-date",
+        type=str,
+        default=None,
+        help="Optional start date filter (YYYY-MM-DD)",
+    )
+    analyze_parser.add_argument(
+        "--end-date",
+        type=str,
+        default=None,
+        help="Optional end date filter (YYYY-MM-DD)",
+    )
+    analyze_parser.add_argument(
+        "--individual-only",
+        action="store_true",
+        help="Analyze individual triplets only (skip aggregate analysis)",
+    )
+    analyze_parser.add_argument(
+        "--aggregate-only",
+        action="store_true",
+        help="Analyze aggregate occurrences only (skip individual triplets)",
+    )
+    analyze_parser.add_argument(
+        "--force-diff",
+        action="store_true",
+        help="Force first-differencing on triplet counts regardless of ADF test result",
+    )
+    analyze_parser.add_argument(
+        "--confirmed-only",
+        action="store_true",
+        help="Count only entity-confirmed matches from evaluated results",
+    )
+
+    # Backwards compatibility: if invoked without a subcommand, default to 'pipeline'
+    if len(sys.argv) > 1 and sys.argv[1] not in ["pipeline", "analyze", "-h", "--help"]:
+        sys.argv.insert(1, "pipeline")
+    elif len(sys.argv) == 1:
+        sys.argv.append("pipeline")
+
     return parser.parse_args()
+
 
 
 def plot_triplet_occurrences(
@@ -132,8 +266,64 @@ def plot_triplet_occurrences(
     output_dir: Path,
 ) -> List[Path]:
     """
-    Plots occurrence timelines by date for each evaluated triplet and a combined summary plot.
+    Plots semantic and entity-confirmed occurrence timelines by date.
     """
+
+    def get_match_sets(result: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+        confirmed_matches = result.get("matches", [])
+        rejected_matches = result.get("rejected_matches", [])
+        return confirmed_matches + rejected_matches, confirmed_matches
+
+    def get_monthly_counts(matches: List[Dict[str, Any]]) -> pd.Series:
+        dates = []
+        for match in matches:
+            date_value = match.get("date")
+            if date_value is not None and pd.notna(date_value):
+                dates.append(pd.to_datetime(str(date_value), utc=True))
+        if not dates:
+            return pd.Series(dtype=int)
+        return (
+            pd.Series(dates)
+            .dt.tz_localize(None)
+            .dt.to_period("M")
+            .value_counts()
+            .sort_index()
+        )
+
+    def plot_monthly_comparison(
+        axis: Any,
+        semantic_counts: pd.Series,
+        confirmed_counts: pd.Series,
+        date_format: str,
+    ) -> None:
+        months = semantic_counts.index.union(confirmed_counts.index).sort_values()
+        month_dates = pd.to_datetime([str(month) for month in months], utc=True)
+        x_values = mdates.date2num(month_dates.to_pydatetime())
+        semantic_values = [semantic_counts.get(month, 0) for month in months]
+        confirmed_values = [confirmed_counts.get(month, 0) for month in months]
+
+        axis.bar(
+            x_values - 6,
+            semantic_values,
+            width=10,
+            color="#9aa7b8",
+            alpha=0.85,
+            label="Semantic match",
+        )
+        axis.bar(
+            x_values + 6,
+            confirmed_values,
+            width=10,
+            color="#1f77b4",
+            edgecolor="#0d47a1",
+            alpha=0.9,
+            label="Entity-confirmed match",
+        )
+        axis.xaxis_date()
+        axis.xaxis.set_major_formatter(mdates.DateFormatter(date_format))
+        axis.xaxis.set_major_locator(mdates.AutoDateLocator())
+        axis.legend(fontsize=8)
+
     plots_dir = output_dir / "plots"
     plots_dir.mkdir(parents=True, exist_ok=True)
     saved_plot_paths: List[Path] = []
@@ -147,40 +337,15 @@ def plot_triplet_occurrences(
         triplet_str = res["triplet_str"]
         found_articles = res["found_articles"]
         checked_articles = res["checked_articles"]
-        matches = res["matches"]
+        semantic_matches, confirmed_matches = get_match_sets(res)
 
         fig, ax = plt.subplots(figsize=(10, 5), dpi=150)
 
-        if matches:
-            dates = []
-            for m in matches:
-                d = m.get("date")
-                if d is not None and pd.notna(d):
-                    dates.append(pd.to_datetime(d, utc=True))
-
-            if dates:
-                dates_series = pd.Series(dates)
-                monthly = dates_series.dt.tz_localize(None).dt.to_period("M").value_counts().sort_index()
-                x_vals = monthly.index.to_timestamp()
-                y_vals = monthly.values
-
-                ax.bar(
-                    x_vals,
-                    y_vals,
-                    width=25,
-                    color="#1f77b4",
-                    edgecolor="#0d47a1",
-                    alpha=0.85,
-                    label="Monthly Mentions",
-                )
-                if len(x_vals) > 1:
-                    ax.plot(x_vals, y_vals, color="#e65100", linewidth=1.8, marker="o", markersize=4)
-
-                ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y-%m"))
-                ax.xaxis.set_major_locator(mdates.AutoDateLocator())
-                plt.xticks(rotation=45, ha="right", fontsize=9)
-            else:
-                ax.text(0.5, 0.5, "No valid dates found in matches", ha="center", va="center", transform=ax.transAxes)
+        semantic_monthly = get_monthly_counts(semantic_matches)
+        confirmed_monthly = get_monthly_counts(confirmed_matches)
+        if not semantic_monthly.empty or not confirmed_monthly.empty:
+            plot_monthly_comparison(ax, semantic_monthly, confirmed_monthly, "%Y-%m")
+            plt.xticks(rotation=45, ha="right", fontsize=9)
         else:
             ax.text(
                 0.5,
@@ -196,7 +361,8 @@ def plot_triplet_occurrences(
         # Title formatting (truncate if very long)
         title_str = triplet_str if len(triplet_str) <= 75 else triplet_str[:72] + "..."
         ax.set_title(
-            f"Rank #{rank}: \"{title_str}\"\nTotal Mentions: {found_articles} / {checked_articles} articles ({found_articles / max(1, checked_articles) * 100:.2f}%)",
+            f"Rank #{rank}: \"{title_str}\"\n"
+            f"Semantic: {len(semantic_matches)} | Entity-confirmed: {found_articles} / {checked_articles} articles",
             fontsize=11,
             fontweight="bold",
             pad=12,
@@ -227,28 +393,20 @@ def plot_triplet_occurrences(
             rank = idx + 1
             triplet_str = res["triplet_str"]
             short_title = triplet_str if len(triplet_str) <= 45 else triplet_str[:42] + "..."
-            matches = res["matches"]
+            semantic_matches, confirmed_matches = get_match_sets(res)
+            semantic_monthly = get_monthly_counts(semantic_matches)
+            confirmed_monthly = get_monthly_counts(confirmed_matches)
 
-            dates = [
-                pd.to_datetime(m["date"], utc=True)
-                for m in matches
-                if m.get("date") is not None and pd.notna(m.get("date"))
-            ]
-            if dates:
-                series = pd.Series(dates)
-                monthly = series.dt.tz_localize(None).dt.to_period("M").value_counts().sort_index()
-                ax.bar(
-                    monthly.index.to_timestamp(),
-                    monthly.values,
-                    width=25,
-                    color="#2b5c8f",
-                    alpha=0.8,
-                )
-                ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
+            if not semantic_monthly.empty or not confirmed_monthly.empty:
+                plot_monthly_comparison(ax, semantic_monthly, confirmed_monthly, "%Y")
             else:
                 ax.text(0.5, 0.5, "0 occurrences", ha="center", va="center", transform=ax.transAxes, color="#888888")
 
-            ax.set_title(f"#{rank}: {short_title} ({res['found_articles']})", fontsize=9, fontweight="bold")
+            ax.set_title(
+                f"#{rank}: {short_title} (semantic: {len(semantic_matches)}, confirmed: {res['found_articles']})",
+                fontsize=9,
+                fontweight="bold",
+            )
             ax.tick_params(axis="both", labelsize=8)
             ax.grid(True, linestyle=":", alpha=0.4)
 
@@ -307,6 +465,28 @@ def save_evaluation_results(
                     "best_match": str(m["best_match"]),
                 }
             )
+            if "entity_match" in m:
+                clean_matches[-1].update(
+                    {
+                        "entity_match": bool(m["entity_match"]),
+                        "entity_reason": str(m.get("entity_reason", "")),
+                    }
+                )
+
+        clean_rejected_matches = []
+        for m in res.get("rejected_matches", []):
+            date_val = m.get("date")
+            clean_rejected_matches.append(
+                {
+                    "article_idx": int(m["article_idx"]) if hasattr(m["article_idx"], "item") else m["article_idx"],
+                    "headline": str(m.get("headline", "")),
+                    "date": date_val.isoformat() if isinstance(date_val, (pd.Timestamp, pd.Period)) else str(date_val),
+                    "max_similarity": float(m["max_similarity"]),
+                    "best_match": str(m["best_match"]),
+                    "entity_match": bool(m.get("entity_match", False)),
+                    "entity_reason": str(m.get("entity_reason", "")),
+                }
+            )
 
         triplet_obj = res["triplet"]
         triplet_clean = {
@@ -327,6 +507,8 @@ def save_evaluation_results(
             "occurrence_rate": float(res["found_articles"] / max(1, res["checked_articles"])),
             "matches": clean_matches,
         }
+        if "rejected_matches" in res:
+            record["rejected_matches"] = clean_rejected_matches
         enriched_results.append(record)
 
         summary_rows.append(
@@ -343,6 +525,8 @@ def save_evaluation_results(
                 "occurrence_rate_pct": round(res["found_articles"] / max(1, res["checked_articles"]) * 100, 2),
             }
         )
+        if "rejected_matches" in res:
+            summary_rows[-1]["entity_rejected_articles"] = len(res["rejected_matches"])
 
     # Save JSON
     with open(json_path, "w", encoding="utf-8") as f:
@@ -363,7 +547,7 @@ async def run_pipeline(args: argparse.Namespace) -> None:
     extracted_path = (
         Path(args.extracted_triplets_path)
         if args.extracted_triplets_path
-        else output_dir / f"news_triplets_{args.num_extract}.json"
+        else output_dir / f"news_triplets_{args.model_provider}_{args.num_extract}.json"
     )
 
     print("\n" + "=" * 80)
@@ -372,7 +556,10 @@ async def run_pipeline(args: argparse.Namespace) -> None:
     print(f"Extraction articles: {args.num_extract} | Model: {args.model}")
     print(f"Clustering method : Agglomerative (distance_threshold: {args.distance_threshold})")
     print(f"Top-K groups      : {args.top_k}")
-    print(f"Evaluation sample : {args.num_eval} articles (similarity threshold: {args.threshold})")
+    print(
+        f"Evaluation sample : {args.num_eval} articles "
+        f"(similarity threshold: {args.threshold}, entity check: {args.entity_check})"
+    )
     print(f"Output directory  : {output_dir}")
     print("=" * 80 + "\n")
 
@@ -394,8 +581,22 @@ async def run_pipeline(args: argparse.Namespace) -> None:
         print("Reusing existing extraction. (Use --force-extract to re-run API calls).")
         saved_triplets = load_saved_triplets(extracted_path)
     else:
-        print(f"Connecting to Mistral API (model: {args.model})...")
-        client = get_mistral_client()
+        print(f"Connecting to {args.model_provider} API (model: {args.model})...")
+        if args.model_provider.lower() == "mistral":
+            client = get_mistral_client()
+            model = args.model if args.model != "" else "ministral-8b-2512"
+        elif args.model_provider.lower() == "deepseek":
+            client = get_deepseek_client()
+            model = args.model if args.model != "" else "deepseek-flash"
+        elif args.model_provider.lower() == "gemini":
+            client = get_gemini_client()
+            model = args.model if args.model != "" else "gemini-3.5-flash-lite"
+        elif args.model_provider.lower() == "zai":
+            client = get_zai_client()
+            model = args.model if args.model != "" else "glm-4.7-lite"
+        else:
+            print(f"Error: Unsupported model provider '{args.model_provider}'. Supported providers: mistral, deepseek, gemini, zai.")
+            sys.exit(1)
         await extract_text_triplets_batch(
             client=client,
             df=news_df,
@@ -403,7 +604,7 @@ async def run_pipeline(args: argparse.Namespace) -> None:
             system_instruction=NEWS_SYSTEM_INSTRUCTION,
             num_texts=args.num_extract,
             output_path=extracted_path,
-            model=args.model,
+            model=model,
             wait_time=args.wait_time,
             random_state=args.seed,
             verbose=False,
@@ -463,6 +664,7 @@ async def run_pipeline(args: argparse.Namespace) -> None:
         article_chunk_size=args.article_chunk_size,
         random_state=args.seed,
         print_summary=True,
+        entity_check=args.entity_check,
     )
 
     # -------------------------------------------------------------------------
@@ -490,7 +692,42 @@ async def run_pipeline(args: argparse.Namespace) -> None:
 
 def main():
     args = parse_arguments()
-    asyncio.run(run_pipeline(args))
+    if args.command == "pipeline":
+        asyncio.run(run_pipeline(args))
+    elif args.command == "analyze":
+        if args.generate_ticker_config:
+            generate_ticker_config_template(
+                evaluated_triplets_path=args.evaluated_triplets_path,
+                output_path=args.generate_ticker_config,
+                default_ticker=args.ticker,
+            )
+            return
+
+        metrics_list = (
+            [m.strip() for m in args.metrics.split(",") if m.strip()]
+            if args.metrics
+            else None
+        )
+        run_market_cross_correlation_analysis(
+            evaluated_triplets_path=args.evaluated_triplets_path,
+            market_files=args.market_files,
+            ticker=args.ticker,
+            ticker_config_path=args.ticker_config,
+            metrics=metrics_list,
+            max_lags=args.max_lags,
+            top_k=args.top_k,
+            alpha=args.alpha,
+            output_dir=args.output_dir,
+            analyze_individual=not args.aggregate_only,
+            analyze_aggregate=not args.individual_only,
+            force_diff_triplet=args.force_diff,
+            start_date=args.start_date,
+            end_date=args.end_date,
+            use_confirmed_only=args.confirmed_only,
+        )
+    else:
+        print(f"Unknown command: {args.command}. Use --help for usage.")
+        sys.exit(1)
 
 
 if __name__ == "__main__":

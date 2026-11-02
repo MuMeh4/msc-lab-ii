@@ -1,0 +1,128 @@
+[
+  {
+    "rank": 1,
+    "triplet_str": "the Federal Reserve keep interest rates near zero",
+    "tickers": [
+      "SPY", "^VIX"
+    ]
+  },
+  {
+    "rank": 2,
+    "triplet_str": "Mortgage Bankers Association's seasonally adjusted mortgage applications index fall 12.6 percent to 649.7",
+    "tickers": [
+      "SPY", "^VIX"
+    ]
+  },
+  {
+    "rank": 3,
+    "triplet_str": "euro zone finance ministers agree 130 billion euro bailout for Greece",
+    "tickers": [
+      "SPY", "EURUSD=X"
+    ]
+  },
+  {
+    "rank": 4,
+    "triplet_str": "The Federal Reserve cut interest rates",
+    "tickers": [
+      "SPY", "^VIX"
+    ]
+  },
+  {
+    "rank": 5,
+    "triplet_str": "Lehman Brothers face potential bankruptcy",
+    "tickers": [
+      "SPY", "LEH", "^VIX"
+    ]
+  },
+  {
+    "rank": 6,
+    "triplet_str": "OPEC not increase supply",
+    "tickers": [
+      "SPY", "CL=F"
+    ]
+  },
+  {
+    "rank": 7,
+    "triplet_str": "same-store sales at U.S. locations rise 4 percent",
+    "tickers": [
+      "SPY"
+    ]
+  },
+  {
+    "rank": 8,
+    "triplet_str": "RadioShack report net sales of $990 million",
+    "tickers": [
+      "SPY", "RSH"
+    ]
+  },
+  {
+    "rank": 9,
+    "triplet_str": "the government take control of Fannie Mae and Freddie Mac",
+    "tickers": [
+      "SPY", "FNMA", "FMCC", "^VIX"
+    ]
+  },
+  {
+    "rank": 10,
+    "triplet_str": "Procter & Gamble forecast fourth-quarter earnings of 68 to 74 cents per share",
+    "tickers": [
+      "SPY"
+    ]
+  },
+  {
+    "rank": 11,
+    "triplet_str": "Ford Motor Co report U.S. sales down for June",
+    "tickers": [
+      "SPY", "F"
+    ]
+  },
+  {
+    "rank": 12,
+    "triplet_str": "National Association of Realtors report Pending Home Sales Index rose 1.0 percent to 96.6",
+    "tickers": []
+  },
+  {
+    "rank": 13,
+    "triplet_str": "AIG have first-quarter loss of $4.35 billion",
+    "tickers": []
+  },
+  {
+    "rank": 14,
+    "triplet_str": "JPMorgan set aside $9.7 billion for credit losses",
+    "tickers": []
+  },
+  {
+    "rank": 15,
+    "triplet_str": "Anheuser-Busch reject InBev's $65-per-share offer",
+    "tickers": []
+  },
+  {
+    "rank": 16,
+    "triplet_str": "OPEC expect world oil demand to rise 500,000 bpd in 2010",
+    "tickers": [
+      "SPY", "CL=F"
+    ]
+  },
+  {
+    "rank": 17,
+    "triplet_str": "the National Association of Realtors report existing-home sales fell 5.3 percent to 4.49 million-unit annual rate in January",
+    "tickers": []
+  },
+  {
+    "rank": 18,
+    "triplet_str": "AIG take charge of more than $4 billion",
+    "tickers": []
+  },
+  {
+    "rank": 19,
+    "triplet_str": "the People's Bank of China raise bank reserve ratio requirements",
+    "tickers": []
+  },
+  {
+    "rank": 20,
+    "triplet_str": "American Airlines and US Airways Group merge merger",
+    "tickers": [
+      "SPY", "AAL"
+    ]
+  }
+]

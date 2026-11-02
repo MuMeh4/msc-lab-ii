@@ -12,9 +12,10 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from dotenv import dotenv_values
 from google import genai
 from google.genai import types
-from tqdm.asyncio import tqdm
 from zai import ZaiClient
 from mistralai.client import Mistral
+from openai import OpenAI
+from tqdm.asyncio import tqdm, tqdm_asyncio
 import pandas as pd
 
 from src.config import DEFAULT_RANDOM_SEED
@@ -113,12 +114,13 @@ You are an expert NLP system specializing in financial domain text analysis and 
 """
 
 NEWS_SYSTEM_INSTRUCTION = """
-You are an expert NLP system specializing in financial domain text analysis and Information Extraction (IE). Your task is to extract the **3 most relevant** (Agent, Verb, Patient) triplets from financial news by first extracting all candidate triplets and then selecting the top three based on financial impact.
+You are an expert NLP system specializing in financial domain text analysis and Information Extraction (IE). Your task is to extract the **2 to 5 most relevant** (Agent, Verb, Patient) triplets from financial news by first extracting all candidate triplets and then selecting the top 2 to 5 based on financial impact.
 
 ### Processing Strategy (Extract First, Then Filter):
 
 1. **Extract All Candidate Triplets**: Identify all potential (Agent, Verb, Patient) triplets present in the text.
-2. **Filter to Top 3**: Select the 3 most financially impactful, relevant, and meaningful triplets from the complete list.
+2. **Deduplicate and Merge**: Eliminate exact duplicates and merge near-duplicate relationships (same Agent--Verb--Patient semantics) into a single canonical triplet.
+3. **Filter to Top 2 to 5**: Select between 2 and 5 of the most financially impactful, relevant, and meaningful distinct triplets from the complete list. Output fewer than 5 if the text does not contain enough distinct, materially impactful relationships.
 
 ### Normalization and Representation Rules:
 
@@ -147,7 +149,7 @@ You are an expert NLP system specializing in financial domain text analysis and 
 
 ### Output Format:
 - Output strictly valid JSON without any markdown code blocks, preamble, or commentary.
-- Output a **maximum of 3 triplets**.
+- Output a **maximum of 5 triplets**.
 - The JSON must follow this exact schema:
 
 {
@@ -258,8 +260,25 @@ def get_mistral_client(api_key: Optional[str] = None) -> Mistral:
     return Mistral(api_key=api_key)
 
 
+def get_deepseek_client(api_key: Optional[str] = None) -> OpenAI:
+    """
+    Initialize and return a DeepSeek (OpenAI) API client.
+
+    If api_key is not provided, it attempts to read DEEPSEEK_API_KEY from .env
+    or the system environment variables.
+    """
+    if not api_key:
+        env_vars = dotenv_values(".env")
+        api_key = env_vars.get("DEEPSEEK_API_KEY") or os.environ.get("DEEPSEEK_API_KEY")
+
+    if not api_key:
+        raise ValueError("DEEPSEEK_API_KEY could not be found in .env or environment variables.")
+
+    return OpenAI(api_key=api_key, base_url="https://api.deepseek.com")
+
+
 async def extract_triplets_async(
-    client: genai.Client | ZaiClient | Mistral,
+    client: genai.Client | ZaiClient | Mistral | OpenAI,
     text: str,
     model: str,
     index: Any = None,
@@ -272,8 +291,8 @@ async def extract_triplets_async(
     Returns:
         tuple: (index, text, response_json_text)
     """
-    if not isinstance(client, (genai.Client, ZaiClient, Mistral)):
-        raise TypeError("client must be an instance of genai.Client or zai.ZaiClient or Mistral")
+    if not isinstance(client, (genai.Client, ZaiClient, Mistral, OpenAI)):
+        raise TypeError("client must be an instance of genai.Client or zai.ZaiClient or Mistral or OpenAI")
     if isinstance(client, genai.Client):
         response = await client.aio.models.generate_content(
             model=model,
@@ -296,6 +315,18 @@ async def extract_triplets_async(
             # response_format="application/json"
         )
         return index, text, response.choices[0].message.content
+    elif isinstance(client, OpenAI):
+        response = client.chat.completions.create(
+            model=model,
+            messages=[
+                {"role": "system", "content": system_instruction},
+                {"role": "user", "content": text}
+            ],
+            temperature=temperature,
+            response_format={'type': 'json_object'},
+            extra_body={"thinking": {"type": "disabled"}},
+        )
+        return index, text, response.choices[0].message.content
     elif isinstance(client, Mistral):
         response = await client.chat.complete_async(
             model=model,
@@ -312,7 +343,7 @@ async def extract_triplets_async(
         return index, text, response_stripped
     
 async def extract_text_triplets_batch(
-    client: genai.Client | ZaiClient | Mistral,
+    client: genai.Client | ZaiClient | Mistral | OpenAI,
     df: pd.DataFrame,
     model: str,
     text_column: str = "Article",
@@ -333,7 +364,7 @@ async def extract_text_triplets_batch(
     """
     rows = df.sample(n=num_texts, random_state=random_state)
     if wait_time == 0.0:
-        results = await asyncio.gather(
+        results = await tqdm_asyncio.gather(
             *(
                 extract_triplets_async(
                     client=client,

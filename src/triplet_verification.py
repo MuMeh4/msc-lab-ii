@@ -20,6 +20,13 @@ from tqdm import tqdm
 from src.config import DEFAULT_RANDOM_SEED
 
 
+DEFAULT_ENTITY_ALIASES: Dict[str, List[str]] = {
+    "the federal reserve": ["the fed", "fed"],
+    "federal reserve": ["the fed", "fed"],
+    "european central bank": ["ecb", "the ecb"],
+}
+
+
 def ensure_nltk_resources() -> None:
     """Ensure required NLTK sentence tokenization models are downloaded."""
     for resource in ["punkt_tab", "punkt"]:
@@ -56,6 +63,84 @@ def triplet_to_string(triplet: Union[Dict[str, str], List[str], Tuple[str, ...],
         return triplet.strip()
     else:
         raise ValueError(f"Unsupported triplet format: {triplet}")
+
+
+def _normalize_entity_text(value: str) -> str:
+    """Normalize text for case-insensitive entity phrase matching."""
+    normalized = value.casefold().replace("’", "'")
+    normalized = re.sub(r"['’]s\b", "", normalized)
+    normalized = re.sub(r"[^\w\s]", " ", normalized)
+    return re.sub(r"\s+", " ", normalized).strip()
+
+
+def check_triplet_entities(
+    triplet: Union[Dict[str, str], List[str], Tuple[str, ...], str],
+    text: str,
+    aliases: Optional[Dict[str, List[str]]] = None,
+) -> Dict[str, Any]:
+    """
+    Check whether the triplet's agent and patient phrases occur in candidate text.
+
+    Aliases are keyed by the canonical agent or patient phrase and may contain
+    alternative spellings or abbreviations. The verb is intentionally excluded:
+    semantic matching remains responsible for validating the action.
+    """
+    if not isinstance(text, str):
+        text = ""
+
+    if isinstance(triplet, dict):
+        agent = str(triplet.get("agent", ""))
+        patient = str(triplet.get("patient", ""))
+    elif isinstance(triplet, (list, tuple)) and len(triplet) >= 3:
+        agent = str(triplet[0])
+        patient = str(triplet[2])
+    else:
+        # Raw strings do not expose reliable agent/patient boundaries.
+        return {
+            "entity_match": False,
+            "agent_match": False,
+            "patient_match": False,
+            "matched_agent": None,
+            "matched_patient": None,
+            "entity_reason": "Entity validation requires structured triplets.",
+        }
+
+    normalized_text = _normalize_entity_text(text)
+    alias_map = {**DEFAULT_ENTITY_ALIASES, **(aliases or {})}
+
+    def find_phrase(value: str) -> Tuple[bool, Optional[str]]:
+        candidates = [value]
+        for key, values in alias_map.items():
+            if _normalize_entity_text(key) == _normalize_entity_text(value):
+                candidates.extend(values)
+        for candidate in candidates:
+            normalized_candidate = _normalize_entity_text(str(candidate))
+            if normalized_candidate and re.search(
+                rf"(?<!\w){re.escape(normalized_candidate)}(?!\w)", normalized_text
+            ):
+                return True, str(candidate)
+        return False, None
+
+    agent_match, matched_agent = find_phrase(agent)
+    patient_match, matched_patient = find_phrase(patient)
+    entity_match = agent_match and patient_match
+    if entity_match:
+        reason = "Agent and patient phrases matched."
+    elif not agent_match and not patient_match:
+        reason = "Neither agent nor patient matched."
+    elif not agent_match:
+        reason = "Agent did not match."
+    else:
+        reason = "Patient did not match."
+
+    return {
+        "entity_match": entity_match,
+        "agent_match": agent_match,
+        "patient_match": patient_match,
+        "matched_agent": matched_agent,
+        "matched_patient": matched_patient,
+        "entity_reason": reason,
+    }
 
 
 def chunk_text_into_sliding_windows(text: str, window_size: int = 2, step: int = 1) -> List[str]:
@@ -98,6 +183,8 @@ def check_triplet_in_text(
     window_size: int = 2,
     step: int = 1,
     top_k: int = 3,
+    entity_check: bool = False,
+    aliases: Optional[Dict[str, List[str]]] = None,
 ) -> Dict[str, Any]:
     """
     Checks whether a given triplet is semantically present in the target text using
@@ -119,6 +206,9 @@ def check_triplet_in_text(
             "triplet": triplet,
             "triplet_phrase": triplet_phrase,
             "found": False,
+            "semantic_match": False,
+            "entity_check_enabled": entity_check,
+            **check_triplet_entities(triplet, "", aliases=aliases),
             "threshold": threshold,
             "max_similarity": 0.0,
             "best_match": None,
@@ -140,12 +230,21 @@ def check_triplet_in_text(
     ]
 
     max_sim = float(similarities[ranked_indices[0]])
-    is_present = bool(max_sim >= threshold)
+    semantic_match = bool(max_sim >= threshold)
+    entity_result = check_triplet_entities(
+        triplet,
+        chunks[ranked_indices[0]],
+        aliases=aliases,
+    )
+    is_present = semantic_match and (not entity_check or entity_result["entity_match"])
 
     return {
         "triplet": triplet,
         "triplet_phrase": triplet_phrase,
         "found": is_present,
+        "semantic_match": semantic_match,
+        "entity_check_enabled": entity_check,
+        **entity_result,
         "threshold": threshold,
         "max_similarity": max_sim,
         "best_match": chunks[ranked_indices[0]],
@@ -194,6 +293,8 @@ def check_triplet_on_random_articles(
     window_size: int = 1,
     random_state: Optional[int] = DEFAULT_RANDOM_SEED,
     verbose: bool = True,
+    entity_check: bool = False,
+    aliases: Optional[Dict[str, List[str]]] = None,
 ) -> Dict[str, Any]:
     """
     Checks semantic presence of a given triplet in a random sample of `x` articles from `articles_df`.
@@ -212,6 +313,7 @@ def check_triplet_on_random_articles(
 
     found_articles = 0
     matches = []
+    rejected_matches = []
 
     for idx, row in sampled_df.iterrows():
         article_text = row.get("Article")
@@ -225,21 +327,29 @@ def check_triplet_on_random_articles(
             threshold=threshold,
             window_size=window_size,
             top_k=5,
+            entity_check=entity_check,
+            aliases=aliases,
         )
 
         if res["found"]:
             found_articles += 1
             headline = row.get("Headline", "N/A")
             date = row.get("Date", "N/A")
-            matches.append(
-                {
-                    "article_idx": idx,
-                    "headline": headline,
-                    "date": date,
-                    "max_similarity": res["max_similarity"],
-                    "best_match": res["best_match"],
-                }
-            )
+            match = {
+                "article_idx": idx,
+                "headline": headline,
+                "date": date,
+                "max_similarity": res["max_similarity"],
+                "best_match": res["best_match"],
+            }
+            if entity_check:
+                match.update(
+                    {
+                        "entity_match": res["entity_match"],
+                        "entity_reason": res["entity_reason"],
+                    }
+                )
+            matches.append(match)
             if verbose:
                 print(f"\n[Article #{idx}] {date} | Headline: {headline}")
                 print(f"  Max similarity: {res['max_similarity']:.4f}")
@@ -248,18 +358,33 @@ def check_triplet_on_random_articles(
                 for match in res["top_matches"][1:]:
                     if match["similarity"] >= threshold:
                         print(f"  Additional match ({match['similarity']:.4f}): \"{match['chunk']}\"")
+        elif entity_check and res["semantic_match"]:
+            rejected_matches.append(
+                {
+                    "article_idx": idx,
+                    "headline": row.get("Headline", "N/A"),
+                    "date": row.get("Date", "N/A"),
+                    "max_similarity": res["max_similarity"],
+                    "best_match": res["best_match"],
+                    "entity_match": res["entity_match"],
+                    "entity_reason": res["entity_reason"],
+                }
+            )
 
     if verbose:
         print("\n" + "-" * 80)
         print(f"Finished scan. Found triplet in {found_articles} of {n_samples} checked articles.")
 
-    return {
+    result = {
         "triplet": triplet,
         "triplet_str": triplet_str,
         "checked_articles": n_samples,
         "found_articles": found_articles,
         "matches": matches,
     }
+    if entity_check:
+        result["rejected_matches"] = rejected_matches
+    return result
 
 
 def evaluate_triplets_on_articles_batch(
@@ -271,13 +396,15 @@ def evaluate_triplets_on_articles_batch(
     window_size: int = 1,
     step: int = 1,
     batch_size: int = 256,
-    article_chunk_size: int = 2500,
+    article_chunk_size: int = 25000,
     random_state: Optional[int] = DEFAULT_RANDOM_SEED,
     print_summary: bool = True,
+    entity_check: bool = False,
+    aliases: Optional[Dict[str, List[str]]] = None,
 ) -> List[Dict[str, Any]]:
     """
     High-throughput, memory-safe batched semantic evaluation of multiple triplets across articles.
-    Streams articles in manageable chunks (default 2500 articles per chunk) to keep RAM usage
+    Streams articles in manageable chunks (default 25000 articles per chunk) to keep RAM usage
     minimal (< 500 MB) and avoid Out-Of-Memory (OOM) kills on large datasets (e.g. 100k+ articles).
 
     Returns:
@@ -302,11 +429,12 @@ def evaluate_triplets_on_articles_batch(
     )
 
     all_matches: List[List[Dict[str, Any]]] = [[] for _ in triplets]
+    all_rejected_matches: List[List[Dict[str, Any]]] = [[] for _ in triplets]
     total_valid_articles = 0
 
     # Stream articles in chunks to prevent memory explosion
     num_chunks = int(np.ceil(n_samples / article_chunk_size))
-    for chunk_idx in range(num_chunks):
+    for chunk_idx in tqdm(range(num_chunks), desc="Processing article chunks"):
         start_row = chunk_idx * article_chunk_size
         end_row = min(start_row + article_chunk_size, n_samples)
         chunk_slice = sampled_df.iloc[start_row:end_row]
@@ -338,7 +466,7 @@ def evaluate_triplets_on_articles_batch(
         chunk_embeddings = model.encode(
             chunk_sentences,
             batch_size=batch_size,
-            show_progress_bar=False,
+            show_progress_bar=True,
             convert_to_numpy=True,
             normalize_embeddings=True,
         )
@@ -354,15 +482,30 @@ def evaluate_triplets_on_articles_batch(
                 max_sim = float(span_sims[max_local_idx])
 
                 if max_sim >= threshold:
-                    all_matches[t_idx].append(
-                        {
-                            "article_idx": row_idx,
-                            "headline": headline,
-                            "date": date,
-                            "max_similarity": max_sim,
-                            "best_match": chunk_sentences[s_idx + max_local_idx],
-                        }
+                    best_match = chunk_sentences[s_idx + max_local_idx]
+                    entity_result = check_triplet_entities(
+                        triplets[t_idx],
+                        best_match,
+                        aliases=aliases,
                     )
+                    match = {
+                        "article_idx": row_idx,
+                        "headline": headline,
+                        "date": date,
+                        "max_similarity": max_sim,
+                        "best_match": best_match,
+                    }
+                    if entity_check:
+                        match.update(
+                            {
+                                "entity_match": entity_result["entity_match"],
+                                "entity_reason": entity_result["entity_reason"],
+                            }
+                        )
+                    if not entity_check or entity_result["entity_match"]:
+                        all_matches[t_idx].append(match)
+                    else:
+                        all_rejected_matches[t_idx].append(match)
 
         # Free temporary allocations explicitly
         del chunk_sentences
@@ -382,6 +525,8 @@ def evaluate_triplets_on_articles_batch(
                 "matches": matches,
             }
         )
+        if entity_check:
+            all_results[-1]["rejected_matches"] = all_rejected_matches[t_idx]
 
     if print_summary:
         print("\n" + "=" * 80)
@@ -408,6 +553,8 @@ def evaluate_triplets_on_articles(
     verbose: bool = False,
     print_summary: bool = True,
     use_batch: bool = True,
+    entity_check: bool = False,
+    aliases: Optional[Dict[str, List[str]]] = None,
 ) -> List[Dict[str, Any]]:
     """
     Evaluates a collection of triplets against randomly sampled articles from `articles_df`.
@@ -423,6 +570,8 @@ def evaluate_triplets_on_articles(
             window_size=window_size,
             random_state=random_state,
             print_summary=print_summary,
+            entity_check=entity_check,
+            aliases=aliases,
         )
 
     if model is None:
@@ -439,6 +588,8 @@ def evaluate_triplets_on_articles(
             window_size=window_size,
             random_state=random_state,
             verbose=verbose,
+            entity_check=entity_check,
+            aliases=aliases,
         )
         all_results.append(result)
 

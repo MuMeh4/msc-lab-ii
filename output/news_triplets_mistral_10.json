@@ -1,0 +1,232 @@
+[
+  {
+    "index": 54683,
+    "text": " Commentary: SHAW WU, ANALYST, KAUFMAN BROS \"The gross margin was surprisingly strong. Frankly, it's surprisingly strong and it doesn't seem like there's a write-off in the quarter, but it could be the case that a write-off they've taken in the past has finally paid off. \"The cash flow was down $400 million sequentially, meaning last quarter they generated $1.3 billion in cash flow from operations and this quarter they only reported $913 million. So even though the cash flow was down $400 million, the earnings was better. It's just a little odd.\" ANANDA BARUAH, ANALYST, BREAN MURRAY \"The revenue is a little light, the gross margins were a blowout. Q4 revenue to me is a disappointing.\" \"I have to see what they say on the call. My sense, if I had to guess, they are walking away from some less-profitable businesses. Component pricing is a tailwind and the biggest contributor to the gross margins. I wouldn't be surprised if they are walking away from less profitable businesses. Public margins were fantastic.\" ASHOK KUMAR, ANALYST, RODMAN AND CRENSHAW \"The positive here is the profitability is coming ahead of expectations, but it's unclear whether that's sustainable. AARON RAKERS, ANALYST, STIFEL, NICOLAUS & CO \"Gross margins is obviously the key headline here at 20 percent, obviously well above the Street and our expectation of 17.5 (percent). \"Leverage in the model is going to be key as people gage the sustainability of what was a very strong gross margin number.\" COREY BARRETT, ANALYST, PACIFIC CREST SECURITIES \"It looks like their corporate sales were really strong. \"Notebook sales were weak, but you could have guessed that from the NPD numbers we've seen over the last few months. Dell also had a \"lower tax rate than expected.\" BRIAN MARSHALL, ANALYST, GLEACHER & CO \"The revenues look a little bit light but the earnings look pretty strong. The consumer business remains muted while the commercial business and enterprise business remains stable. It's kind of as-expected. \"I don't think there's any major surprise there.\" (Reporting by Jennifer Saba in New York and Alex Dobuzinskis in Los Angeles)",
+    "triplets": {
+      "triplets": [
+        {
+          "agent": "the company",
+          "verb": "generate",
+          "patient": "cash flow from operations of $913 million"
+        },
+        {
+          "agent": "the company",
+          "verb": "improve",
+          "patient": "earnings despite $400 million sequential decline in cash flow"
+        },
+        {
+          "agent": "the company",
+          "verb": "divest from or exit",
+          "patient": "less-profitable businesses"
+        }
+      ]
+    }
+  },
+  {
+    "index": 31278,
+    "text": " The carrier, which canceled 10 long-haul flights to destinations such as New York, Tokyo, Montreal, Abu Dhabi as well as cities in West Africa on Saturday, forecast more of the same on day two of the stoppage. Discontent among travelers appeared to have been limited to an extent by the advance warnings that reduced the number of people turning up to find themselves stranded at airports. The airline said in a statement it was managing to ensure the operation of around 80 percent of some 1,000 daily flights, short- and long-haul, at the two major Paris airports, Orly and Charles de Gaulle on Sunday. Several unions are urging cabin staff to strike until the end of Wednesday, raising the prospect of serious disruption during what is a busy travel period. One of their grievances is a plan to reduce staffing on long-haul trips. Tuesday, November 1 is a public holiday in France and many people take Monday off to extend the weekend break. It also falls during the mid-term school holidays. Transport Minister Thierry Mariani denounced the strikers, saying they were shooting themselves in the foot by disrupting air traffic in a peak period. \"Management has been very clear. There is no threat of job cuts,\" he told LCI television. \"If the company has problems, it's not a five-day strike at a big exodus time that will improve its image and competitiveness.\" Air France's Michel Emeyriat, executive president of ground operations, said the unions' grievances were pure \"fantasy\" and accused them of irresponsibly insinuating that the airline was running flights with fewer cabin staff than required under safety regulations. \"This strike has no reason to exist,\" he said on BFM TV, adding that there had been few last-minute flight cancellations but that the airline was delivering on a forecast to run an 80 percent service. The airline offered refunds for cancellations or delays of more than five hours in advisories on its website, www.airfrance.fr. Air France issued a statement last Thursday saying it could not understand union demands and was in fact considering recruiting rather than shedding staff. But the unions are unhappy with reorganization of flight staffing and say the carrier is adopting the policies of low-cost operators. Shares in Air France-KLM, which is due to publish financial results on November 9, took a hit this week when a media outlet said it was preparing to issue a profit warning. The carrier said last Tuesday, in response to that media report, that it would not publish any financial information before November 9. Air France-KLM, Europe's largest airline when measured by revenue, was formed by the merger in 2004 of Air France and Dutch carrier KLM. The industrial action concerns only the French side of the operation. Another major world airline, Australia's Qantas Airways, grounded its entire fleet on Saturday in a bitter labor dispute. (Additional reporting by Elizabeth Pineau )",
+    "triplets": {
+      "triplets": [
+        {
+          "agent": "Air France unions",
+          "verb": "urge cabin staff to strike",
+          "patient": "until end of Wednesday"
+        },
+        {
+          "agent": "Air France",
+          "verb": "reduce staffing on long-haul trips",
+          "patient": "cabin staff"
+        },
+        {
+          "agent": "Air France-KLM",
+          "verb": "prepare to issue profit warning",
+          "patient": "financial results"
+        }
+      ]
+    }
+  },
+  {
+    "index": 104557,
+    "text": " The new high-end phone, considered a pivotal product for both Palm and Sprint Nextel, has been greeted by rave reviews. Lines were far shorter than those that snaked around Apple stores for its first hugely popular iPhone two years ago, but many consumers said they were eager for the new product. \"I wanted their iPhone killer. I've been anticipating this for a while,\" said Peter Lewis, who bought phones for himself and his wife at a Sprint store in Chicago, where some 45 people were in line when the doors opened at 8 a.m. \"This is my birthday present to myself,\" said Wilma Rivera, 36, a heating technician who brought her 17-month-old daughter to Sprint's flagship store in Manhattan. Rivera, a long-time Palm user, said while she had been tempted by iPhone, sold only by AT&T Inc in the United States, she \"never wanted to leave Sprint.\" Sprint, the No. 3 U.S. mobile telephone service, is depending on Pre to help stem defections and win back subscribers from rivals such as AT&T and Verizon Wireless, a venture of Verizon Communications and Vodafone Group Plc. Sprint spokeswoman Jennifer Walsh Keifer said late on Saturday that Sprint had sold out of Pre phones at a number of different locations around the country and that the company was doing its best to restock stores. Pre is hitting the shelves just before Apple is widely expected to announce a new iPhone on June 8. PRICE AND KEYBOARD The Pre costs $199.99, after a $100 rebate, for customers who sign a two-year service contract. It is priced in line with the $199 smaller-capacity iPhone. Pre's monthly service fees start at $69.99, including unlimited text messaging, lower than the cost of iPhone service plans with similar features. \"It's always nice to see a bunch of people waiting for a product you worked on,\" Palm Executive Chairman Jon Rubinstein, a former Apple executive who helped create the iPod, said at a Sprint store in San Francisco's financial district, where more than a dozen people lined up to purchase a Pre. He said the opportunity for smartphones was big enough to sustain a market for three to five successful vendors. \"For us, the opportunity is not to take customers away from RIM or Apple,\" Rubinstein said, but rather to entice users of lower-level cell phones to upgrade to a more powerful smartphone. Some who waited in line on Saturday were clearly more technologically savvy. Juan Mondragon, a 33-year-old jewelry store manager in line at another San Francisco store, said he wanted to compare the Pre to his current iPhone, even if the experiment meant paying for two separate service plans. \"At least I can afford it for one month,\" Mondragon said. The Pre's tiny keyboard is expected to attract some consumers who find it difficult to type on iPhone's virtual touchscreen, such as Lynne Margolin, a Chicago grandmother who traded up from a Palm 650 Treo to the Pre on Saturday. Margolin said she was concerned the number of applications may be limited early on compared to the vast number of \"apps\" her friends can get on their iPhones. Pre was the most talked about device at the Consumer Electronics Show in Las Vegas in January. It is the first Palm phone to use the company's new webOS operating system. Palm investors have been waiting for its new mobile platform since June 2007, when Elevation Partners took a $325 million, 25 percent stake in Palm and brought in Rubinstein. Sprint hopes to attract corporate clients, but the Pre could have a difficult time making inroads with often conservative corporate technology departments. (Additional reporting by Alexei Oreskovic ; editing by Will Dunham )",
+    "triplets": {
+      "triplets": [
+        {
+          "agent": "Sprint Nextel",
+          "verb": "depend on Pre",
+          "patient": "stem defections and win back subscribers from AT&T and Verizon Wireless"
+        },
+        {
+          "agent": "Palm",
+          "verb": "launch Pre",
+          "patient": "introduce new webOS operating system"
+        },
+        {
+          "agent": "Pre",
+          "verb": "compete with iPhone",
+          "patient": "attract consumers with physical keyboard and lower monthly service fees"
+        }
+      ]
+    }
+  },
+  {
+    "index": 102993,
+    "text": " One trader said there was talk of a bid of 4,500 pence per share. Xstrata declined to comment. In January, Vale said it was in talks with Xstrata about a takeover, a deal that analysts said could top $100 billion. At 3:35 a.m. EST shares in Xstrata were up 1.5 percent at 3,848 pence while other miners dipped broadly and Britain's FTSE 100 .FTSE was down 0.4 percent. (Reporting by Michael Taylor and Dominic Lau )",
+    "triplets": {
+      "triplets": [
+        {
+          "agent": "Vale",
+          "verb": "initiate talks",
+          "patient": "takeover of Xstrata"
+        },
+        {
+          "agent": "analysts",
+          "verb": "estimate",
+          "patient": "takeover value to top $100 billion"
+        },
+        {
+          "agent": "market sentiment",
+          "verb": "drive",
+          "patient": "Xstrata shares up 1.5 percent"
+        }
+      ]
+    }
+  },
+  {
+    "index": 36570,
+    "text": " Plaintiffs including community banks and local governments have sued Bank of America ( BAC.N ), JPMorgan Chase & Co ( JPM.N ) and others for allegedly manipulating the London Interbank Offered Rate, commonly known as Libor. Libor, which has been the focus of a global investigation by regulators, is used to set interest rates on more than $350 trillion of securities from mortgages to complex derivatives. At a hearing before U.S. District Judge Naomi Reice Buchwald in Manhattan, lawyers for the banks urged that the cases be thrown out before trial. The cases include proposed class action lawsuits alleging violations of antitrust law and the Commodities Exchange Act, which regulates the trading of commodity futures in the United States. The antitrust claims should be dismissed because there is no documented agreement among the banks to keep Libor low, argued Robert Wise, a lawyer for Bank of America. Further, he told the judge, the banks did not restrain trade because Libor is an estimate they provide on their borrowing costs, not a price for a product they set in a competitive process. \"Libor is not something that is bought, or sold, or traded,\" said Wise, who also argued that the plaintiffs lacked standing to bring the lawsuits. \"It is simply a benchmark, an average.\" Judge Buchwald questioned the plaintiffs' attorneys on that argument, noting that even if banks suppressed Libor they still competed against each other for business once the rates were set. Bill Carmody, a lawyer representing the city of Baltimore and other plaintiffs, argued that Libor is an essential component of the price some customers paid for interest-rate swaps and other financial products tied to Libor. Carmody said that banks don't compete against each other when they submit their Libor rates to the British Bankers' Association each business day, though he later clarified his statement to say that banks compete over products tied to the interest rate that they set. Wise attacked this argument, saying that the \"Plaintiffs are confusing a claim of being deceived ... with a claim for harm to competition.\" In the lawsuits, plaintiffs contend that the banks reported artificially low Libor rates starting in August 2007 to play down their borrowing costs and conceal their wavering health while boosting their own returns on trades. The lawsuits seek potentially billions in damages. The plaintiffs argue they were robbed of more lucrative payouts on financial products tied to Libor because of rate rigging. Citigroup Inc ( C.N ), HSBC Holdings Plc ( HSBA.L ), Deutsche Bank AG ( DBKGn.DE ) and UBS AG ( UBSN.VX ) are also among the banks named as defendants in the various lawsuits. Three banks have reached settlements with authorities to resolve liability. Most recently, Royal Bank of Scotland Group Plc ( RBS.L ) agreed to pay $612 million to U.S. and British authorities. Last year, UBS agreed to pay $1.5 billion in penalties and Barclays Plc agreed to pay $453 million. The scandal led to the resignation of Barclays' ( BARC.L ) chairman, chief executive and chief operating officer. The cases are consolidated under In Re: Libor-Based Financial Instruments Antitrust Litigation, U.S. District Court for the Southern District of New York, No. 11-md-2262. (Reporting By Bernard Vaughan; Editing by Martha Graybow and Steve Orlofsky)",
+    "triplets": {
+      "triplets": [
+        {
+          "agent": "community banks and local governments",
+          "verb": "sue",
+          "patient": "Bank of America, JPMorgan Chase & Co, and other banks for manipulating Libor"
+        },
+        {
+          "agent": "banks (Bank of America, JPMorgan Chase, Citigroup, HSBC, Deutsche Bank, UBS, Barclays, Royal Bank of Scotland)",
+          "verb": "report artificially low Libor rates",
+          "patient": "borrowing costs to conceal financial health and boost returns"
+        },
+        {
+          "agent": "plaintiffs",
+          "verb": "contend",
+          "patient": "banks robbed them of lucrative payouts on Libor-tied financial products due to rate rigging"
+        }
+      ]
+    }
+  },
+  {
+    "index": 37076,
+    "text": " The move, which comes after Delta rejected US Airways' $8.7 billion takeover offer last month, could pave the way for US Airways to raise its bid. \"If US Airways eventually concludes they want to up their bid, Morgan provides a lot more capacity to do that,\" said airline consultant Robert Mann. \"I think it's a hint that they're looking to reinforce if they need to.\" A US Airways spokesman declined to comment on the likelihood that the airline would raise its bid. The addition of Morgan Stanley also comes as Delta's creditors become more active in deciding whether to support US Airways. Gordon Bethune, the former chief executive of Continental Airlines Inc. who was hired last month as an industry analyst by Delta's official creditor committee, met on Monday with US Airways. He is scheduled to meet with the committee on Wednesday, according to a person familiar with the situation. US Airways had a \"productive meeting\" with Bethune, said Kelly Sullivan, a spokeswoman for US Airways, without providing details. \"We continue to believe that (Delta's) creditors' committee is being well-served by his involvement in the process,\" she added. Morgan Stanley joins Citigroup as a joint lead arranger to underwrite US Airways' $7.2 billion debt financing for the proposed deal. US Airways said the financial terms of the proposed financing package had been \"significantly improved,\" following the inclusion of Morgan Stanley. Pending approval from US Airways' board of directors, the two banks would share funding commitments. The arrangement also allows US Airways to add other financial institutions to the syndicate group. \"These two world-class firms, combined with the possibility for a third firm, reinforce the financial community's confidence in the value creation of our proposed merger with Delta,\" US Airways Chief Financial Officer Derek Kerr said in a statement. Joseph Capobianco, a mergers expert at law firm Reisman, Peirez & Reisman, said, \"This is very, very significant because it shows ... (US Airways) is continuing to pursue its bid. Even though the Delta management may be entrenched, it is going to try to take its fight right to the creditors.\" US Airways, the No. 7 U.S. carrier, bid for Delta in November. Delta, which has been operating under bankruptcy protection since September 2005, last month put forth its own plan of reorganization, which would see it emerge as an independent carrier this spring. But to succeed, any plan must get the blessing of Delta's creditors. Delta says its plan values the company at $9.4 billion to $12 billion, topping US Airways' offer. Delta Chief Executive Gerald Grinstein also said antitrust concerns and unionized labor forces presented major obstacles to a link-up with US Airways. US Airways has stood by its bid, which is conditional on it performing due diligence. It needs support from Delta creditors to pressure the No. 3 U.S. carrier to open its books. Shares of US Airways were up 6 cents at $58.35 in late-afternoon trade on the New York Stock Exchange. (Additional reporting by Chris Reiter and Paritosh Bansal )",
+    "triplets": {
+      "triplets": [
+        {
+          "agent": "Morgan Stanley",
+          "verb": "join",
+          "patient": "joint lead arranger for US Airways' $7.2 billion debt financing"
+        },
+        {
+          "agent": "US Airways",
+          "verb": "improve significantly",
+          "patient": "financial terms of proposed financing package"
+        },
+        {
+          "agent": "Delta's creditors",
+          "verb": "decide support",
+          "patient": "US Airways' bid for Delta"
+        }
+      ]
+    }
+  },
+  {
+    "index": 102211,
+    "text": " The National Retail Security Survey, conducted by the National Retail Federation and University of Florida, found that total retail losses increased to $41.6 billion in 2006 from $37.5 billion in 2005 as overall retail sales rose. Retail shrinkage -- which measures inventory losses due to employee theft, shoplifting, organized retail crime, administrative error and vendor fraud -- averaged 1.61 percent of retail sales last year, which was nearly unchanged from 1.60 percent in 2005. \"The fact that we haven't brought the number down is concerning because frankly we've invested a lot of resources in this and we've got law enforcement really active,\" said Joe LaRocca, NRF's Vice President of Loss Prevention. \"A flat number is nothing to be excited about,\" he said of the retail shrinkage figure. The NRF said one big culprit behind the losses is organized retail crime, which happens when groups of shoplifters steal vast quantities of goods and typically resell them on Web sites, at flea markets or in other stores. Earlier this year, the NRF and the Retail Industry Leaders Association teamed up with the Federal Bureau of Investigation to launch a central database designed to track and share data on organized shoplifting to help law enforcement spot and stop such crimes. The survey released on Monday found the major culprit behind retail shrinkage was store employees, with employee theft totaling $19.5 billion, or 47 percent of the losses. Shoplifting accounted for $13.3 billion, or about one-third of losses. Other losses included administrative error, at $5.8 billion, and vendor fraud, at $1.7 billion. The NRF said organized retail crime spread across many of those categories, including employee theft. Product categories that experienced the highest degrees of shrinkage were cards, gifts and novelties; specialty accessories; crafts and hobbies; and supermarket and grocery items. The study surveyed 139 retailers the first half of 2007 and uses data from 2006.",
+    "triplets": {
+      "triplets": [
+        {
+          "agent": "retail industry",
+          "verb": "experience",
+          "patient": "increased losses to $41.6 billion in 2006 from $37.5 billion in 2005"
+        },
+        {
+          "agent": "organized retail crime groups",
+          "verb": "drive",
+          "patient": "inventory losses via theft and resale"
+        },
+        {
+          "agent": "retail employees",
+          "verb": "account for",
+          "patient": "47 percent of retail shrinkage ($19.5 billion)"
+        }
+      ]
+    }
+  },
+  {
+    "index": 62159,
+    "text": " The official declined to elaborate on the statement and did not comment on a call by Japanese Economics Minister Kaoru Yosano for talks on currency moves among policymakers from the Group of Seven or Group of 20 economies. Japanese authorities on Thursday intervened in the currency market for the first time since March as the yen threatened to reach a record high against the dollar. Unlike the last time Japan stepped into the foreign exchange market in March, when it intervened jointly with other G7 countries in response to a massive earthquake, the latest intervention was a solo effort. (Reporting by David Lawder , Editing by Chizu Nomiyama)",
+    "triplets": {
+      "triplets": [
+        {
+          "agent": "Japanese authorities",
+          "verb": "intervene",
+          "patient": "currency market"
+        },
+        {
+          "agent": "yen",
+          "verb": "threaten",
+          "patient": "record high against the dollar"
+        },
+        {
+          "agent": "Japan",
+          "verb": "conduct intervention",
+          "patient": "solo effort in foreign exchange market"
+        }
+      ]
+    }
+  },
+  {
+    "index": 81075,
+    "text": " The second-biggest U.S. drugmaker said on Tuesday it earned $906 million, or 30 cents per share, in the second quarter. That compared with $1.79 billion, or 58 cents per share, in the year-earlier period. Excluding special items, Merck earned 84 cents per share. Analysts, on average, expected 83 cents per share. Global company revenue fell 11 percent to $11.01 billion, hurt by generic competition for its Singulair asthma drug, which lost U.S. patent protection a year ago. Wall Street expected company revenue of $11.22 billion. Revenue would have fallen 8 percent if not for the stronger dollar, which lowers the value of sales in overseas markets. Sales of Januvia, which has been one of Merck's fastest-growing drugs, rose 1 percent to $1.07 billion, but would have risen 7 percent if not for the stronger U.S. greenback. (Reporting by Ransdell Pierson; Editing by Gerald E. McCormick and Jeffrey Benkoe)",
+    "triplets": {
+      "triplets": [
+        {
+          "agent": "Merck",
+          "verb": "earn",
+          "patient": "$906 million (30 cents per share) in Q2"
+        },
+        {
+          "agent": "generic competition",
+          "verb": "hurt",
+          "patient": "Merck's global revenue growth"
+        },
+        {
+          "agent": "stronger dollar",
+          "verb": "reduce",
+          "patient": "Merck's reported revenue decline"
+        }
+      ]
+    }
+  },
+  {
+    "index": 82213,
+    "text": " Bonds spent much of the day in the plus column as stocks fell and investors fretted over the health of the financial sector and the U.S. economy as a whole. The latest weekly jobless claims report from the U.S. Labor Department showed that the job market was still soft. But bonds turned lower as stocks rallied after The Wall Street Journal reported that Bank of America was among potential suitors for Lehman Brothers. The Dow Jones industrial average ended up 164.79 points, or 1.46 percent, at 11,433.71. \"The primary driver for bonds has been news coming out of the financial sector,\" said Thomas Higgins, chief economist at Payden & Rygel. \"Last week it was Fannie Mae and Freddie Mac. Now it's Washington Mutual and Lehman.\" Washington Mutual corporate bonds fell to more deeply distressed levels on Thursday as concerns mounted about the savings and loan's mortgage losses. In late trade, the benchmark 10-year Treasury note was down 3/32 in price, its yield at 3.65 percent, up from 3.64 percent late on Wednesday. Two-year notes slipped 2/32, their yields rising to 2.23 percent from 2.21 percent. \"Bonds responded to how the equity market traded and to the developments surrounding Lehman,\" said William Sullivan, chief economist at JVB Securities Group in Boca Raton, Florida. \"So when the markets concluded that Lehman would not collapse, that there would be a White Knight, some kind of rescue package, we got a recovery in stocks and profit-taking in Treasuries.\" Bonds got support early in the day from government data showing the number of continued jobless claims shot up to the highest reading since October 2003, and well above forecasts. Claims for people remaining on unemployment benefit rolls after drawing an initial week of aid jumped by 122,000 to 3.53 million in the week ended August 30. Data on Thursday also showed the U.S. trade deficit widened much more than expected in July to $62.2 billion as average oil prices jumped and the volume of crude oil imports grew to the highest level in four years. The government also said U.S. import prices fell during August for the first time this year as costs for imported oil tumbled by the most in more than five years. Five-year Treasury debt prices fell 3/32, their yields rising to 2.93 percent from 2.91 percent late on Wednesday, while the 30-year bond slipped 1/32, its yield rising to 4.23 percent from 4.22 percent. (Editing by Leslie Adler)",
+    "triplets": {
+      "triplets": [
+        {
+          "agent": "concerns about Lehman Brothers and Washington Mutual",
+          "verb": "influence",
+          "patient": "bond market volatility and Treasury yields"
+        },
+        {
+          "agent": "potential suitors (including Bank of America)",
+          "verb": "consider acquisition of",
+          "patient": "Lehman Brothers"
+        },
+        {
+          "agent": "U.S. Labor Department",
+          "verb": "report",
+          "patient": "softening job market with rising jobless claims"
+        }
+      ]
+    }
+  }
+]
