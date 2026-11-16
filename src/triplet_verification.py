@@ -237,11 +237,13 @@ def check_triplet_in_text(
         aliases=aliases,
     )
     is_present = semantic_match and (not entity_check or entity_result["entity_match"])
+    is_present_num = len([chunk for chunk in similarities if chunk >= threshold])
 
     return {
         "triplet": triplet,
         "triplet_phrase": triplet_phrase,
         "found": is_present,
+        "found_num": is_present_num,
         "semantic_match": semantic_match,
         "entity_check_enabled": entity_check,
         **entity_result,
@@ -333,6 +335,7 @@ def check_triplet_on_random_articles(
 
         if res["found"]:
             found_articles += 1
+            matches_above_threshold = res.get("found_num", 1)
             headline = row.get("Headline", "N/A")
             date = row.get("Date", "N/A")
             match = {
@@ -340,6 +343,7 @@ def check_triplet_on_random_articles(
                 "headline": headline,
                 "date": date,
                 "max_similarity": res["max_similarity"],
+                "matches_above_threshold": matches_above_threshold,
                 "best_match": res["best_match"],
             }
             if entity_check:

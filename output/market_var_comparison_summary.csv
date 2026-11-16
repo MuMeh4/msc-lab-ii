@@ -1,0 +1,3 @@
+ticker,target_metric,n_obs,m1_name,m1_lag,m1_aic,m1_bic,m1_joint_f,m1_joint_p,m1_is_sig,m2_name,m2_lag,m2_aic,m2_bic,m2_joint_f,m2_joint_p,m2_is_sig,m3_name,m3_lag,m3_aic,m3_bic,m3_joint_f,m3_joint_p,m3_is_sig,m3_triplets_block_p,m3_sentiment_block_p
+SPY,log_return,1798,Only Sentiment,2,-5.6386,-5.5928,2.3909,0.004605,True,Only Triplets,2,-5.6366,-5.5785,2.0631,0.007771,True,Both (Triplets + Sentiment),2,-5.6372,-5.5425,2.0746,0.000824,True,0.023528,0.016118
+SPY,abs_return,1795,Only Sentiment,5,-6.4772,-6.367,2.546,9e-06,True,Only Triplets,5,-6.4838,-6.3431,2.7185,0.0,True,Both (Triplets + Sentiment),5,-6.4907,-6.2581,2.5987,0.0,True,0.0,5.2e-05

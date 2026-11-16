@@ -17,6 +17,15 @@ import os
 from pathlib import Path
 import sys
 from typing import Any, Dict, List, Optional, Tuple
+import warnings
+
+# Suppress statsmodels / pandas date index and frequency warnings
+try:
+    from statsmodels.tools.sm_exceptions import ValueWarning
+    warnings.simplefilter("ignore", ValueWarning)
+except ImportError:
+    pass
+warnings.filterwarnings("ignore", category=FutureWarning, module="statsmodels")
 
 # Ensure project root is in sys.path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -250,9 +259,135 @@ def parse_arguments() -> argparse.Namespace:
         action="store_true",
         help="Count only entity-confirmed matches from evaluated results",
     )
+    analyze_parser.add_argument(
+        "--skip-var",
+        action="store_true",
+        help="Skip Vector Autoregression (VAR) and System-wide Granger causality analysis",
+    )
+    analyze_parser.add_argument(
+        "--var-max-lags",
+        type=int,
+        default=5,
+        help="Maximum lag order to consider for VAR model lag selection (default: 5)",
+    )
+    analyze_parser.add_argument(
+        "--var-irf-periods",
+        type=int,
+        default=10,
+        help="Number of forecast periods for Impulse Response Functions (default: 10)",
+    )
+    analyze_parser.add_argument(
+        "--var-top-k",
+        type=int,
+        default=8,
+        help="Number of prominent triplet groups to include in the VAR system (default: 8)",
+    )
+
+    analyze_parser.add_argument(
+        "--sentiment-file",
+        type=str,
+        default=None,
+        help="Path to daily sentiment CSV to include in 3-way VAR comparison (default: output/daily_news_sentiment.csv if present)",
+    )
+    analyze_parser.add_argument(
+        "--run-sentiment-var",
+        action="store_true",
+        help="Run 3-way VAR comparison (only sentiment, only triplets, both)",
+    )
+
+    # -------------------------------------------------------------------------
+    # Subcommand: sentiment
+    # -------------------------------------------------------------------------
+    sentiment_parser = subparsers.add_parser(
+        "sentiment",
+        help="Calculate daily news sentiment metrics and run 3-way VAR comparison (only sentiment vs. only triplets vs. both)",
+    )
+    sentiment_parser.add_argument(
+        "--sentiment-output-path",
+        type=str,
+        default="output/daily_news_sentiment.csv",
+        help="Path to save the computed daily sentiment CSV (default: output/daily_news_sentiment.csv)",
+    )
+    sentiment_parser.add_argument(
+        "--force-recompute",
+        action="store_true",
+        help="Force recalculation of daily sentiment even if the output CSV already exists",
+    )
+    sentiment_parser.add_argument(
+        "--text-source",
+        type=str,
+        default="Headline",
+        choices=["Headline", "Summary", "Headline+Summary"],
+        help="Article field to score for sentiment (default: Headline)",
+    )
+    sentiment_parser.add_argument(
+        "--skip-var",
+        action="store_true",
+        help="Only calculate and save daily sentiment scores (skip VAR analysis)",
+    )
+    sentiment_parser.add_argument(
+        "--evaluated-triplets-path",
+        type=str,
+        default="output/evaluated_triplets.json",
+        help="Path to saved evaluated triplets JSON (default: output/evaluated_triplets.json)",
+    )
+    sentiment_parser.add_argument(
+        "--ticker",
+        type=str,
+        default="SPY",
+        help="Market ticker for VAR analysis (default: SPY)",
+    )
+    sentiment_parser.add_argument(
+        "--ticker-config",
+        type=str,
+        default=None,
+        help="Optional path to JSON file specifying ticker mapping per triplet",
+    )
+    sentiment_parser.add_argument(
+        "--market-files",
+        nargs="*",
+        default=None,
+        help="Path(s) to local market data CSV/Parquet file(s)",
+    )
+    sentiment_parser.add_argument(
+        "--metrics",
+        type=str,
+        default="log_return,abs_return",
+        help="Comma-separated financial metrics to analyze in VAR (default: log_return,abs_return)",
+    )
+    sentiment_parser.add_argument(
+        "--var-max-lags",
+        type=int,
+        default=5,
+        help="Maximum lag order to consider for VAR model (default: 5)",
+    )
+    sentiment_parser.add_argument(
+        "--var-irf-periods",
+        type=int,
+        default=10,
+        help="Forecast periods for Impulse Response Functions (default: 10)",
+    )
+    sentiment_parser.add_argument(
+        "--var-top-k",
+        type=int,
+        default=8,
+        help="Number of prominent triplet groups to include in VAR (default: 8)",
+    )
+    sentiment_parser.add_argument(
+        "--alpha",
+        type=float,
+        default=0.05,
+        help="Significance level (default: 0.05)",
+    )
+    sentiment_parser.add_argument(
+        "--output-dir",
+        type=str,
+        default="output",
+        help="Output directory (default: output)",
+    )
 
     # Backwards compatibility: if invoked without a subcommand, default to 'pipeline'
-    if len(sys.argv) > 1 and sys.argv[1] not in ["pipeline", "analyze", "-h", "--help"]:
+    if len(sys.argv) > 1 and sys.argv[1] not in ["pipeline", "analyze", "sentiment", "-h", "--help"]:
         sys.argv.insert(1, "pipeline")
     elif len(sys.argv) == 1:
         sys.argv.append("pipeline")
@@ -690,6 +825,63 @@ async def run_pipeline(args: argparse.Namespace) -> None:
     print("=" * 80)
 
 
+def run_sentiment_pipeline(args: argparse.Namespace) -> None:
+    from src.sentiment_analysis import load_or_compute_daily_sentiment
+    print("\n" + "=" * 80)
+    print("DAILY NEWS SENTIMENT CALCULATION & 3-WAY VAR ANALYSIS")
+    print("=" * 80)
+    print(f"Sentiment output path : {args.sentiment_output_path}")
+    print(f"Text source column    : {args.text_source}")
+    print(f"Force recompute       : {args.force_recompute}")
+    print(f"Run 3-way VAR         : {not args.skip_var}")
+    print("=" * 80 + "\n")
+
+    daily_sent_df = load_or_compute_daily_sentiment(
+        cache_path=args.sentiment_output_path,
+        force_recompute=args.force_recompute,
+        text_source=args.text_source,
+    )
+
+    tot_arts = max(1, daily_sent_df["total_articles"].sum())
+    print("\n" + "-" * 60)
+    print("DAILY SENTIMENT COMPUTATION COMPLETED")
+    print("-" * 60)
+    print(f"Total days analyzed   : {len(daily_sent_df):,}")
+    print(f"Date range            : {daily_sent_df['date'].min().strftime('%Y-%m-%d')} to {daily_sent_df['date'].max().strftime('%Y-%m-%d')}")
+    print(f"Total news articles   : {tot_arts:,}")
+    print(f"Mean compound score   : {daily_sent_df['mean_sentiment'].mean():.4f}")
+    print(f"Very Positive (>= 0.5): {daily_sent_df['num_very_positive'].sum():,} ({daily_sent_df['num_very_positive'].sum() / tot_arts * 100:.1f}%)")
+    print(f"Positive [0.05, 0.5)  : {daily_sent_df['num_positive'].sum():,} ({daily_sent_df['num_positive'].sum() / tot_arts * 100:.1f}%)")
+    print(f"Neutral (-0.05, 0.05) : {daily_sent_df['num_neutral'].sum():,} ({daily_sent_df['num_neutral'].sum() / tot_arts * 100:.1f}%)")
+    print(f"Negative (-0.5, -0.05]: {daily_sent_df['num_negative'].sum():,} ({daily_sent_df['num_negative'].sum() / tot_arts * 100:.1f}%)")
+    print(f"Very Negative (<= -0.5): {daily_sent_df['num_very_negative'].sum():,} ({daily_sent_df['num_very_negative'].sum() / tot_arts * 100:.1f}%)")
+    print("-" * 60 + "\n")
+
+    if not args.skip_var:
+        metrics_list = (
+            [m.strip() for m in args.metrics.split(",") if m.strip()]
+            if args.metrics
+            else ["log_return", "abs_return"]
+        )
+        run_market_cross_correlation_analysis(
+            evaluated_triplets_path=args.evaluated_triplets_path,
+            market_files=args.market_files,
+            ticker=args.ticker,
+            ticker_config_path=args.ticker_config,
+            metrics=metrics_list,
+            max_lags=args.var_max_lags,
+            top_k=args.var_top_k,
+            alpha=args.alpha,
+            output_dir=args.output_dir,
+            run_var=True,
+            var_max_lags=args.var_max_lags,
+            var_irf_periods=args.var_irf_periods,
+            var_top_k=args.var_top_k,
+            sentiment_file=args.sentiment_output_path,
+            run_sentiment_var=True,
+        )
+
+
 def main():
     args = parse_arguments()
     if args.command == "pipeline":
@@ -720,11 +912,19 @@ def main():
             output_dir=args.output_dir,
             analyze_individual=not args.aggregate_only,
             analyze_aggregate=not args.individual_only,
+            run_var=not args.skip_var,
+            var_max_lags=args.var_max_lags,
+            var_irf_periods=args.var_irf_periods,
+            var_top_k=args.var_top_k,
             force_diff_triplet=args.force_diff,
             start_date=args.start_date,
             end_date=args.end_date,
             use_confirmed_only=args.confirmed_only,
+            sentiment_file=args.sentiment_file,
+            run_sentiment_var=args.run_sentiment_var,
         )
+    elif args.command == "sentiment":
+        run_sentiment_pipeline(args)
     else:
         print(f"Unknown command: {args.command}. Use --help for usage.")
         sys.exit(1)

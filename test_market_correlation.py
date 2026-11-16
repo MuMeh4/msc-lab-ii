@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -289,3 +291,319 @@ def test_run_analysis_with_triplet_ticker_config(tmp_path):
     ranks_present = set(summary_df["rank"].tolist())
     assert 1 in ranks_present
     assert 2 not in ranks_present
+
+
+def test_run_var_analysis_joint_granger_and_irf(tmp_path):
+    from src.market_correlation import run_var_analysis
+    np.random.seed(42)
+    n = 200
+    dates = pd.date_range("2021-01-01", periods=n, freq="B")
+
+    # Generate synthetic triplets
+    t1_counts = np.random.poisson(lam=2, size=n).astype(float)
+    t2_counts = np.random.poisson(lam=1, size=n).astype(float)
+
+    # Returns predicted by past triplet counts (Granger causal relationship)
+    returns = np.zeros(n)
+    returns[1:] = 0.4 * (t1_counts[:-1] - t1_counts[:-1].mean()) + 0.1 * np.random.randn(n - 1)
+
+    market_df = pd.DataFrame({
+        "date": dates,
+        "log_return": returns,
+        "close": 100 + np.cumsum(returns),
+    })
+
+    # Prepare dummy triplets data
+    triplets_data = [
+        {
+            "rank": 1,
+            "triplet_str": "Fed cuts rates",
+            "group_size": 10,
+            "matches": [
+                {"date": dates[i].strftime("%Y-%m-%dT10:00:00Z")}
+                for i in range(n)
+                for _ in range(int(t1_counts[i]))
+            ],
+        },
+        {
+            "rank": 2,
+            "triplet_str": "Oil prices surge",
+            "group_size": 5,
+            "matches": [
+                {"date": dates[i].strftime("%Y-%m-%dT10:00:00Z")}
+                for i in range(n)
+                for _ in range(int(t2_counts[i]))
+            ],
+        },
+    ]
+
+    plots_dir = tmp_path / "var_plots"
+    var_res = run_var_analysis(
+        market_df=market_df,
+        triplets_data=triplets_data,
+        ticker_name="TEST_SPY",
+        target_metric="log_return",
+        max_lags=3,
+        irf_periods=10,
+        alpha=0.05,
+        plots_dir=plots_dir,
+    )
+
+    assert var_res is not None
+    assert var_res.ticker == "TEST_SPY"
+    assert var_res.target_metric == "log_return"
+    assert var_res.selected_lag >= 1
+    assert var_res.n_obs > 150
+    assert len(var_res.triplet_names) == 2
+    assert var_res.joint_granger_stat >= 0
+    assert 0.0 <= var_res.joint_granger_pvalue <= 1.0
+    # Because returns were explicitly generated from past t1_counts, joint Granger should be highly significant
+    assert var_res.is_joint_significant is True
+    assert var_res.joint_granger_pvalue < 0.05
+
+    # Check individual Granger causality
+    assert len(var_res.individual_granger) == 2
+    t1_gc = next(item for item in var_res.individual_granger if "Fed" in item["triplet_str"])
+    assert t1_gc["is_significant"] is True
+
+    # Check IRF plot exists
+    assert var_res.irf_plot_path is not None
+    assert Path(var_res.irf_plot_path).exists()
+
+
+def test_run_analysis_with_var_end_to_end(tmp_path):
+    from src.market_correlation import run_market_cross_correlation_analysis
+    import json
+    np.random.seed(42)
+    n = 120
+    dates = pd.date_range("2021-01-01", periods=n, freq="B")
+
+    dummy_triplets = [
+        {
+            "rank": 1,
+            "triplet_str": "Central bank stimulus",
+            "group_size": 5,
+            "matches": [{"date": dates[i].strftime("%Y-%m-%dT10:00:00Z")} for i in range(10, 80, 2)],
+        },
+        {
+            "rank": 2,
+            "triplet_str": "Employment declines",
+            "group_size": 4,
+            "matches": [{"date": dates[i].strftime("%Y-%m-%dT10:00:00Z")} for i in range(15, 85, 3)],
+        },
+    ]
+    eval_json = tmp_path / "eval_var.json"
+    with open(eval_json, "w") as f:
+        json.dump(dummy_triplets, f)
+
+    market_df = pd.DataFrame({
+        "Date": dates.strftime("%Y-%m-%d"),
+        "Open": 100 + np.random.randn(n),
+        "High": 102 + np.random.randn(n),
+        "Low": 98 + np.random.randn(n),
+        "Close": 101 + np.cumsum(np.random.randn(n)),
+        "Volume": [10000] * n,
+    })
+    market_csv = tmp_path / "market_var.csv"
+    market_df.to_csv(market_csv, index=False)
+
+    out_dir = tmp_path / "output_var_test"
+    results = run_market_cross_correlation_analysis(
+        evaluated_triplets_path=eval_json,
+        market_files=[str(market_csv)],
+        ticker="SPY",
+        max_lags=3,
+        run_var=True,
+        var_max_lags=2,
+        var_irf_periods=5,
+        output_dir=out_dir,
+    )
+
+    assert "var_results" in results
+    assert len(results["var_results"]) >= 1
+    assert (out_dir / "market_var_summary.csv").exists()
+    assert (out_dir / "market_cross_correlation_details.json").exists()
+
+
+def test_sentiment_computation_and_trading_day_rollover(tmp_path):
+    from src.sentiment_analysis import compute_daily_sentiment, align_sentiment_to_trading_days
+
+    # Friday, Saturday, Sunday, Monday
+    articles = pd.DataFrame({
+        "Date": [
+            "2021-01-08 10:00:00+00:00",  # Friday (very positive)
+            "2021-01-09 12:00:00+00:00",  # Saturday (very positive)
+            "2021-01-10 14:00:00+00:00",  # Sunday (very negative)
+            "2021-01-11 08:00:00+00:00",  # Monday (neutral)
+        ],
+        "Headline": [
+            "Company reports phenomenal record profit and soaring dividend growth",
+            "Huge rally as economic growth beats all market expectations",
+            "Disastrous catastrophic bankruptcy liquidation and crash panic",
+            "Company announces normal regular quarterly meeting schedule",
+        ],
+    })
+
+    out_csv = tmp_path / "daily_sentiment.csv"
+    daily = compute_daily_sentiment(articles, output_csv_path=out_csv)
+
+    assert out_csv.exists()
+    assert len(daily) == 4
+    assert daily["total_articles"].sum() == 4
+    assert daily["num_very_positive"].sum() >= 1
+    assert daily["num_very_negative"].sum() >= 1
+
+    # Test rollover: Friday 2021-01-08 and Monday 2021-01-11
+    trading_days = [pd.Timestamp("2021-01-08"), pd.Timestamp("2021-01-11"), pd.Timestamp("2021-01-12")]
+    aligned = align_sentiment_to_trading_days(daily, trading_days)
+
+    assert len(aligned) == 3
+    # Friday has 1
+    fri_row = aligned[aligned["date"] == pd.Timestamp("2021-01-08")].iloc[0]
+    assert fri_row["total_articles"] == 1
+    # Monday has 3 (Sat + Sun + Mon)
+    mon_row = aligned[aligned["date"] == pd.Timestamp("2021-01-11")].iloc[0]
+    assert mon_row["total_articles"] == 3
+    # Tuesday has 0
+    tue_row = aligned[aligned["date"] == pd.Timestamp("2021-01-12")].iloc[0]
+    assert tue_row["total_articles"] == 0
+
+
+def test_3_way_var_comparison_sentiment_triplets_both(tmp_path):
+    from src.market_correlation import run_sentiment_triplet_var_comparison
+
+    np.random.seed(42)
+    n = 200
+    dates = pd.date_range("2021-01-01", periods=n, freq="B")
+
+    # Generate synthetic triplets
+    t1_counts = np.random.poisson(lam=2, size=n).astype(float)
+    t2_counts = np.random.poisson(lam=1, size=n).astype(float)
+
+    # Returns
+    returns = np.random.randn(n) * 0.01
+
+    market_df = pd.DataFrame({
+        "date": dates,
+        "log_return": returns,
+        "close": 100 + np.cumsum(returns),
+    })
+
+    triplets_data = [
+        {
+            "rank": 1,
+            "triplet_str": "Fed cuts rates",
+            "group_size": 10,
+            "matches": [
+                {"date": dates[i].strftime("%Y-%m-%dT10:00:00Z")}
+                for i in range(n)
+                for _ in range(int(t1_counts[i]))
+            ],
+        },
+        {
+            "rank": 2,
+            "triplet_str": "Oil prices surge",
+            "group_size": 5,
+            "matches": [
+                {"date": dates[i].strftime("%Y-%m-%dT10:00:00Z")}
+                for i in range(n)
+                for _ in range(int(t2_counts[i]))
+            ],
+        },
+    ]
+
+    # Daily sentiment
+    sentiment_df = pd.DataFrame({
+        "date": dates,
+        "total_articles": np.random.randint(10, 50, size=n),
+        "mean_sentiment": np.random.uniform(-0.5, 0.5, size=n),
+        "std_sentiment": np.random.uniform(0.1, 0.3, size=n),
+        "num_very_positive": np.random.randint(0, 10, size=n),
+        "num_positive": np.random.randint(5, 20, size=n),
+        "num_neutral": np.random.randint(5, 20, size=n),
+        "num_negative": np.random.randint(0, 10, size=n),
+        "num_very_negative": np.random.randint(0, 5, size=n),
+        "pos_ratio": np.random.uniform(0.2, 0.6, size=n),
+        "neg_ratio": np.random.uniform(0.1, 0.4, size=n),
+        "sentiment_spread": np.random.uniform(-0.3, 0.3, size=n),
+    })
+
+    plots_dir = tmp_path / "var_comp_plots"
+    comp_res = run_sentiment_triplet_var_comparison(
+        market_df=market_df,
+        triplets_data=triplets_data,
+        daily_sentiment_df=sentiment_df,
+        ticker_name="SPY_TEST",
+        target_metric="log_return",
+        max_lags=2,
+        irf_periods=5,
+        plots_dir=plots_dir,
+    )
+
+    assert comp_res is not None
+    assert comp_res.ticker == "SPY_TEST"
+    assert comp_res.target_metric == "log_return"
+
+    # Check Model 1 (only sentiment)
+    assert comp_res.model_only_sentiment.model_name == "Only Sentiment"
+    assert comp_res.model_only_sentiment.selected_lag >= 1
+    assert comp_res.model_only_sentiment.irf_plot_path is not None
+    assert Path(comp_res.model_only_sentiment.irf_plot_path).exists()
+
+    # Check Model 2 (only triplets)
+    assert comp_res.model_only_triplets.model_name == "Only Triplets"
+    assert comp_res.model_only_triplets.selected_lag >= 1
+    assert comp_res.model_only_triplets.irf_plot_path is not None
+    assert Path(comp_res.model_only_triplets.irf_plot_path).exists()
+
+    # Check Model 3 (both)
+    assert comp_res.model_both.model_name == "Both (Triplets + Sentiment)"
+    assert comp_res.model_both.selected_lag >= 1
+    assert comp_res.model_both.triplets_granger_pvalue is not None
+    assert comp_res.model_both.sentiment_granger_pvalue is not None
+    assert comp_res.model_both.irf_plot_path is not None
+    assert Path(comp_res.model_both.irf_plot_path).exists()
+
+
+def test_varx_model_math_and_block_exogeneity():
+    from src.market_correlation import VARXModel
+    np.random.seed(42)
+    n = 150
+    dates = pd.date_range("2021-01-01", periods=n, freq="B")
+
+    # Exogenous news driver x
+    x = np.random.randn(n)
+    # Endogenous y explained by past y and past x
+    y = np.zeros(n)
+    for t in range(2, n):
+        y[t] = 0.3 * y[t-1] + 0.5 * x[t-1] + 0.1 * np.random.randn()
+
+    endog_s = pd.Series(y, index=dates, name="return")
+    exog_dict = {
+        "x_driver": pd.Series(x, index=dates),
+        "x_noise": pd.Series(np.random.randn(n), index=dates),
+    }
+
+    varx = VARXModel(endog_s, exog_dict)
+    varx.fit(p=2)
+
+    # In VARX with 1 endog and 2 exog with p=2:
+    # k = 1 (const) + 2 (y lags) + 4 (exog lags) = 7 parameters
+    assert varx.k_params == 7
+    assert varx.nobs == n - 2
+    assert varx.aic < 0
+
+    # Block test on x_driver should be highly significant
+    f_stat, p_val, df = varx.test_block_exogeneity(["x_driver"])
+    assert f_stat > 10.0
+    assert p_val < 0.001
+
+    # Block test on pure noise should be non-significant
+    f_noise, p_noise, _ = varx.test_block_exogeneity(["x_noise"])
+    assert p_noise > 0.05
+
+    # IRF simulation
+    irf, lower, upper = varx.compute_irf("x_driver", periods=5)
+    assert len(irf) == 6
+    # Impact at horizon 1 should match beta_1 (~0.5)
+    assert np.isclose(irf[1], 0.5, atol=0.2)
