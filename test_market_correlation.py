@@ -74,6 +74,62 @@ def test_align_triplet_counts_and_weekend_rollover():
     assert counts.loc[pd.Timestamp("2023-01-10")] == 0
 
 
+def test_align_triplet_match_rates_with_sentence_totals():
+    trading_days = [
+        pd.Timestamp("2023-01-06"),
+        pd.Timestamp("2023-01-09"),
+        pd.Timestamp("2023-01-10"),
+    ]
+
+    matches = [
+        {"date": "2023-01-06T10:00:00Z", "matches_above_threshold": 2},
+        {"date": "2023-01-07T12:00:00Z", "matches_above_threshold": 1},
+        {"date": "2023-01-08T09:00:00Z", "matches_above_threshold": 3},
+        {"date": "2023-01-09T08:00:00Z", "matches_above_threshold": 0},
+    ]
+    daily_sentence_totals = {
+        "2023-01-06": 10,
+        "2023-01-07": 5,
+        "2023-01-08": 5,
+        "2023-01-09": 10,
+    }
+
+    rates = align_triplet_counts_to_trading_days(
+        matches,
+        trading_days,
+        daily_sentence_totals=daily_sentence_totals,
+    )
+
+    assert rates.name == "triplet_match_rate"
+    assert np.isclose(rates.loc[pd.Timestamp("2023-01-06")], 2 / 10)
+    # Weekend accumulates numerator and denominator before dividing:
+    # (1 + 3 + 0 matched sentences) / (5 + 5 + 10 evaluated sentences)
+    assert np.isclose(rates.loc[pd.Timestamp("2023-01-09")], 4 / 20)
+    assert np.isclose(rates.loc[pd.Timestamp("2023-01-10")], 0.0)
+
+
+def test_align_triplet_match_rates_confirmed_only():
+    trading_days = [pd.Timestamp("2023-01-06")]
+    matches = [
+        {"date": "2023-01-06T10:00:00Z", "matches_above_threshold": 4, "entity_match": False},
+    ]
+
+    all_rates = align_triplet_counts_to_trading_days(
+        matches,
+        trading_days,
+        daily_sentence_totals={"2023-01-06": 10},
+    )
+    confirmed_rates = align_triplet_counts_to_trading_days(
+        matches,
+        trading_days,
+        use_confirmed_only=True,
+        daily_sentence_totals={"2023-01-06": 10},
+    )
+
+    assert np.isclose(all_rates.loc[pd.Timestamp("2023-01-06")], 0.4)
+    assert np.isclose(confirmed_rates.loc[pd.Timestamp("2023-01-06")], 0.0)
+
+
 def test_stationarity_differencing():
     np.random.seed(42)
     # Heavy trend / random walk (non-stationary)
@@ -452,6 +508,8 @@ def test_sentiment_computation_and_trading_day_rollover(tmp_path):
     assert daily["total_articles"].sum() == 4
     assert daily["num_very_positive"].sum() >= 1
     assert daily["num_very_negative"].sum() >= 1
+    assert "mean_abs_sentiment" in daily.columns
+    assert (daily["mean_abs_sentiment"] >= daily["mean_sentiment"].abs() - 1e-9).all()
 
     # Test rollover: Friday 2021-01-08 and Monday 2021-01-11
     trading_days = [pd.Timestamp("2021-01-08"), pd.Timestamp("2021-01-11"), pd.Timestamp("2021-01-12")]
@@ -467,6 +525,16 @@ def test_sentiment_computation_and_trading_day_rollover(tmp_path):
     # Tuesday has 0
     tue_row = aligned[aligned["date"] == pd.Timestamp("2021-01-12")].iloc[0]
     assert tue_row["total_articles"] == 0
+
+    # Mean absolute sentiment rolls up as an article-weighted average too.
+    sat_sun_mon = daily[daily["date"].isin(pd.to_datetime([
+        "2021-01-09", "2021-01-10", "2021-01-11"
+    ]))]
+    expected_abs = float(
+        (sat_sun_mon["mean_abs_sentiment"] * sat_sun_mon["total_articles"]).sum()
+        / sat_sun_mon["total_articles"].sum()
+    )
+    assert abs(mon_row["mean_abs_sentiment"] - round(expected_abs, 5)) < 1e-9
 
 
 def test_3_way_var_comparison_sentiment_triplets_both(tmp_path):

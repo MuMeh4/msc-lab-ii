@@ -1,9 +1,11 @@
 .vscode
 .venv
 .relatio.venv
+.opencode
 
 data
 lib
 **/__pycache__
 
 .env
+output/cache

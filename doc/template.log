@@ -1,0 +1,740 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.10.26)  17 NOV 2026 19:45
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**/home/zeleim/Documents/9felev/onlab/doc/template.tex
+(/home/zeleim/Documents/9felev/onlab/doc/template.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+(/usr/share/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(/usr/share/texmf-dist/tex/latex/base/size10.clo
+File: size10.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count275
+\c@section=\count276
+\c@subsection=\count277
+\c@subsubsection=\count278
+\c@paragraph=\count279
+\c@subparagraph=\count280
+\c@figure=\count281
+\c@table=\count282
+\abovecaptionskip=\skip49
+\belowcaptionskip=\skip50
+\bibindent=\dimen148
+)
+(/usr/share/texmf-dist/tex/latex/geometry/geometry.sty
+Package: geometry 2020/01/02 v5.9 Page Geometry
+
+(/usr/share/texmf-dist/tex/latex/graphics/keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks17
+)
+(/usr/share/texmf-dist/tex/generic/iftex/ifvtex.sty
+Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
+
+(/usr/share/texmf-dist/tex/generic/iftex/iftex.sty
+Package: iftex 2024/12/12 v1.0g TeX engine tests
+))
+\Gm@cnth=\count283
+\Gm@cntv=\count284
+\c@Gm@tempcnt=\count285
+\Gm@bindingoffset=\dimen149
+\Gm@wd@mp=\dimen150
+\Gm@odd@mp=\dimen151
+\Gm@even@mp=\dimen152
+\Gm@layoutwidth=\dimen153
+\Gm@layoutheight=\dimen154
+\Gm@layouthoffset=\dimen155
+\Gm@layoutvoffset=\dimen156
+\Gm@dimlist=\toks18
+)
+(/usr/share/texmf-dist/tex/generic/babel/babel.sty
+Package: babel 2026/02/14 v26.3 The multilingual framework for LuaLaTeX, pdfLaT
+eX and XeLaTeX
+\babel@savecnt=\count286
+LaTeX Encoding Info:    Redeclaring text command \ij (encoding OT1) on input li
+ne 2078.
+LaTeX Encoding Info:    Redeclaring text command \IJ (encoding OT1) on input li
+ne 2080.
+LaTeX Encoding Info:    Redeclaring text command \ij (encoding T1) on input lin
+e 2082.
+LaTeX Encoding Info:    Redeclaring text command \IJ (encoding T1) on input lin
+e 2083.
+LaTeX Encoding Info:    Ignoring declaration for text command \ij (encoding ?) 
+on input line 2084.
+LaTeX Encoding Info:    Ignoring declaration for text command \IJ (encoding ?) 
+on input line 2086.
+LaTeX Encoding Info:    Ignoring declaration for text command \SS (encoding ?) 
+on input line 2111.
+\U@D=\dimen157
+\l@unhyphenated=\language32
+
+(/usr/share/texmf-dist/tex/generic/babel/txtbabel.def)
+\bbl@readstream=\read2
+\bbl@dirlevel=\count287
+
+(/usr/share/texmf-dist/tex/generic/babel/locale/en/babel-english.tex)
+(/usr/share/texmf-dist/tex/generic/babel/locale/hu/babel-magyar.tex)
+Package babel Info: Importing font and identification data for english
+(babel)             from babel-en.ini. Reported on input line 4330.
+
+(/usr/share/texmf-dist/tex/generic/babel-english/english.ldf
+Language: english 2017/06/06 v3.3r English support from the babel system
+Package babel Info: Hyphen rules for 'british' set to \l@english
+(babel)             (\language0). Reported on input line 82.
+Package babel Info: Hyphen rules for 'UKenglish' set to \l@english
+(babel)             (\language0). Reported on input line 83.
+Package babel Info: Hyphen rules for 'canadian' set to \l@english
+(babel)             (\language0). Reported on input line 102.
+Package babel Info: Hyphen rules for 'australian' set to \l@english
+(babel)             (\language0). Reported on input line 105.
+Package babel Info: Hyphen rules for 'newzealand' set to \l@english
+(babel)             (\language0). Reported on input line 108.
+)
+Package babel Info: Importing font and identification data for magyar
+(babel)             from babel-hu.ini. Reported on input line 4330.
+ (./magyar.ldf
+Language: magyar 2007/10/19 v1.5 Magyar support from the babel v3.7 system
+Package babel Info: Making ` an active character on input line 2722.
+\c@footnote@add=\count288
+\c@footnote@ch=\count289
+))
+(/usr/share/texmf-dist/tex/latex/base/fontenc.sty
+Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
+)
+(/usr/share/texmf-dist/tex/latex/base/inputenc.sty
+Package: inputenc 2024/02/08 v1.3d Input encoding file
+\inpenc@prehook=\toks19
+\inpenc@posthook=\toks20
+)
+(/usr/share/texmf-dist/tex/latex/multirow/multirow.sty
+Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
+\multirow@colwidth=\skip51
+\multirow@cntb=\count290
+\multirow@dima=\skip52
+\bigstrutjot=\dimen158
+)
+(/usr/share/texmf-dist/tex/latex/booktabs/booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen159
+\lightrulewidth=\dimen160
+\cmidrulewidth=\dimen161
+\belowrulesep=\dimen162
+\belowbottomsep=\dimen163
+\aboverulesep=\dimen164
+\abovetopsep=\dimen165
+\cmidrulesep=\dimen166
+\cmidrulekern=\dimen167
+\defaultaddspace=\dimen168
+\@cmidla=\count291
+\@cmidlb=\count292
+\@aboverulesep=\dimen169
+\@belowrulesep=\dimen170
+\@thisruleclass=\count293
+\@lastruleclass=\count294
+\@thisrulewidth=\dimen171
+)
+(/usr/share/texmf-dist/tex/latex/psnfss/times.sty
+Package: times 2020/03/25 PSNFSS-v9.3 (SPQR) 
+)
+(/usr/share/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+
+(/usr/share/texmf-dist/tex/latex/graphics/graphics.sty
+Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
+
+(/usr/share/texmf-dist/tex/latex/graphics/trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+)
+(/usr/share/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 106.
+
+(/usr/share/texmf-dist/tex/latex/graphics-def/pdftex.def
+File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
+))
+\Gin@req@height=\dimen172
+\Gin@req@width=\dimen173
+)
+(/usr/share/texmf-dist/tex/latex/xurl/xurl.sty
+Package: xurl 2022/01/09 v 0.10 modify URL breaks
+
+(/usr/share/texmf-dist/tex/latex/url/url.sty
+\Urlmuskip=\muskip17
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+))
+(/usr/share/texmf-dist/tex/latex/hyperref/hyperref.sty
+Package: hyperref 2026-01-29 v7.01p Hypertext links for LaTeX
+
+(/usr/share/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+)
+(/usr/share/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+)
+(/usr/share/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+
+(/usr/share/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+)
+(/usr/share/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
+)
+
+(/usr/share/texmf-dist/tex/generic/infwarerr/infwarerr.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+))
+(/usr/share/texmf-dist/tex/latex/hycolor/hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+)
+(/usr/share/texmf-dist/tex/latex/hyperref/nameref.sty
+Package: nameref 2026-01-29 v2.58 Cross-referencing by name of section
+
+(/usr/share/texmf-dist/tex/latex/refcount/refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+)
+(/usr/share/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
+
+(/usr/share/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+))
+\c@section@level=\count295
+)
+(/usr/share/texmf-dist/tex/latex/etoolbox/etoolbox.sty
+Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count296
+)
+(/usr/share/texmf-dist/tex/generic/stringenc/stringenc.sty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
+)
+)
+\@linkdim=\dimen174
+\Hy@linkcounter=\count297
+\Hy@pagecounter=\count298
+
+(/usr/share/texmf-dist/tex/latex/hyperref/pd1enc.def
+File: pd1enc.def 2026-01-29 v7.01p Hyperref: PDFDocEncoding definition (HO)
+Now handling font encoding PD1 ...
+... no UTF-8 mapping file for font encoding PD1
+)
+(/usr/share/texmf-dist/tex/generic/intcalc/intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+\Hy@SavedSpaceFactor=\count299
+
+(/usr/share/texmf-dist/tex/latex/hyperref/puenc.def
+File: puenc.def 2026-01-29 v7.01p Hyperref: PDF Unicode definition (HO)
+Now handling font encoding PU ...
+... no UTF-8 mapping file for font encoding PU
+)
+Package hyperref Info: Option `colorlinks' set `true' on input line 4072.
+Package hyperref Info: Option `unicode' set `true' on input line 4072.
+Package hyperref Info: Option `breaklinks' set `true' on input line 4072.
+Package hyperref Info: Hyper figures OFF on input line 4201.
+Package hyperref Info: Link nesting OFF on input line 4206.
+Package hyperref Info: Hyper index ON on input line 4209.
+Package hyperref Info: Plain pages OFF on input line 4216.
+Package hyperref Info: Backreferencing OFF on input line 4221.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4468.
+\c@Hy@tempcnt=\count300
+LaTeX Info: Redefining \url on input line 4807.
+\XeTeXLinkMargin=\dimen175
+
+(/usr/share/texmf-dist/tex/generic/bitset/bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+
+(/usr/share/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
+)
+))
+\Fld@menulength=\count301
+\Field@Width=\dimen176
+\Fld@charsize=\dimen177
+Package hyperref Info: Hyper figures OFF on input line 6084.
+Package hyperref Info: Link nesting OFF on input line 6089.
+Package hyperref Info: Hyper index ON on input line 6092.
+Package hyperref Info: backreferencing OFF on input line 6099.
+Package hyperref Info: Link coloring ON on input line 6102.
+Package hyperref Info: Link coloring with OCG OFF on input line 6109.
+Package hyperref Info: PDF/A mode OFF on input line 6114.
+\Hy@abspage=\count302
+\c@Item=\count303
+\c@Hfootnote=\count304
+)
+Package hyperref Info: Driver (autodetected): hpdftex.
+
+(/usr/share/texmf-dist/tex/latex/hyperref/hpdftex.def
+File: hpdftex.def 2026-01-29 v7.01p Hyperref driver for pdfTeX
+\Fld@listcount=\count305
+\c@bookmark@seq@number=\count306
+
+(/usr/share/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
+
+(/usr/share/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
+84.
+)
+\Hy@SectionHShift=\skip53
+)
+LaTeX Font Info:    Trying to load font information for T1+ptm on input line 97
+.
+
+(/usr/share/texmf-dist/tex/latex/psnfss/t1ptm.fd
+File: t1ptm.fd 2001/06/04 font definitions for T1/ptm.
+)
+(/usr/share/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
+File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count307
+)
+(./template.aux)
+\openout1 = `template.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 97.
+LaTeX Font Info:    ... okay on input line 97.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 97.
+LaTeX Font Info:    ... okay on input line 97.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 97.
+LaTeX Font Info:    ... okay on input line 97.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 97.
+LaTeX Font Info:    ... okay on input line 97.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 97.
+LaTeX Font Info:    ... okay on input line 97.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 97.
+LaTeX Font Info:    ... okay on input line 97.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 97.
+LaTeX Font Info:    ... okay on input line 97.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 97.
+LaTeX Font Info:    ... okay on input line 97.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 97.
+LaTeX Font Info:    ... okay on input line 97.
+
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+*geometry* verbose mode - [ preamble ] result:
+* driver: pdftex
+* paper: a4paper
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: 
+* h-part:(L,W,R)=(85.35826pt, 426.79135pt, 85.35826pt)
+* v-part:(T,H,B)=(85.35826pt, 674.33032pt, 85.35826pt)
+* \paperwidth=597.50787pt
+* \paperheight=845.04684pt
+* \textwidth=426.79135pt
+* \textheight=674.33032pt
+* \oddsidemargin=13.08827pt
+* \evensidemargin=13.08827pt
+* \topmargin=-23.91173pt
+* \headheight=12.0pt
+* \headsep=25.0pt
+* \topskip=10.0pt
+* \footskip=30.0pt
+* \marginparwidth=57.0pt
+* \marginparsep=11.0pt
+* \columnsep=10.0pt
+* \skip\footins=9.0pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+
+LaTeX Warning: Please use \usepackage[latin2]{inputenc} with
+               \usepackage[magyar]{babel}.
+
+(/usr/share/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count308
+\scratchdimen=\dimen178
+\scratchbox=\box53
+\nofMPsegments=\count309
+\nofMParguments=\count310
+\everyMPshowfont=\toks21
+\MPscratchCnt=\count311
+\MPscratchDim=\dimen179
+\MPnumerator=\count312
+\makeMPintoPDFobject=\count313
+\everyMPtoPDFconversion=\toks22
+) (/usr/share/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+
+(/usr/share/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
+e
+))
+(/usr/share/texmf-dist/tex/latex/graphics/color.sty
+Package: color 2025/01/14 v1.3e Standard LaTeX Color (DPC)
+
+(/usr/share/texmf-dist/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package color Info: Driver file: pdftex.def on input line 149.
+
+(/usr/share/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+Package hyperref Info: Link coloring ON on input line 97.
+ (./template.out)
+(./template.out)
+\@outlinefile=\write3
+\openout3 = `template.out'.
+
+ (/usr/share/texmf-dist/tex/latex/base/article.cls
+LaTeX Info: Redefining \cal on input line 497.
+LaTeX Info: Redefining \mit on input line 498.
+)
+Package babel Info: 'magyar' activates 'magyar' shorthands.
+(babel)             Reported on input line 97.
+
+(./onlabmacros.tex)
+
+! LaTeX Error: File `bme_logo' not found.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.107       \includegraphics[width=12cm]{bme_logo}
+                                                  
+I could not locate the file with any of these extensions:
+.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPEG,.JBIG2,.JB2,.eps
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <7> on input line 133.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <5> on input line 133.
+LaTeX Font Info:    Trying to load font information for T1+pcr on input line 13
+3.
+(/usr/share/texmf-dist/tex/latex/psnfss/t1pcr.fd
+File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
+)
+Underfull \hbox (badness 10000) in paragraph at lines 147--148
+
+ []
+
+(/usr/share/texmf-dist/tex/generic/stringenc/se-pdfdoc.def
+File: se-pdfdoc.def 2019/11/29 v1.12 stringenc: PDFDocEncoding
+) [1
+
+
+{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf-dist/fonts
+/enc/dvips/base/8r.enc}]
+
+LaTeX Warning: Citation `NBERw23075' on page 1 undefined on input line 162.
+
+
+LaTeX Warning: Citation `NBERw22143' on page 1 undefined on input line 165.
+
+
+LaTeX Warning: Citation `Dohmen2006' on page 1 undefined on input line 167.
+
+
+LaTeX Warning: Citation `NBERw23075' on page 1 undefined on input line 171.
+
+
+LaTeX Warning: Citation `Kermack1927' on page 1 undefined on input line 172.
+
+
+LaTeX Warning: File `figs/sir.pdf' not found on input line 177.
+
+
+! Package pdftex.def Error: File `figs/sir.pdf' not found: using draft setting.
+
+
+See the pdftex.def package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.177 ...aphics[width=0.6\textwidth]{figs/sir.pdf}
+                                                  
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+
+LaTeX Warning: Citation `Ravenhall2018' on page 1 undefined on input line 178.
+
+
+LaTeX Warning: Citation `Ravenhall2018' on page 1 undefined on input line 178.
+
+
+LaTeX Warning: File `figs/tedspread.pdf' not found on input line 184.
+
+
+! Package pdftex.def Error: File `figs/tedspread.pdf' not found: using draft se
+tting.
+
+See the pdftex.def package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.184 ...[width=0.6\textwidth]{figs/tedspread.pdf}
+                                                  
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+
+LaTeX Warning: Citation `Nicklay2015' on page 1 undefined on input line 185.
+
+
+LaTeX Warning: Citation `Nicklay2015' on page 1 undefined on input line 185.
+
+
+LaTeX Warning: Citation `Kermack1927' on page 1 undefined on input line 189.
+
+
+pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
+been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.194 
+       [1]
+
+LaTeX Warning: Citation `OpenAI2024' on page 2 undefined on input line 198.
+
+
+LaTeX Warning: Citation `Schmidt2025' on page 2 undefined on input line 198.
+
+[2]
+
+LaTeX Warning: Citation `Ferrell2025' on page 3 undefined on input line 222.
+
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <9> on input line 234.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <6> on input line 234.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <8> on input line 244.
+
+LaTeX Warning: Citation `Churchill2022' on page 3 undefined on input line 265.
+
+[3]
+
+LaTeX Warning: Citation `Blei2003' on page 4 undefined on input line 267.
+
+
+LaTeX Warning: Citation `Grootendorst2022' on page 4 undefined on input line 26
+9.
+
+
+LaTeX Warning: Citation `github-repo' on page 4 undefined on input line 283.
+
+
+LaTeX Warning: Citation `Reimers2019' on page 4 undefined on input line 286.
+
+LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 2
+88.
+(/usr/share/texmf-dist/tex/latex/psnfss/ts1ptm.fd
+File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
+)
+
+LaTeX Warning: Citation `all-MiniLM-L6-v2' on page 4 undefined on input line 28
+8.
+
+
+LaTeX Warning: Citation `Araci2019' on page 4 undefined on input line 289.
+
+
+LaTeX Warning: Citation `ProsusAI-finbert' on page 4 undefined on input line 28
+9.
+
+
+LaTeX Warning: Citation `McInnes2018' on page 4 undefined on input line 295.
+
+
+LaTeX Warning: Citation `Campello2013' on page 4 undefined on input line 296.
+
+[4]
+Overfull \hbox (1.36887pt too wide) in paragraph at lines 326--327
+[]\T1/pcr/m/n/10 'stock'\T1/ptm/m/n/10 , \T1/pcr/m/n/10 'fall'\T1/ptm/m/n/10 , 
+\T1/pcr/m/n/10 'low'\T1/ptm/m/n/10 , \T1/pcr/m/n/10 'slip'\T1/ptm/m/n/10 , \T1/
+pcr/m/n/10 'dollar'\T1/ptm/m/n/10 , \T1/pcr/m/n/10 'share'\T1/ptm/m/n/10 , \T1/
+pcr/m/n/10 'drop'\T1/ptm/m/n/10 , \T1/pcr/m/n/10 'lower'\T1/ptm/m/n/10 , \T1/pc
+r/m/n/10 'wall
+ []
+
+
+Overfull \hbox (29.34885pt too wide) in paragraph at lines 335--336
+[]\T1/pcr/m/n/10 'mugabe'\T1/ptm/m/n/10 , \T1/pcr/m/n/10 'poll'\T1/ptm/m/n/10 ,
+ \T1/pcr/m/n/10 'defeat'\T1/ptm/m/n/10 , \T1/pcr/m/n/10 'concede'\T1/ptm/m/n/10
+ , \T1/pcr/m/n/10 'mdc'\T1/ptm/m/n/10 , \T1/pcr/m/n/10 'election'\T1/ptm/m/n/10
+ , \T1/pcr/m/n/10 'uganda'\T1/ptm/m/n/10 , \T1/pcr/m/n/10 'crisis'\T1/ptm/m/n/1
+0 ,
+ []
+
+[5]
+Overfull \hbox (12.82883pt too wide) in paragraph at lines 346--347
+[]\T1/pcr/m/n/10 'sell'\T1/ptm/m/n/10 , \T1/pcr/m/n/10 'buy'\T1/ptm/m/n/10 , \T
+1/pcr/m/n/10 'raise'\T1/ptm/m/n/10 , \T1/pcr/m/n/10 'share'\T1/ptm/m/n/10 , \T1
+/pcr/m/n/10 'share buyback'\T1/ptm/m/n/10 , \T1/pcr/m/n/10 'new issue'\T1/ptm/m
+/n/10 , \T1/pcr/m/n/10 'buyback'\T1/ptm/m/n/10 ,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 378--378
+[]\T1/pcr/m/n/9 'iran'\T1/ptm/m/n/9 , \T1/pcr/m/n/9 'troop'\T1/ptm/m/n/9 , \T1/
+pcr/m/n/9 'iraq'\T1/ptm/m/n/9 , \T1/pcr/m/n/9 'missile'\T1/ptm/m/n/9 ,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 379--379
+[]\T1/pcr/m/n/9 'housing'\T1/ptm/m/n/9 , \T1/pcr/m/n/9 'slump'\T1/ptm/m/n/9 , \
+T1/pcr/m/n/9 'real estate'\T1/ptm/m/n/9 ,
+ []
+
+
+Underfull \hbox (badness 2134) in paragraph at lines 380--380
+[]\T1/pcr/m/n/9 'crisis'\T1/ptm/m/n/9 , \T1/pcr/m/n/9 'collapse'\T1/ptm/m/n/9 ,
+ \T1/pcr/m/n/9 'bailout'\T1/ptm/m/n/9 , \T1/pcr/m/n/9 'crash'\T1/ptm/m/n/9 ,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 382--382
+[]\T1/pcr/m/n/9 'renewable'\T1/ptm/m/n/9 , \T1/pcr/m/n/9 'solar'\T1/ptm/m/n/9 ,
+ \T1/pcr/m/n/9 'wind'\T1/ptm/m/n/9 , \T1/pcr/m/n/9 'hydro'\T1/ptm/m/n/9 ,
+ []
+
+
+Underfull \hbox (badness 1484) in paragraph at lines 383--383
+[]\T1/ptm/m/n/9 Vezeték nél-kü-li há-ló-za-tok és mo-bil-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 383--383
+[]\T1/pcr/m/n/9 'wireless'\T1/ptm/m/n/9 , \T1/pcr/m/n/9 'network'\T1/ptm/m/n/9 
+, \T1/pcr/m/n/9 'broadband'\T1/ptm/m/n/9 ,
+ []
+
+
+Overfull \hbox (23.99997pt too wide) in paragraph at lines 372--387
+ [][] 
+ []
+
+
+LaTeX Warning: Citation `github-repo' on page 6 undefined on input line 394.
+
+[6] [7]
+
+LaTeX Warning: File `figs/topic_spy_correlation_heatmap.pdf' not found on input
+ line 422.
+
+
+! Package pdftex.def Error: File `figs/topic_spy_correlation_heatmap.pdf' not f
+ound: using draft setting.
+
+See the pdftex.def package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.422 ...]{figs/topic_spy_correlation_heatmap.pdf}
+                                                  
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+
+LaTeX Warning: File `figs/lagged_word_spy_correlation_heatmap.pdf' not found on
+ input line 431.
+
+
+! Package pdftex.def Error: File `figs/lagged_word_spy_correlation_heatmap.pdf'
+ not found: using draft setting.
+
+See the pdftex.def package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.431 .../lagged_word_spy_correlation_heatmap.pdf}
+                                                  
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+
+LaTeX Warning: Citation `Taylor2018' on page 8 undefined on input line 440.
+
+[8] [9]
+
+LaTeX Warning: File `figs/prophet_forecast_analysis.pdf' not found on input lin
+e 454.
+
+
+! Package pdftex.def Error: File `figs/prophet_forecast_analysis.pdf' not found
+: using draft setting.
+
+See the pdftex.def package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.454 ...idth]{figs/prophet_forecast_analysis.pdf}
+                                                  
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+[10] [11] (./template.bbl
+Underfull \hbox (badness 1975) in paragraph at lines 183--191
+[]\T1/ptm/m/n/8 OpenAI[]:[]Aaron Hurst[]Adam Le-rer[]Adam P Go-u-cher[]Adam Per
+-el-man[]Aditya Ra-mesh[]Aidan Clark[]AJ Ost-
+ []
+
+) [12] (./template.aux)
+ ***********
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+ ***********
+
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `template.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `template.out':
+(rerunfilecheck)             Before: 46C268A6D85AFD62AAF1FA5522760805;1967
+(rerunfilecheck)             After:  9158DE41CD7A17DBD3B2412CE186E614;2066.
+ ) 
+Here is how much of TeX's memory you used:
+ 11996 strings out of 468904
+ 194318 string characters out of 5454205
+ 635988 words of memory out of 5000000
+ 40468 multiletter control sequences out of 15000+600000
+ 673458 words of font info for 87 fonts, out of 8000000 for 9000
+ 350 hyphenation exceptions out of 8191
+ 75i,18n,79p,974b,593s stack positions out of 10000i,1000n,20000p,200000b,200000s
+
+pdfTeX warning (dest): name{Hfootnote.1} has been referenced but does not exist
+, replaced by a fixed one
+
+</usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/te
+xmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texmf-dist/fonts/
+type1/urw/courier/ucrb8a.pfb></usr/share/texmf-dist/fonts/type1/urw/courier/ucr
+r8a.pfb></usr/share/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/tex
+mf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texmf-dist/fonts/type1/urw
+/times/utmr8a.pfb></usr/share/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on template.pdf (13 pages, 145892 bytes).
+PDF statistics:
+ 237 PDF objects out of 1000 (max. 8388607)
+ 203 compressed objects within 3 object streams
+ 56 named destinations out of 1000 (max. 500000)
+ 113 words of extra memory for PDF output out of 10000 (max. 10000000)
+

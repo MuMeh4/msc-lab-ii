@@ -1,6 +1,13 @@
+import sys
+
 import numpy as np
 import pandas as pd
 import pytest
+
+# Mirror src/triplet_verification.py: sentence-transformers imports torchvision
+# only when available, and the local torchvision package is incompatible.
+# Register the stub before the importorskip checks.
+sys.modules.setdefault("torchvision", None)
 
 pytest.importorskip("nltk")
 pytest.importorskip("sentence_transformers")
@@ -78,3 +85,59 @@ def test_batch_entity_check_rejects_semantic_false_positive():
 
     assert results[0]["found_articles"] == 0
     assert len(results[0]["rejected_matches"]) == 1
+    assert results[0]["rejected_matches"][0]["matches_above_threshold"] == 1
+    assert results[0]["daily_sentence_totals"] == {"2026-01-01": 1}
+
+
+def test_batch_records_matches_above_threshold_and_daily_totals():
+    triplet = {"agent": "Federal Reserve", "verb": "raise", "patient": "interest rates"}
+    articles = pd.DataFrame(
+        {
+            "Article": [
+                "The Federal Reserve raised interest rates. "
+                "The European Central Bank held rates. "
+                "Markets rose afterwards."
+            ],
+            "Headline": ["Rates decision"],
+            "Date": ["2026-01-01"],
+        }
+    )
+
+    results = evaluate_triplets_on_articles_batch(
+        [triplet],
+        articles,
+        x=1,
+        threshold=0.5,
+        model=FakeEmbeddingModel(),
+        article_chunk_size=1,
+        print_summary=False,
+    )
+
+    assert results[0]["found_articles"] == 1
+    assert results[0]["matches"][0]["matches_above_threshold"] == 3
+    assert results[0]["daily_sentence_totals"] == {"2026-01-01": 3}
+
+
+def test_batch_daily_total_counts_non_matching_articles():
+    triplet = {"agent": "Federal Reserve", "verb": "raise", "patient": "interest rates"}
+    articles = pd.DataFrame(
+        {
+            "Article": ["The Federal Reserve raised interest rates. Markets rose."],
+            "Headline": ["Rates decision"],
+            "Date": ["2026-01-02"],
+        }
+    )
+
+    results = evaluate_triplets_on_articles_batch(
+        [triplet],
+        articles,
+        x=1,
+        threshold=10.0,  # impossible threshold: no match, but sentences still count
+        model=FakeEmbeddingModel(),
+        article_chunk_size=1,
+        print_summary=False,
+    )
+
+    assert results[0]["found_articles"] == 0
+    # The denominator includes all evaluated sentences, not only matched ones.
+    assert results[0]["daily_sentence_totals"] == {"2026-01-02": 2}

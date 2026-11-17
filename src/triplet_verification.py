@@ -73,6 +73,19 @@ def _normalize_entity_text(value: str) -> str:
     return re.sub(r"\s+", " ", normalized).strip()
 
 
+def _date_key(value: Any) -> Optional[str]:
+    """Normalize a date-like value to a UTC calendar date string (YYYY-MM-DD)."""
+    if value is None:
+        return None
+    try:
+        timestamp = pd.to_datetime(str(value), utc=True, errors="coerce")
+    except (TypeError, ValueError):
+        return None
+    if pd.isna(timestamp):
+        return None
+    return pd.Timestamp(timestamp).strftime("%Y-%m-%d")
+
+
 def check_triplet_entities(
     triplet: Union[Dict[str, str], List[str], Tuple[str, ...], str],
     text: str,
@@ -197,6 +210,7 @@ def check_triplet_in_text(
             - max_similarity (float): highest cosine similarity observed
             - best_match (str): text chunk that yielded the highest similarity
             - top_matches (list): top_k matching chunks with similarity scores
+            - num_chunks (int): number of evaluated sentence chunks in the text
     """
     triplet_phrase = triplet_to_string(triplet)
     chunks = chunk_text_into_sliding_windows(text, window_size=window_size, step=step)
@@ -213,6 +227,7 @@ def check_triplet_in_text(
             "max_similarity": 0.0,
             "best_match": None,
             "top_matches": [],
+            "num_chunks": 0,
         }
 
     # Encode triplet and text chunks into dense vector space
@@ -251,6 +266,7 @@ def check_triplet_in_text(
         "max_similarity": max_sim,
         "best_match": chunks[ranked_indices[0]],
         "top_matches": top_matches,
+        "num_chunks": len(chunks),
     }
 
 
@@ -300,6 +316,10 @@ def check_triplet_on_random_articles(
 ) -> Dict[str, Any]:
     """
     Checks semantic presence of a given triplet in a random sample of `x` articles from `articles_df`.
+
+    Returns the per-article matches plus ``daily_sentence_totals``, a mapping of
+    calendar date to the number of evaluated sentence chunks, which downstream
+    market analysis uses to compute daily sentence match rates.
     """
     if model is None:
         model = get_embedding_model()
@@ -316,6 +336,7 @@ def check_triplet_on_random_articles(
     found_articles = 0
     matches = []
     rejected_matches = []
+    daily_sentence_totals: Dict[str, int] = {}
 
     for idx, row in sampled_df.iterrows():
         article_text = row.get("Article")
@@ -332,6 +353,12 @@ def check_triplet_on_random_articles(
             entity_check=entity_check,
             aliases=aliases,
         )
+
+        date_key = _date_key(row.get("Date"))
+        if date_key is not None:
+            daily_sentence_totals[date_key] = (
+                daily_sentence_totals.get(date_key, 0) + int(res.get("num_chunks", 0))
+            )
 
         if res["found"]:
             found_articles += 1
@@ -369,6 +396,7 @@ def check_triplet_on_random_articles(
                     "headline": row.get("Headline", "N/A"),
                     "date": row.get("Date", "N/A"),
                     "max_similarity": res["max_similarity"],
+                    "matches_above_threshold": res.get("found_num", 1),
                     "best_match": res["best_match"],
                     "entity_match": res["entity_match"],
                     "entity_reason": res["entity_reason"],
@@ -385,6 +413,7 @@ def check_triplet_on_random_articles(
         "checked_articles": n_samples,
         "found_articles": found_articles,
         "matches": matches,
+        "daily_sentence_totals": daily_sentence_totals,
     }
     if entity_check:
         result["rejected_matches"] = rejected_matches
@@ -413,7 +442,13 @@ def evaluate_triplets_on_articles_batch(
 
     Returns:
         list of dicts matching evaluate_triplets_on_articles format:
-            [{'triplet': ..., 'triplet_str': ..., 'checked_articles': ..., 'found_articles': ..., 'matches': [...]}, ...]
+            [{'triplet': ..., 'triplet_str': ..., 'checked_articles': ..., 'found_articles': ...,
+              'matches': [...], 'daily_sentence_totals': {'YYYY-MM-DD': n_sentences}}, ...]
+
+        Each match includes ``matches_above_threshold``, the number of sentence
+        chunks in that article whose similarity meets the threshold. The
+        ``daily_sentence_totals`` mapping records the denominator needed to turn
+        daily matched-article counts into daily sentence match rates.
     """
     if model is None:
         model = get_embedding_model()
@@ -435,6 +470,8 @@ def evaluate_triplets_on_articles_batch(
     all_matches: List[List[Dict[str, Any]]] = [[] for _ in triplets]
     all_rejected_matches: List[List[Dict[str, Any]]] = [[] for _ in triplets]
     total_valid_articles = 0
+    # Calendar date -> number of evaluated sentence chunks across all sampled articles.
+    daily_sentence_totals: Dict[str, int] = {}
 
     # Stream articles in chunks to prevent memory explosion
     num_chunks = int(np.ceil(n_samples / article_chunk_size))
@@ -459,7 +496,13 @@ def evaluate_triplets_on_articles_batch(
             s_idx = len(chunk_sentences)
             chunk_sentences.extend(windows)
             e_idx = len(chunk_sentences)
-            article_spans.append((idx, row.get("Headline", "N/A"), row.get("Date", "N/A"), s_idx, e_idx))
+            date_value = row.get("Date", "N/A")
+            date_key = _date_key(date_value)
+            if date_key is not None:
+                daily_sentence_totals[date_key] = (
+                    daily_sentence_totals.get(date_key, 0) + len(windows)
+                )
+            article_spans.append((idx, row.get("Headline", "N/A"), date_value, s_idx, e_idx))
 
         if not chunk_sentences:
             continue
@@ -497,6 +540,7 @@ def evaluate_triplets_on_articles_batch(
                         "headline": headline,
                         "date": date,
                         "max_similarity": max_sim,
+                        "matches_above_threshold": int(np.count_nonzero(span_sims >= threshold)),
                         "best_match": best_match,
                     }
                     if entity_check:
@@ -527,6 +571,7 @@ def evaluate_triplets_on_articles_batch(
                 "checked_articles": total_valid_articles,
                 "found_articles": len(matches),
                 "matches": matches,
+                "daily_sentence_totals": daily_sentence_totals,
             }
         )
         if entity_check:

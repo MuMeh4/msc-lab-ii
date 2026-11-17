@@ -3,6 +3,7 @@ Daily News Sentiment Calculation and Market Alignment Module.
 
 Computes fine-grained daily sentiment scores from financial news headlines/summaries:
 - Average compound sentiment score
+- Average absolute compound sentiment score (news intensity / emotional strength)
 - Standard deviation of sentiment
 - Count of very positive (compound >= 0.5)
 - Count of positive (0.05 <= compound < 0.5)
@@ -116,6 +117,7 @@ def compute_daily_sentiment(
         num_vneg = int(grp["is_very_neg"].sum())
 
         mean_cmp = float(grp["compound"].mean())
+        mean_abs_cmp = float(grp["compound"].abs().mean())
         std_cmp = float(grp["compound"].std()) if total_arts > 1 else 0.0
         if np.isnan(std_cmp):
             std_cmp = 0.0
@@ -128,6 +130,7 @@ def compute_daily_sentiment(
             "date": pd.Timestamp(cal_date),
             "total_articles": total_arts,
             "mean_sentiment": round(mean_cmp, 5),
+            "mean_abs_sentiment": round(mean_abs_cmp, 5),
             "std_sentiment": round(std_cmp, 5),
             "num_very_positive": num_vpos,
             "num_positive": num_pos,
@@ -189,7 +192,7 @@ def align_sentiment_to_trading_days(
     Rolls forward weekend and holiday news sentiment to the next trading day.
 
     For count metrics (num_very_positive, num_positive, etc.): sums counts into the next trading day.
-    For mean_sentiment: weighted average by total_articles across the days rolled into that session.
+    For mean_sentiment / mean_abs_sentiment: weighted average by total_articles across the days rolled into that session.
     For sentiment_spread / ratios: recalculated from rolled counts.
 
     Args:
@@ -237,11 +240,18 @@ def align_sentiment_to_trading_days(
         # Weighted average mean_sentiment
         if tot_arts > 0:
             weighted_mean = float((grp["mean_sentiment"] * grp["total_articles"]).sum() / tot_arts)
+            if "mean_abs_sentiment" in grp.columns:
+                weighted_abs = float(
+                    (grp["mean_abs_sentiment"] * grp["total_articles"]).sum() / tot_arts
+                )
+            else:
+                weighted_abs = 0.0
             pos_ratio = (num_pos + num_vpos) / tot_arts
             neg_ratio = (num_neg + num_vneg) / tot_arts
             sentiment_spread = pos_ratio - neg_ratio
         else:
             weighted_mean = 0.0
+            weighted_abs = 0.0
             pos_ratio = 0.0
             neg_ratio = 0.0
             sentiment_spread = 0.0
@@ -250,6 +260,7 @@ def align_sentiment_to_trading_days(
             "date": t_ts,
             "total_articles": tot_arts,
             "mean_sentiment": round(weighted_mean, 5),
+            "mean_abs_sentiment": round(weighted_abs, 5),
             "num_very_positive": num_vpos,
             "num_positive": num_pos,
             "num_neutral": num_neu,
@@ -267,6 +278,7 @@ def align_sentiment_to_trading_days(
                 "date": t_ts,
                 "total_articles": 0,
                 "mean_sentiment": 0.0,
+                "mean_abs_sentiment": 0.0,
                 "num_very_positive": 0,
                 "num_positive": 0,
                 "num_neutral": 0,

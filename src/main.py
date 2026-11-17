@@ -34,6 +34,7 @@ import matplotlib
 matplotlib.use("Agg")  # Non-interactive backend for headless execution
 import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
+import matplotlib.ticker as mtick
 import numpy as np
 import pandas as pd
 
@@ -57,6 +58,7 @@ from src.market_correlation import (
     generate_ticker_config_template,
     run_market_cross_correlation_analysis,
 )
+from src.signal_comparison import run_signal_correlation_comparison
 
 
 def parse_arguments() -> argparse.Namespace:
@@ -386,8 +388,101 @@ def parse_arguments() -> argparse.Namespace:
         help="Output directory (default: output)",
     )
 
+    # -------------------------------------------------------------------------
+    # Subcommand: compare
+    # -------------------------------------------------------------------------
+    compare_parser = subparsers.add_parser(
+        "compare",
+        help="Compare aggregate triplet count/rate and daily sentiment/news volume against market returns and volume",
+    )
+    compare_parser.add_argument(
+        "--evaluated-triplets-path",
+        type=str,
+        default="output/evaluated_triplets.json",
+        help="Path to saved evaluated triplets JSON (default: output/evaluated_triplets.json)",
+    )
+    compare_parser.add_argument(
+        "--sentiment-file",
+        type=str,
+        default="output/daily_news_sentiment.csv",
+        help="Path to daily sentiment CSV (default: output/daily_news_sentiment.csv)",
+    )
+    compare_parser.add_argument(
+        "--market-files",
+        type=str,
+        nargs="*",
+        default=None,
+        help="Path(s) to local market data CSV/Parquet file(s) (optional; fallback to ticker download)",
+    )
+    compare_parser.add_argument(
+        "--ticker",
+        type=str,
+        default="SPY",
+        help="Market ticker to compare against (default: SPY)",
+    )
+    compare_parser.add_argument(
+        "--metrics",
+        type=str,
+        default="log_return,abs_return,log_volume_change",
+        help="Comma-separated market metrics (default: log_return,abs_return,log_volume_change)",
+    )
+    compare_parser.add_argument(
+        "--max-lags",
+        type=int,
+        default=5,
+        help="Maximum lag in aggregation periods for the correlation scan (default: 5)",
+    )
+    compare_parser.add_argument(
+        "--aggregation",
+        type=str,
+        default="daily",
+        choices=["daily", "weekly", "monthly"],
+        help="Aggregate news signals and market metrics before correlating (default: daily)",
+    )
+    compare_parser.add_argument(
+        "--alpha",
+        type=float,
+        default=0.05,
+        help="FDR significance level (default: 0.05)",
+    )
+    compare_parser.add_argument(
+        "--confirmed-only",
+        action="store_true",
+        help="Count only entity-confirmed triplet matches",
+    )
+    compare_parser.add_argument(
+        "--text-source",
+        type=str,
+        default="Headline",
+        choices=["Headline", "Summary", "Headline+Summary"],
+        help="Article field used if sentiment must be recomputed (default: Headline)",
+    )
+    compare_parser.add_argument(
+        "--force-sentiment-recompute",
+        action="store_true",
+        help="Recompute daily sentiment even if the cache exists",
+    )
+    compare_parser.add_argument(
+        "--start-date",
+        type=str,
+        default=None,
+        help="Optional start date filter (YYYY-MM-DD)",
+    )
+    compare_parser.add_argument(
+        "--end-date",
+        type=str,
+        default=None,
+        help="Optional end date filter (YYYY-MM-DD)",
+    )
+    compare_parser.add_argument(
+        "--output-dir",
+        type=str,
+        default="output",
+        help="Output directory (default: output)",
+    )
+
     # Backwards compatibility: if invoked without a subcommand, default to 'pipeline'
-    if len(sys.argv) > 1 and sys.argv[1] not in ["pipeline", "analyze", "sentiment", "-h", "--help"]:
+    if len(sys.argv) > 1 and sys.argv[1] not in ["pipeline", "analyze", "sentiment", "compare", "-h", "--help"]:
         sys.argv.insert(1, "pipeline")
     elif len(sys.argv) == 1:
         sys.argv.append("pipeline")
@@ -402,12 +497,40 @@ def plot_triplet_occurrences(
 ) -> List[Path]:
     """
     Plots semantic and entity-confirmed occurrence timelines by date.
+
+    When evaluated results carry ``daily_sentence_totals``, monthly bars show the
+    normalized sentence match rate (matched sentences / evaluated sentences)
+    instead of raw article counts. Legacy results without those totals fall back
+    to article counts.
     """
 
     def get_match_sets(result: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
         confirmed_matches = result.get("matches", [])
         rejected_matches = result.get("rejected_matches", [])
         return confirmed_matches + rejected_matches, confirmed_matches
+
+    def get_sentence_denominator(result: Dict[str, Any]) -> float:
+        """Total evaluated sentences across all calendar days for one result."""
+        totals = result.get("daily_sentence_totals") or {}
+        total = 0.0
+        for value in totals.values():
+            try:
+                amount = float(value)
+            except (TypeError, ValueError):
+                continue
+            if amount > 0:
+                total += amount
+        return total
+
+    def get_matched_sentences(matches: List[Dict[str, Any]]) -> float:
+        """Total above-threshold sentences across a set of matches."""
+        total = 0.0
+        for match in matches:
+            try:
+                total += float(match.get("matches_above_threshold", 1))
+            except (TypeError, ValueError):
+                total += 1.0
+        return total
 
     def get_monthly_counts(matches: List[Dict[str, Any]]) -> pd.Series:
         dates = []
@@ -425,11 +548,67 @@ def plot_triplet_occurrences(
             .sort_index()
         )
 
+    def get_monthly_matched_sentences(matches: List[Dict[str, Any]]) -> pd.Series:
+        """Sum ``matches_above_threshold`` per month across a set of matches."""
+        monthly: Dict[pd.Period, float] = {}
+        for match in matches:
+            date_value = match.get("date")
+            if date_value is None or pd.isna(date_value):
+                continue
+            try:
+                timestamp = pd.to_datetime(str(date_value), utc=True)
+            except (TypeError, ValueError):
+                continue
+            if pd.isna(timestamp):
+                continue
+            try:
+                amount = float(match.get("matches_above_threshold", 1))
+            except (TypeError, ValueError):
+                amount = 1.0
+            period = timestamp.tz_localize(None).to_period("M")
+            monthly[period] = monthly.get(period, 0.0) + amount
+        if not monthly:
+            return pd.Series(dtype=float)
+        return pd.Series(monthly).sort_index()
+
+    def get_monthly_sentence_totals(result: Dict[str, Any]) -> pd.Series:
+        """Aggregate daily evaluated-sentence counts into monthly denominators."""
+        monthly: Dict[pd.Period, float] = {}
+        for day, total in (result.get("daily_sentence_totals") or {}).items():
+            try:
+                timestamp = pd.to_datetime(str(day), utc=True)
+                amount = float(total)
+            except (TypeError, ValueError):
+                continue
+            if pd.isna(timestamp) or amount <= 0:
+                continue
+            period = timestamp.tz_localize(None).to_period("M")
+            monthly[period] = monthly.get(period, 0.0) + amount
+        if not monthly:
+            return pd.Series(dtype=float)
+        return pd.Series(monthly).sort_index()
+
+    def get_monthly_rate(
+        monthly_matched: pd.Series,
+        monthly_totals: pd.Series,
+        months: pd.Index,
+    ) -> pd.Series:
+        """Monthly matched sentences / evaluated sentences over a shared index."""
+        values = {}
+        for month in months:
+            denominator = float(monthly_totals.get(month, 0.0))
+            if denominator > 0:
+                values[month] = float(monthly_matched.get(month, 0.0)) / denominator
+            else:
+                values[month] = 0.0
+        return pd.Series(values, dtype=float)
+
     def plot_monthly_comparison(
         axis: Any,
         semantic_counts: pd.Series,
         confirmed_counts: pd.Series,
         date_format: str,
+        normalized: bool = False,
     ) -> None:
         months = semantic_counts.index.union(confirmed_counts.index).sort_values()
         month_dates = pd.to_datetime([str(month) for month in months], utc=True)
@@ -437,13 +616,17 @@ def plot_triplet_occurrences(
         semantic_values = [semantic_counts.get(month, 0) for month in months]
         confirmed_values = [confirmed_counts.get(month, 0) for month in months]
 
+        semantic_label = "Semantic match rate" if normalized else "Semantic match"
+        confirmed_label = (
+            "Entity-confirmed match rate" if normalized else "Entity-confirmed match"
+        )
         axis.bar(
             x_values - 6,
             semantic_values,
             width=10,
             color="#9aa7b8",
             alpha=0.85,
-            label="Semantic match",
+            label=semantic_label,
         )
         axis.bar(
             x_values + 6,
@@ -452,8 +635,10 @@ def plot_triplet_occurrences(
             color="#1f77b4",
             edgecolor="#0d47a1",
             alpha=0.9,
-            label="Entity-confirmed match",
+            label=confirmed_label,
         )
+        if normalized:
+            axis.yaxis.set_major_formatter(mtick.PercentFormatter(1.0, decimals=1))
         axis.xaxis_date()
         axis.xaxis.set_major_formatter(mdates.DateFormatter(date_format))
         axis.xaxis.set_major_locator(mdates.AutoDateLocator())
@@ -462,6 +647,16 @@ def plot_triplet_occurrences(
     plots_dir = output_dir / "plots"
     plots_dir.mkdir(parents=True, exist_ok=True)
     saved_plot_paths: List[Path] = []
+
+    # Normalize only when every result has usable sentence denominators, so a
+    # single plot never mixes rates and article counts.
+    denominators = [get_sentence_denominator(res) for res in evaluated_results]
+    normalized = bool(evaluated_results) and all(total > 0 for total in denominators)
+    if any(total > 0 for total in denominators) and not normalized:
+        print(
+            "Warning: only some evaluated triplets contain daily sentence totals; "
+            "falling back to article-count plots."
+        )
 
     # Styling settings
     plt.style.use("seaborn-v0_8-whitegrid" if "seaborn-v0_8-whitegrid" in plt.style.available else "default")
@@ -476,10 +671,25 @@ def plot_triplet_occurrences(
 
         fig, ax = plt.subplots(figsize=(10, 5), dpi=150)
 
-        semantic_monthly = get_monthly_counts(semantic_matches)
-        confirmed_monthly = get_monthly_counts(confirmed_matches)
-        if not semantic_monthly.empty or not confirmed_monthly.empty:
-            plot_monthly_comparison(ax, semantic_monthly, confirmed_monthly, "%Y-%m")
+        if normalized:
+            monthly_totals = get_monthly_sentence_totals(res)
+            semantic_monthly = get_monthly_matched_sentences(semantic_matches)
+            confirmed_monthly = get_monthly_matched_sentences(confirmed_matches)
+            months = (
+                semantic_monthly.index.union(confirmed_monthly.index)
+                .union(monthly_totals.index)
+                .sort_values()
+            )
+            semantic_series = get_monthly_rate(semantic_monthly, monthly_totals, months)
+            confirmed_series = get_monthly_rate(confirmed_monthly, monthly_totals, months)
+        else:
+            semantic_series = get_monthly_counts(semantic_matches)
+            confirmed_series = get_monthly_counts(confirmed_matches)
+
+        if not semantic_series.empty or not confirmed_series.empty:
+            plot_monthly_comparison(
+                ax, semantic_series, confirmed_series, "%Y-%m", normalized=normalized
+            )
             plt.xticks(rotation=45, ha="right", fontsize=9)
         else:
             ax.text(
@@ -495,15 +705,31 @@ def plot_triplet_occurrences(
 
         # Title formatting (truncate if very long)
         title_str = triplet_str if len(triplet_str) <= 75 else triplet_str[:72] + "..."
+        denominator = denominators[idx]
+        if normalized:
+            semantic_rate = get_matched_sentences(semantic_matches) / denominator
+            confirmed_rate = get_matched_sentences(confirmed_matches) / denominator
+            summary_line = (
+                f"Semantic: {semantic_rate:.2%} | Entity-confirmed: {confirmed_rate:.2%} "
+                f"of {int(denominator):,} evaluated sentences"
+            )
+        else:
+            summary_line = (
+                f"Semantic: {len(semantic_matches)} | Entity-confirmed: "
+                f"{found_articles} / {checked_articles} articles"
+            )
         ax.set_title(
-            f"Rank #{rank}: \"{title_str}\"\n"
-            f"Semantic: {len(semantic_matches)} | Entity-confirmed: {found_articles} / {checked_articles} articles",
+            f"Rank #{rank}: \"{title_str}\"\n{summary_line}",
             fontsize=11,
             fontweight="bold",
             pad=12,
         )
         ax.set_xlabel("Date", fontsize=10, labelpad=8)
-        ax.set_ylabel("Articles Count", fontsize=10, labelpad=8)
+        ax.set_ylabel(
+            "Matched Sentences / Evaluated Sentences" if normalized else "Article Count",
+            fontsize=10,
+            labelpad=8,
+        )
         ax.grid(True, linestyle="--", alpha=0.5)
 
         plt.tight_layout()
@@ -529,16 +755,38 @@ def plot_triplet_occurrences(
             triplet_str = res["triplet_str"]
             short_title = triplet_str if len(triplet_str) <= 45 else triplet_str[:42] + "..."
             semantic_matches, confirmed_matches = get_match_sets(res)
-            semantic_monthly = get_monthly_counts(semantic_matches)
-            confirmed_monthly = get_monthly_counts(confirmed_matches)
 
-            if not semantic_monthly.empty or not confirmed_monthly.empty:
-                plot_monthly_comparison(ax, semantic_monthly, confirmed_monthly, "%Y")
+            if normalized:
+                monthly_totals = get_monthly_sentence_totals(res)
+                semantic_monthly = get_monthly_matched_sentences(semantic_matches)
+                confirmed_monthly = get_monthly_matched_sentences(confirmed_matches)
+                months = (
+                    semantic_monthly.index.union(confirmed_monthly.index)
+                    .union(monthly_totals.index)
+                    .sort_values()
+                )
+                semantic_series = get_monthly_rate(semantic_monthly, monthly_totals, months)
+                confirmed_series = get_monthly_rate(confirmed_monthly, monthly_totals, months)
+            else:
+                semantic_series = get_monthly_counts(semantic_matches)
+                confirmed_series = get_monthly_counts(confirmed_matches)
+
+            if not semantic_series.empty or not confirmed_series.empty:
+                plot_monthly_comparison(ax, semantic_series, confirmed_series, "%Y", normalized=normalized)
             else:
                 ax.text(0.5, 0.5, "0 occurrences", ha="center", va="center", transform=ax.transAxes, color="#888888")
 
+            denominator = denominators[idx]
+            if normalized:
+                semantic_rate = get_matched_sentences(semantic_matches) / denominator
+                confirmed_rate = get_matched_sentences(confirmed_matches) / denominator
+                title_suffix = f"semantic: {semantic_rate:.2%}, confirmed: {confirmed_rate:.2%}"
+            else:
+                title_suffix = (
+                    f"semantic: {len(semantic_matches)}, confirmed: {res['found_articles']}"
+                )
             ax.set_title(
-                f"#{rank}: {short_title} (semantic: {len(semantic_matches)}, confirmed: {res['found_articles']})",
+                f"#{rank}: {short_title} ({title_suffix})",
                 fontsize=9,
                 fontweight="bold",
             )
@@ -550,7 +798,9 @@ def plot_triplet_occurrences(
             fig.delaxes(axes_flat[j])
 
         fig.suptitle(
-            "Top Triplet Occurrences Timeline Across Evaluated Articles",
+            "Top Triplet Occurrence Rates Timeline Across Evaluated Articles"
+            if normalized
+            else "Top Triplet Occurrences Timeline Across Evaluated Articles",
             fontsize=13,
             fontweight="bold",
             y=1.002,
@@ -597,6 +847,7 @@ def save_evaluation_results(
                     "headline": str(m.get("headline", "")),
                     "date": date_val.isoformat() if isinstance(date_val, (pd.Timestamp, pd.Period)) else str(date_val),
                     "max_similarity": float(m["max_similarity"]),
+                    "matches_above_threshold": int(m.get("matches_above_threshold", 1)),
                     "best_match": str(m["best_match"]),
                 }
             )
@@ -617,6 +868,7 @@ def save_evaluation_results(
                     "headline": str(m.get("headline", "")),
                     "date": date_val.isoformat() if isinstance(date_val, (pd.Timestamp, pd.Period)) else str(date_val),
                     "max_similarity": float(m["max_similarity"]),
+                    "matches_above_threshold": int(m.get("matches_above_threshold", 1)),
                     "best_match": str(m["best_match"]),
                     "entity_match": bool(m.get("entity_match", False)),
                     "entity_reason": str(m.get("entity_reason", "")),
@@ -630,6 +882,11 @@ def save_evaluation_results(
             "patient": triplet_obj.get("patient", "") if isinstance(triplet_obj, dict) else "",
         } if isinstance(triplet_obj, dict) else str(triplet_obj)
 
+        daily_sentence_totals = {
+            str(day): int(total)
+            for day, total in (res.get("daily_sentence_totals") or {}).items()
+        }
+
         record = {
             "rank": rank,
             "triplet": triplet_clean,
@@ -640,6 +897,7 @@ def save_evaluation_results(
             "checked_articles": int(res["checked_articles"]),
             "found_articles": int(res["found_articles"]),
             "occurrence_rate": float(res["found_articles"] / max(1, res["checked_articles"])),
+            "daily_sentence_totals": daily_sentence_totals,
             "matches": clean_matches,
         }
         if "rejected_matches" in res:
@@ -925,6 +1183,28 @@ def main():
         )
     elif args.command == "sentiment":
         run_sentiment_pipeline(args)
+    elif args.command == "compare":
+        metrics_list = (
+            [m.strip() for m in args.metrics.split(",") if m.strip()]
+            if args.metrics
+            else None
+        )
+        run_signal_correlation_comparison(
+            evaluated_triplets_path=args.evaluated_triplets_path,
+            sentiment_file=args.sentiment_file,
+            market_files=args.market_files,
+            ticker=args.ticker,
+            metrics=metrics_list,
+            max_lags=args.max_lags,
+            alpha=args.alpha,
+            output_dir=args.output_dir,
+            start_date=args.start_date,
+            end_date=args.end_date,
+            use_confirmed_only=args.confirmed_only,
+            text_source=args.text_source,
+            force_sentiment_recompute=args.force_sentiment_recompute,
+            aggregation=args.aggregation,
+        )
     else:
         print(f"Unknown command: {args.command}. Use --help for usage.")
         sys.exit(1)

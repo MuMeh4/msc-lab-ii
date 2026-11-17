@@ -1,0 +1,195 @@
+%                                             -*- coding: utf-8 -*-
+% Mindenkinek csak javasolni tudjuk, hogy latex-et használjon.
+% Szakdolgozatnál vagy diplománál már egyértelműen kijönnek az
+% előnyei a Worddel szemben.  Ennek ellenére ez a sablon messze nem
+% tökéletes.  Ha valamit javítanál benne, kérlek, küld vissza, hogy
+% hallgatótársaid is profitáljanak belőle.  Köszönöm.
+
+% További nehézséget okoz, hogy a népszerű latex disztribúciók nem
+% tartalmazzák a legújabb változatát a magyar.ldf-nek.  A szükséges
+% fájlokat a sablon mellé bemásoltuk, de le is tölthetőek innen:
+% http://www.math.bme.hu/latex/
+%
+%
+%
+\documentclass[a4paper,oneside]{article}
+\usepackage[margin=3cm]{geometry}
+% =================================================================
+% Magyar nyelvi támogatás
+%------------------------
+% ###################
+% Nyelvváltó parancsok:
+%\selectlanguage{english}
+%\selectlanguage{magyar}
+% rövid angol beszúrás:  \foreignlanguage{english}{some english text}
+% határozott névelők generálása ``magyar'' babel-el:
+% argumentum+megfelelő határozott nevelő: \az{},\Az{}
+% csak a megfelelő határozott nevelő: \az*{}, \Az*{}
+% címkék: \aref{}, \aref*{}, képletekhez \aref()
+%        \Aref{}, \Aref*{}, képletekhez \Aref()
+% oldalak: \apageref{}, \apageref*{}
+%        \Apageref{}, \Apageref*{}
+% idézetek: \acite, \acite*, \Acite, \Acite*
+% ###################
+\usepackage[english,magyar]{babel} %vegyes nyelvi támogatás a
+% magyar helyesírás ellenőrzéshez (ispell) és elválasztáshoz
+\selectlanguage{magyar}
+
+%=================================================================
+% direkt ékezetes karakter beírás támogatás
+%-------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{multirow}
+\usepackage{booktabs}
+%================================================================
+% Undorító dolog bitmappelt (Type III) betűtípust nézni a PDF-ben
+% képernyőn. Az alapértelmezett Computer Modern font LaTex-ben
+% bitmappelt, ezért használjunk Times fontot:
+\usepackage{times}
+
+%================================================================
+% ha ábrát akarunk beemelni, akkor használjuk a graphicx/graphics
+% csomagot és az \includegraphics[width=<width>]{abra.pdf} parancsot
+\usepackage{graphicx} %for graphics
+%kepek helye a gyokerhez(ehhez a file-hoz kepest) kepest
+\graphicspath{{./figs/}}
+
+%================================================================
+% Kötelezően használjuk a hyperref csomagot, mert ezzel többek között
+%  kultúrált hyperlinkelt PDF-et lehet csinálni az alábbi
+%  variációkban, különféle hyperref backend-ekkel:
+%  pdflatex,dvipdfm,ps2pdf
+% tapsztalataim szerint a MikTeX (Win32) a 'dvipdfm' konverzióval
+% optimális  míg a teTeX (Linux/Solaris) jobb szereti a 'dvips' módszert
+%------------------------------------
+% pontosan egyet kommentezzünk be!!!!!!!
+% értelemszerűen backend függően generáljunk dvi-ból PDF-et!!!
+%------------------------------------
+% A hyperref csomag az utolsó beolvasott csomag legyen, kivéve néhány
+% problémás csomagot, pl. algorithm
+%-----------
+% ########################### FONTOS ###########################
+% A hyperref hibásan működik a babel csomag 'magyar.ldf' fájljának
+% 1.5-ös verziójánál korábbi változatával. 2004. februárjában a MikTeX
+% és teTex disztribúciók még csak a v.1.4 verziót tartalmazták! A fájl
+% aktuális verziója a BME Matematikai intézet LaTeX honlapjáról
+% elérhető: http://www.math.bme.hu/latex/
+% A lusták kedvéért a jelen sablon mellé is mellékelem:
+% magyarlatex_0.01-2.tar.gz
+% ########################### FONTOS ###########################
+%-----------
+\usepackage[hyphens]{xurl}
+\usepackage[colorlinks=true,pdfencoding=auto,breaklinks=true]{hyperref}
+\usepackage{etoolbox}
+
+% Make bibliography more compact so it fits on one page if possible
+\AtBeginEnvironment{thebibliography}{%
+  % \footnotesize % or \small, \scriptsize, etc.
+  % use regular font size
+  \setlength{\itemsep}{0pt}%
+  \setlength{\parskip}{0pt}%
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Itt kezdődik maga a dokumentum
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+\input{onlabmacros} % Ez kell!!!
+\markright{Zelei Mátyás (BJJ4UD)} % egyoldalas fejléc!!!
+%--------------------------------------------------------------------
+% fedlap
+%--------------------------------------------------------------------
+\begin{titlepage}
+%bme logo
+  \begin{figure}[htbp]
+    \centering
+      \includegraphics[width=12cm]{bme_logo}
+  \label{fig:bme_logo}
+  \end{figure}
+  \thispagestyle{empty}
+  %cím generálás
+  \onlabcim
+
+
+  %\szerzo argumentumok: #1=Név, #2=Neptunkód, #3=szakirány, #4=email,#5 konzulens-1, #6 konzulens-1-email, #7 konzulens-2, #8 konzulens-2-email
+  \onlabszerzo{Zelei Mátyás}{BJJ4UD}{Adattudomány és Mesterséges Intelligencia}{zeleimatyi@gmail.com}{Dr. Putz Orsolya}{putz.orsolya@tmit.bme.hu}
+
+
+%\feladatcim argumentuma a feladat rövid, 1 soros címe
+  \feladatcim{Narratívák kinyerése gazdasági szövegekből természetes nyelvfeldolgozási módszerekkel}
+
+
+  %\feladatmaga argumentuma a feladat 1-2 bekezdésnyi ismertetése
+  \feladatmaga{
+    TODO
+  }
+
+
+  %\tanevfelev argumentumok:
+  % #1=Tanév (xxxx/xx alakban), #2=félév (pont nélkül!)
+
+  \tanevfelev{2025/26}{II}
+
+\end{titlepage}
+
+%==================================================================
+\section{A laboratóriumi munka környezetének ismertetése,
+     a munka előzményei és kiindulási állapota}
+\label{sec:kornyezet}
+% A munka  előzményei és kiindulási állapota
+% \newpage
+\subsection{Bevezető}
+\label{sec:bevezeto}
+
+
+
+\subsection{Elméleti összefoglaló}
+
+
+
+\subsection{A munka állapota, készültségi foka a félév elején}
+\label{sec:munka-allap-kesz}
+
+
+
+\newpage
+%==================================================================
+\section{Az elvégzett munka és az eredmények ismertetése}
+\label{sec:az-elvegzett-munka}
+
+
+
+\subsection{Összefoglalás}
+\label{sec:osszefoglalas}
+
+
+
+\newpage
+
+%==================================================================
+\section{Irodalom, és csatlakozó dokumentumok jegyzéke}
+\label{sec:irod-es-csatl}
+\label{sec:tanulm-irod-jegyz}
+
+\begingroup
+\footnotesize
+% Include all entries from references.bib even if they are not cited yet;
+% otherwise BibTeX produces an empty bibliography and LaTeX fails.
+\nocite{*}
+\bibliographystyle{huplain}
+\bibliography{references}
+\endgroup
+
+%==================================================================
+% \subsection{A csatlakozó dokumentumok jegyzéke}
+% \label{sec:csat-irod}
+
+
+
+\end{document}
+
+%%% Local Variables:
+%%% mode: latex
+%%% TeX-master: t
+%%% End:

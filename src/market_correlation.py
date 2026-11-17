@@ -336,6 +336,7 @@ def align_triplet_counts_to_trading_days(
     matches: List[Dict[str, Any]],
     trading_days: Union[pd.Series, np.ndarray, List[pd.Timestamp]],
     use_confirmed_only: bool = False,
+    daily_sentence_totals: Optional[Dict[str, int]] = None,
 ) -> pd.Series:
     """
     Aligns news triplet occurrences to financial market trading days.
@@ -344,15 +345,33 @@ def align_triplet_counts_to_trading_days(
     If news occurs on Saturday, Sunday, or a market holiday, it is rolled forward
     to the NEXT trading session (e.g. Saturday/Sunday rolls to Monday).
 
-    Days with zero news occurrences are explicitly filled with 0 to maintain continuous daily lag alignment.
+    Two modes are supported:
+
+    - **Article count mode** (default): each accepted match contributes 1, so the
+      result is the number of matched articles per trading day.
+    - **Sentence match rate mode** (when ``daily_sentence_totals`` is provided):
+      each match contributes its ``matches_above_threshold`` sentence count, and
+      the daily numerator is divided by the total number of evaluated sentences
+      on that calendar day. Weekends/holidays accumulate both numerator and
+      denominator before the ratio is taken, so the rolled rate is a weighted
+      rate rather than a sum of daily rates.
+
+    Days with zero activity are explicitly filled with 0 to maintain continuous
+    daily lag alignment.
 
     Args:
         matches: List of match dictionaries from evaluated_triplets.json.
         trading_days: Iterable of valid trading day timestamps (normalized to midnight, tz-naive).
         use_confirmed_only: If True, only count matches where 'entity_match' is True.
+        daily_sentence_totals: Optional mapping of ``YYYY-MM-DD`` to the total
+            number of evaluated sentences across all sampled articles on that
+            calendar day. When provided, returns sentence match rates instead of
+            article counts.
 
     Returns:
-        pd.Series indexed by trading day (DatetimeIndex) containing daily occurrence counts.
+        pd.Series indexed by trading day (DatetimeIndex) containing daily
+        article counts (name: ``triplet_count``) or sentence match rates
+        (name: ``triplet_match_rate``).
     """
     trading_days_sorted = pd.Series(pd.to_datetime(trading_days)).dt.tz_localize(None).dt.normalize().drop_duplicates().sort_values().values
     if len(trading_days_sorted) == 0:
@@ -361,29 +380,106 @@ def align_triplet_counts_to_trading_days(
     first_trading_day = trading_days_sorted[0]
     last_trading_day = trading_days_sorted[-1]
 
-    rolled_dates: List[pd.Timestamp] = []
-    for m in matches:
-        if use_confirmed_only and not m.get("entity_match", True):
-            continue
-        date_val = m.get("date")
-        if date_val is None or pd.isna(date_val):
-            continue
-        news_dt = pd.to_datetime(str(date_val), utc=True).tz_localize(None).normalize()
+    def _parse_news_day(value: Any) -> Optional[pd.Timestamp]:
+        if value is None:
+            return None
+        try:
+            parsed = pd.to_datetime(str(value), utc=True)
+        except (TypeError, ValueError):
+            return None
+        if pd.isna(parsed):
+            return None
+        return pd.Timestamp(parsed).tz_localize(None).normalize()
 
+    def _target_trading_day(news_dt: pd.Timestamp) -> Optional[pd.Timestamp]:
         # If news date is after the last trading day, we cannot roll to future market session
         if news_dt > last_trading_day:
-            continue
+            return None
 
         # If news is before first trading day, roll to first trading day only if within 3 days (e.g. prior weekend)
         if news_dt < first_trading_day:
             if (first_trading_day - news_dt).days <= 3:
-                rolled_dates.append(first_trading_day)
-            continue
+                return pd.Timestamp(first_trading_day)
+            return None
 
         # Find the next available trading day >= news_dt using binary search
         idx = np.searchsorted(trading_days_sorted, news_dt, side="left")
         if idx < len(trading_days_sorted):
-            rolled_dates.append(trading_days_sorted[idx])
+            return pd.Timestamp(trading_days_sorted[idx])
+        return None
+
+    if daily_sentence_totals:
+        totals_by_day: Dict[str, float] = {}
+        for date_val, total in daily_sentence_totals.items():
+            if total is None:
+                continue
+            try:
+                total_value = float(total)
+            except (TypeError, ValueError):
+                continue
+            if total_value <= 0:
+                continue
+            news_dt = _parse_news_day(date_val)
+            if news_dt is not None:
+                totals_by_day[news_dt.strftime("%Y-%m-%d")] = total_value
+
+        if totals_by_day:
+            index = pd.DatetimeIndex(trading_days_sorted, name="date")
+            numerator = pd.Series(0.0, index=index)
+            denominator = pd.Series(0.0, index=index)
+
+            for day_key, total_value in totals_by_day.items():
+                target = _target_trading_day(pd.to_datetime(day_key))
+                if target is not None:
+                    denominator.loc[target] += total_value
+
+            missing_total_dates = 0
+            for m in matches:
+                if use_confirmed_only and not m.get("entity_match", True):
+                    continue
+                news_dt = _parse_news_day(m.get("date"))
+                if news_dt is None:
+                    continue
+                day_key = news_dt.strftime("%Y-%m-%d")
+                if day_key not in totals_by_day:
+                    missing_total_dates += 1
+                    continue
+                target = _target_trading_day(news_dt)
+                if target is None:
+                    continue
+                try:
+                    amount = float(m.get("matches_above_threshold", 1))
+                except (TypeError, ValueError):
+                    amount = 1.0
+                numerator.loc[target] += amount
+
+            if missing_total_dates:
+                print(
+                    f"Warning: {missing_total_dates} matched article(s) had no daily sentence "
+                    "denominator and were skipped when computing the match rate."
+                )
+
+            rate = numerator.div(denominator.where(denominator > 0)).fillna(0.0)
+            rate.index = index
+            rate.name = "triplet_match_rate"
+            return rate
+
+        # No usable denominators: fall back to article counts below.
+        print(
+            "Warning: daily_sentence_totals contained no usable positive entries; "
+            "falling back to article counts."
+        )
+
+    rolled_dates: List[pd.Timestamp] = []
+    for m in matches:
+        if use_confirmed_only and not m.get("entity_match", True):
+            continue
+        news_dt = _parse_news_day(m.get("date"))
+        if news_dt is None:
+            continue
+        target = _target_trading_day(news_dt)
+        if target is not None:
+            rolled_dates.append(target)
 
     # Count occurrences per rolled trading day
     counts = pd.Series(rolled_dates).value_counts()
@@ -486,17 +582,18 @@ def compute_cross_correlation(
     force_diff_triplet: bool = False,
 ) -> CrossCorrelationResult:
     """
-    Computes Cross-Correlation Function (CCF) between daily triplet count and a financial metric.
+    Computes Cross-Correlation Function (CCF) between a daily triplet series
+    (article counts or sentence match rates) and a financial metric.
 
     Lag Definition:
-    - Lag +k (k > 0): Triplet count at t-k correlates with market at t.
+    - Lag +k (k > 0): Triplet series at t-k correlates with market at t.
                       Triplet frequency precedes market move (Triplet LEADS market, predictive).
     - Lag 0: Contemporaneous correlation at same trading session t.
     - Lag -k (k > 0): Market metric at t-k correlates with triplet at t.
                       Market moves first; news coverage reacts to it (Market LEADS triplet, reactive).
 
     Args:
-        triplet_series: pd.Series of daily triplet counts aligned on trading days.
+        triplet_series: pd.Series of daily triplet values (article counts or sentence match rates) aligned on trading days.
         market_metric_series: pd.Series of daily financial metric (e.g. log_return, abs_return).
         target_metric_name: Name of target metric.
         max_lags: Max lag to evaluate in both directions (e.g. 5 -> -5 to +5).
@@ -1248,6 +1345,7 @@ def run_var_analysis(
             matches=matches,
             trading_days=trading_days,
             use_confirmed_only=use_confirmed_only,
+            daily_sentence_totals=item.get("daily_sentence_totals"),
         )
 
         # Check for sufficient variance (skip constant or all-zero series)
@@ -1425,6 +1523,7 @@ def run_sentiment_triplet_var_comparison(
             matches=matches,
             trading_days=trading_days,
             use_confirmed_only=use_confirmed_only,
+            daily_sentence_totals=item.get("daily_sentence_totals"),
         )
         if count_series.std() <= 1e-8 or (count_series > 0).sum() < 3:
             continue
@@ -1782,6 +1881,7 @@ def run_market_cross_correlation_analysis(
                 "ticker": ticker_name,
                 "triplet_str": triplet_str,
                 "group_size": group_size,
+                "triplet_series_metric": count_series.name,
                 "target_metric": metric_name,
                 "peak_lag": ccf_res.peak_lag,
                 "peak_correlation": round(ccf_res.peak_correlation, 4),
@@ -1801,6 +1901,7 @@ def run_market_cross_correlation_analysis(
             "identifier": identifier,
             "triplet_str": triplet_str,
             "group_size": group_size,
+            "triplet_series_metric": count_series.name,
             "ccf_results": ccf_dict,
         }
 
@@ -1839,6 +1940,7 @@ def run_market_cross_correlation_analysis(
                     matches=matches,
                     trading_days=trading_days,
                     use_confirmed_only=use_confirmed_only,
+                    # daily_sentence_totals=item.get("daily_sentence_totals"),
                 )
 
                 res = _analyze_series(
@@ -1884,6 +1986,17 @@ def run_market_cross_correlation_analysis(
             for item in evaluated_data:
                 all_matches.extend(item.get("matches", []))
 
+            # All groups are evaluated on the same sampled articles, so any
+            # populated mapping is the shared sentence denominator for the aggregate.
+            aggregate_sentence_totals = next(
+                (
+                    item.get("daily_sentence_totals")
+                    for item in evaluated_data
+                    if item.get("daily_sentence_totals")
+                ),
+                None,
+            )
+
             total_group_size = sum(item.get("group_size", 1) for item in evaluated_data)
             for tk in agg_tickers:
                 try:
@@ -1897,6 +2010,7 @@ def run_market_cross_correlation_analysis(
                     matches=all_matches,
                     trading_days=trading_days,
                     use_confirmed_only=use_confirmed_only,
+                    # daily_sentence_totals=aggregate_sentence_totals,
                 )
 
                 agg_res = _analyze_series(
@@ -2087,6 +2201,7 @@ def run_market_cross_correlation_analysis(
             "ticker": r["ticker"],
             "triplet_str": r["triplet_str"],
             "group_size": r["group_size"],
+            "triplet_series_metric": r.get("triplet_series_metric"),
             "ccf_metrics": {k: v.to_dict() for k, v in r["ccf_results"].items()},
         })
     details_json_path = out_dir / "market_cross_correlation_details.json"
