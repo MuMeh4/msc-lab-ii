@@ -1,21 +1,19 @@
-from datetime import datetime
 import json
 import os
+from datetime import datetime
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple, Union
 
+import pandas as pd
 from datasets import Dataset, DatasetDict, load_dataset, load_from_disk
 from dotenv import dotenv_values
-import pandas as pd
 
 config = dotenv_values(".env")
 
 def _load_arrow_cache(dataset_path: str) -> DatasetDict:
     """Load a cache whose embedded feature metadata is incompatible with datasets."""
     import pyarrow as pa
-    import pyarrow.ipc as ipc
-
     from datasets import DatasetInfo, Features, Sequence, Value
+    from pyarrow import ipc
 
     arrow_path = os.path.join(dataset_path, "train", "data-00000-of-00001.arrow")
     table = ipc.open_stream(pa.memory_map(arrow_path, "r")).read_all()
@@ -111,9 +109,9 @@ def load_federal_reserve_speeches_dataset() -> "Dataset | DatasetDict":
     return my_load_dataset("angelo1998/ECB-FED-speeches")
 
 def load_all_preprocessed_data(
-    date_from: Optional[pd.Timestamp] = None,
-    date_to: Optional[pd.Timestamp] = None,
-) -> Tuple[pd.DataFrame, pd.DataFrame]:
+    date_from: pd.Timestamp | None = None,
+    date_to: pd.Timestamp | None = None,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
     """
     Load and preprocess both the Reuters financial news and Federal Reserve speeches datasets.
     If date_from and date_to are not provided, Fed speeches are aligned to the date span
@@ -138,7 +136,7 @@ def load_all_preprocessed_data(
 
     return news_df, fed_df
 
-def load_saved_triplets(file_path: Union[str, Path] = "output/fed_speech_triplets.json") -> List[Dict[str, str]]:
+def load_saved_triplets(file_path: str | Path = "output/fed_speech_triplets.json") -> list[dict[str, str]]:
     """
     Load unique extracted (Agent, Verb, Patient) triplets from a JSON output file.
 
@@ -156,7 +154,7 @@ def load_saved_triplets(file_path: Union[str, Path] = "output/fed_speech_triplet
     with open(path, "r", encoding="utf-8") as file:
         speech_records = json.load(file)
 
-    saved_triplets: List[Dict[str, str]] = []
+    saved_triplets: list[dict[str, str]] = []
     for record in speech_records:
         triplet_data = record.get("triplets", {})
         if isinstance(triplet_data, dict):

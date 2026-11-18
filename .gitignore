@@ -10,3 +10,8 @@ lib
 
 .env
 output/cache
+output/plots
+output/sentiment/plots
+output/sentiment/cache
+
+**/*.ignore

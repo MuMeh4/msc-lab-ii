@@ -17,8 +17,10 @@ news signal leads the market; the lag unit follows the aggregation.
 """
 
 import json
+import shutil
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Sequence, Union
+from typing import Any
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -33,7 +35,7 @@ from src.market_correlation import (
 )
 from src.sentiment_analysis import align_sentiment_to_trading_days
 
-SIGNAL_LABELS: Dict[str, str] = {
+SIGNAL_LABELS: dict[str, str] = {
     "triplet_count": "Aggregate triplet count",
     "triplet_rate": "Aggregate triplet occurrence rate",
     "mean_sentiment": "Mean sentiment",
@@ -41,13 +43,13 @@ SIGNAL_LABELS: Dict[str, str] = {
     "news_volume": "News volume",
 }
 
-AGGREGATIONS: Dict[str, Optional[str]] = {
+AGGREGATIONS: dict[str, str | None] = {
     "daily": None,
     "weekly": "W-FRI",
     "monthly": "ME",
 }
 
-METRIC_LABELS: Dict[str, str] = {
+METRIC_LABELS: dict[str, str] = {
     "log_return": "log return",
     "abs_return": "abs return",
     "sq_return": "squared return",
@@ -64,7 +66,7 @@ def _finite(value: Any, default: float = np.nan) -> float:
     return result if np.isfinite(result) else default
 
 
-def signal_label_map(aggregation: str = "daily") -> Dict[str, str]:
+def signal_label_map(aggregation: str = "daily") -> dict[str, str]:
     """Signal labels with the aggregation period applied to news volume."""
     labels = dict(SIGNAL_LABELS)
     labels["news_volume"] = f"{aggregation.capitalize()} news volume"
@@ -82,7 +84,7 @@ def validate_aggregation(aggregation: str) -> str:
 
 
 def _align_sentence_totals_to_trading_days(
-    daily_sentence_totals: Dict[str, Any],
+    daily_sentence_totals: dict[str, Any],
     trading_index: pd.DatetimeIndex,
 ) -> pd.Series:
     """
@@ -133,9 +135,9 @@ def _align_sentence_totals_to_trading_days(
 
 
 def build_daily_signal_frame(
-    evaluated_data: Sequence[Dict[str, Any]],
+    evaluated_data: Sequence[dict[str, Any]],
     daily_sentiment_df: pd.DataFrame,
-    trading_days: Union[pd.Series, np.ndarray, List[Any]],
+    trading_days: pd.Series | np.ndarray | list[Any],
     use_confirmed_only: bool = False,
 ) -> pd.DataFrame:
     """
@@ -153,8 +155,8 @@ def build_daily_signal_frame(
     trading_index = pd.DatetimeIndex(pd.to_datetime(pd.Series(trading_days))).tz_localize(None).normalize()
     trading_index = trading_index.drop_duplicates().sort_values()
 
-    all_matches: List[Dict[str, Any]] = []
-    rate_records: List[Dict[str, Any]] = []
+    all_matches: list[dict[str, Any]] = []
+    rate_records: list[dict[str, Any]] = []
     for item in evaluated_data:
         all_matches.extend(item.get("matches", []))
         if item.get("daily_sentence_totals"):
@@ -289,7 +291,7 @@ def aggregate_signal_frame(
 def aggregate_market_metrics(
     daily_market: pd.DataFrame,
     aggregation: str = "daily",
-    requested_metrics: Optional[Sequence[str]] = None,
+    requested_metrics: Sequence[str] | None = None,
 ) -> pd.DataFrame:
     """
     Aggregate daily market metrics to weekly or monthly periods.
@@ -349,7 +351,7 @@ def _lagged_correlation(
     signal: pd.Series,
     metric: pd.Series,
     lag: int,
-) -> Dict[str, float]:
+) -> dict[str, float]:
     """Pearson correlation at one lag; positive lag means signal leads."""
     if lag > 0:
         x = signal.shift(lag)
@@ -375,7 +377,7 @@ def _lagged_correlation(
     return {"r": float(r), "p": float(p), "n_obs": n_obs}
 
 
-def _same_day_spearman(signal: pd.Series, metric: pd.Series) -> Dict[str, float]:
+def _same_day_spearman(signal: pd.Series, metric: pd.Series) -> dict[str, float]:
     mask = signal.notna() & metric.notna()
     if int(mask.sum()) < 3:
         return {"rho": np.nan, "p": np.nan}
@@ -388,7 +390,7 @@ def _same_day_spearman(signal: pd.Series, metric: pd.Series) -> Dict[str, float]
 
 
 def _load_daily_sentiment(
-    sentiment_file: Union[str, Path],
+    sentiment_file: str | Path,
     text_source: str,
     force_recompute: bool,
 ) -> pd.DataFrame:
@@ -511,23 +513,24 @@ def _plot_correlation_heatmap(
     plt.close(fig)
 
 
-def run_signal_correlation_comparison(
-    evaluated_triplets_path: Union[str, Path] = "output/evaluated_triplets.json",
-    sentiment_file: Union[str, Path] = "output/daily_news_sentiment.csv",
-    market_files: Optional[List[str]] = None,
+def _run_single_ticker_signal_correlation_comparison(
+    evaluated_triplets_path: str | Path = "output/evaluated_triplets.json",
+    sentiment_file: str | Path = "output/daily_news_sentiment.csv",
+    market_files: list[str] | None = None,
     ticker: str = "SPY",
-    metrics: Optional[List[str]] = None,
+    metrics: list[str] | None = None,
     max_lags: int = 5,
     alpha: float = 0.05,
-    output_dir: Union[str, Path] = "output",
-    start_date: Optional[str] = None,
-    end_date: Optional[str] = None,
+    output_dir: str | Path = "output",
+    start_date: str | None = None,
+    end_date: str | None = None,
     use_confirmed_only: bool = False,
     text_source: str = "Headline",
     force_sentiment_recompute: bool = False,
-    min_obs: Optional[int] = None,
+    min_obs: int | None = None,
     aggregation: str = "daily",
-) -> Dict[str, Any]:
+    cache_dir: str | Path | None = None,
+) -> dict[str, Any]:
     """
     Compare aggregate news signals with market metrics.
 
@@ -584,12 +587,13 @@ def run_signal_correlation_comparison(
         ).strftime("%Y-%m-%d")
 
     print(f"Loading market data for {ticker}...")
+    resolved_cache_dir = Path(cache_dir) if cache_dir is not None else out_dir / "cache"
     raw_market = load_market_data(
         files=market_files,
         ticker=ticker,
         start_date=start_date,
         end_date=end_date,
-        cache_dir=out_dir / "cache",
+        cache_dir=resolved_cache_dir,
     )
     daily_market = compute_financial_metrics(raw_market).set_index("date")
     trading_days = pd.DatetimeIndex(daily_market.index).tz_localize(None).normalize()
@@ -625,8 +629,8 @@ def run_signal_correlation_comparison(
         f"{aggregation} periods..."
     )
 
-    summary_rows: List[Dict[str, Any]] = []
-    lag_rows: List[Dict[str, Any]] = []
+    summary_rows: list[dict[str, Any]] = []
+    lag_rows: list[dict[str, Any]] = []
     label_map = signal_label_map(aggregation)
 
     for signal_name, signal_label in label_map.items():
@@ -637,7 +641,7 @@ def run_signal_correlation_comparison(
             same_day = _lagged_correlation(signal_series, metric_series, 0)
             spearman = _same_day_spearman(signal_series, metric_series)
 
-            lag_results: Dict[int, Dict[str, float]] = {}
+            lag_results: dict[int, dict[str, float]] = {}
             for lag in range(-max_lags, max_lags + 1):
                 result = _lagged_correlation(signal_series, metric_series, lag)
                 lag_results[lag] = result
@@ -687,7 +691,7 @@ def run_signal_correlation_comparison(
 
     summary_df = pd.DataFrame(summary_rows)
 
-    def _fdr_flags(p_values: pd.Series) -> List[bool]:
+    def _fdr_flags(p_values: pd.Series) -> list[bool]:
         cleaned = [p if np.isfinite(p) else 1.0 for p in p_values]
         return benjamini_hochberg_correction(cleaned, alpha)
 
@@ -767,3 +771,268 @@ def run_signal_correlation_comparison(
         "signal_path": signal_path,
         "plot_path": plot_path,
     }
+
+
+def _normalize_tickers(ticker: str | Sequence[str]) -> list[str]:
+    """Parse a comma-separated ticker string or a sequence into unique tickers."""
+    if isinstance(ticker, str):
+        raw_tickers = ticker.split(",")
+    elif isinstance(ticker, Sequence):
+        raw_tickers = list(ticker)
+    else:
+        raw_tickers = [str(ticker)]
+
+    tickers: list[str] = []
+    for value in raw_tickers:
+        cleaned = str(value).strip()
+        if cleaned and cleaned not in tickers:
+            tickers.append(cleaned)
+    if not tickers:
+        raise ValueError("At least one market ticker is required.")
+    return tickers
+
+
+def _ticker_slug(ticker: str) -> str:
+    """Filesystem-safe ticker fragment (``^VIX`` -> ``VIX``)."""
+    return "".join(c if c.isalnum() else "_" for c in ticker).strip("_") or "ticker"
+
+
+def _run_multi_ticker_signal_correlation_comparison(
+    tickers: list[str],
+    evaluated_triplets_path: str | Path = "output/evaluated_triplets.json",
+    sentiment_file: str | Path = "output/daily_news_sentiment.csv",
+    metrics: list[str] | None = None,
+    max_lags: int = 5,
+    alpha: float = 0.05,
+    output_dir: str | Path = "output",
+    start_date: str | None = None,
+    end_date: str | None = None,
+    use_confirmed_only: bool = False,
+    text_source: str = "Headline",
+    force_sentiment_recompute: bool = False,
+    min_obs: int | None = None,
+    aggregation: str = "daily",
+) -> dict[str, Any]:
+    """Run the signal comparison independently for several tickers and merge the outputs."""
+    if len(tickers) < 2:
+        raise ValueError("Multi-ticker comparison requires at least two tickers.")
+
+    aggregation = validate_aggregation(aggregation)
+    out_dir = Path(output_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    plots_dir = out_dir / "plots"
+    plots_dir.mkdir(parents=True, exist_ok=True)
+    shared_cache_dir = out_dir / "cache"
+
+    tmp_root = out_dir / ".multi_ticker_tmp"
+    shutil.rmtree(tmp_root, ignore_errors=True)
+
+    summary_frames: list[pd.DataFrame] = []
+    lag_frames: list[pd.DataFrame] = []
+    signal_frames: list[pd.DataFrame] = []
+    plot_paths: list[Path] = []
+    failed: list[tuple[str, str]] = []
+
+    try:
+        for ticker in tickers:
+            try:
+                result = _run_single_ticker_signal_correlation_comparison(
+                    evaluated_triplets_path=evaluated_triplets_path,
+                    sentiment_file=sentiment_file,
+                    ticker=ticker,
+                    metrics=metrics,
+                    max_lags=max_lags,
+                    alpha=alpha,
+                    output_dir=tmp_root / _ticker_slug(ticker),
+                    start_date=start_date,
+                    end_date=end_date,
+                    use_confirmed_only=use_confirmed_only,
+                    text_source=text_source,
+                    force_sentiment_recompute=force_sentiment_recompute,
+                    min_obs=min_obs,
+                    aggregation=aggregation,
+                    cache_dir=shared_cache_dir,
+                )
+            except Exception as exc:
+                failed.append((ticker, str(exc)))
+                print(f"Warning: skipping ticker '{ticker}': {exc}")
+                continue
+
+            summary = result["summary_df"].copy()
+            summary.insert(0, "ticker", ticker)
+            summary_frames.append(summary)
+
+            lag_frame = result["lag_df"].copy()
+            lag_frame.insert(0, "ticker", ticker)
+            lag_frames.append(lag_frame)
+
+            signal_frame = result["signal_df"].reset_index()
+            signal_frame.insert(0, "ticker", ticker)
+            signal_frames.append(signal_frame)
+
+            heatmap_stem = (
+                "signal_correlation_heatmap"
+                if aggregation == "daily"
+                else f"signal_correlation_heatmap_{aggregation}"
+            )
+            plot_path = plots_dir / f"{heatmap_stem}_{_ticker_slug(ticker)}.png"
+            _plot_correlation_heatmap(summary, plot_path)
+            plot_paths.append(plot_path)
+    finally:
+        shutil.rmtree(tmp_root, ignore_errors=True)
+
+    if not summary_frames:
+        details = "; ".join(f"{tk}: {err}" for tk, err in failed) or "no tickers succeeded"
+        raise ValueError(f"Signal comparison failed for every ticker ({details}).")
+
+    summary_df = pd.concat(summary_frames, ignore_index=True)
+    lag_df = pd.concat(lag_frames, ignore_index=True)
+    signal_df = pd.concat(signal_frames, ignore_index=True)
+
+    summary_path = out_dir / (
+        "signal_correlation_summary.csv"
+        if aggregation == "daily"
+        else f"signal_correlation_summary_{aggregation}.csv"
+    )
+    lag_path = out_dir / (
+        "signal_correlation_by_lag.csv"
+        if aggregation == "daily"
+        else f"signal_correlation_by_lag_{aggregation}.csv"
+    )
+    signal_path = out_dir / f"signal_{aggregation}_series.csv"
+
+    summary_df.to_csv(summary_path, index=False)
+    lag_df.to_csv(lag_path, index=False)
+    signal_df.to_csv(signal_path, index=False)
+
+    print("\n" + "=" * 110)
+    print(f"{aggregation.upper()} NEWS SIGNAL CORRELATIONS — {len(tickers)} TICKERS")
+    print("=" * 110)
+    display = summary_df[
+        [
+            "ticker",
+            "signal_label",
+            "target_metric",
+            "same_day_r",
+            "same_day_p",
+            "peak_lag",
+            "peak_r",
+            "peak_p",
+            "same_day_fdr_significant",
+            "peak_fdr_significant",
+        ]
+    ].copy()
+    display["same_day_r"] = display["same_day_r"].map(lambda v: f"{v:+.3f}")
+    display["same_day_p"] = display["same_day_p"].map(lambda v: f"{v:.4f}")
+    display["peak_r"] = display["peak_r"].map(lambda v: f"{v:+.3f}")
+    display["peak_p"] = display["peak_p"].map(lambda v: f"{v:.4f}")
+    display["peak_lag"] = display["peak_lag"].map(lambda v: f"{v:+d}")
+    display["same_day_fdr_significant"] = display["same_day_fdr_significant"].map(
+        {True: "yes", False: "no"}
+    )
+    display["peak_fdr_significant"] = display["peak_fdr_significant"].map(
+        {True: "yes", False: "no"}
+    )
+    print(display.to_string(index=False))
+    print("=" * 110)
+    print("FDR flags are computed per ticker (15 signal × metric tests each).")
+    print(
+        "Positive peak lag = news leads the market; negative = market leads news "
+        f"(lag unit: {aggregation} period)."
+    )
+    if failed:
+        print("Skipped tickers: " + ", ".join(f"{tk} ({err})" for tk, err in failed))
+    print(f"Saved correlation summary to: {summary_path}")
+    print(f"Saved lag-by-lag correlations to: {lag_path}")
+    print(f"Saved {aggregation} signal series to: {signal_path}")
+    for path in plot_paths:
+        print(f"Saved heatmap to: {path}")
+
+    return {
+        "aggregation": aggregation,
+        "tickers": tickers,
+        "summary_df": summary_df,
+        "lag_df": lag_df,
+        "signal_df": signal_df,
+        "summary_path": summary_path,
+        "lag_path": lag_path,
+        "signal_path": signal_path,
+        "plot_path": plot_paths[0] if plot_paths else None,
+        "plot_paths": plot_paths,
+        "failed_tickers": failed,
+    }
+
+
+def run_signal_correlation_comparison(
+    evaluated_triplets_path: str | Path = "output/evaluated_triplets.json",
+    sentiment_file: str | Path = "output/daily_news_sentiment.csv",
+    market_files: list[str] | None = None,
+    ticker: str | Sequence[str] = "SPY",
+    metrics: list[str] | None = None,
+    max_lags: int = 5,
+    alpha: float = 0.05,
+    output_dir: str | Path = "output",
+    start_date: str | None = None,
+    end_date: str | None = None,
+    use_confirmed_only: bool = False,
+    text_source: str = "Headline",
+    force_sentiment_recompute: bool = False,
+    min_obs: int | None = None,
+    aggregation: str = "daily",
+) -> dict[str, Any]:
+    """
+    Compare aggregate news signals with market metrics for one or more tickers.
+
+    ``ticker`` accepts a comma-separated string (``"SPY,^VIX,^TNX"``) or a
+    sequence. With one ticker the historical single-ticker outputs are written
+    unchanged. With multiple tickers every output gains a ``ticker`` column and
+    one heatmap per ticker is written; FDR correction is applied within each
+    ticker's 15 signal × metric tests.
+
+    ``aggregation`` is one of ``daily`` (default), ``weekly``, or ``monthly``.
+    Daily signals are built on the trading calendar first and then aggregated,
+    so weekly/monthly rates and sentiment stay weighted by their daily
+    denominators/article counts.
+    """
+    tickers = _normalize_tickers(ticker)
+    if len(tickers) == 1:
+        return _run_single_ticker_signal_correlation_comparison(
+            evaluated_triplets_path=evaluated_triplets_path,
+            sentiment_file=sentiment_file,
+            market_files=market_files,
+            ticker=tickers[0],
+            metrics=metrics,
+            max_lags=max_lags,
+            alpha=alpha,
+            output_dir=output_dir,
+            start_date=start_date,
+            end_date=end_date,
+            use_confirmed_only=use_confirmed_only,
+            text_source=text_source,
+            force_sentiment_recompute=force_sentiment_recompute,
+            min_obs=min_obs,
+            aggregation=aggregation,
+        )
+
+    if market_files:
+        raise ValueError(
+            "market_files can only be used with a single ticker; "
+            "omit --market-files when comparing multiple tickers."
+        )
+
+    return _run_multi_ticker_signal_correlation_comparison(
+        tickers=tickers,
+        evaluated_triplets_path=evaluated_triplets_path,
+        sentiment_file=sentiment_file,
+        metrics=metrics,
+        max_lags=max_lags,
+        alpha=alpha,
+        output_dir=output_dir,
+        start_date=start_date,
+        end_date=end_date,
+        use_confirmed_only=use_confirmed_only,
+        text_source=text_source,
+        force_sentiment_recompute=force_sentiment_recompute,
+        min_obs=min_obs,
+        aggregation=aggregation,
+    )

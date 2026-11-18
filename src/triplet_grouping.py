@@ -14,7 +14,8 @@ import sys
 # Suppress torchvision warnings/incompatibilities if sentence_transformers imports it
 sys.modules.setdefault("torchvision", None)
 
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any
+
 import numpy as np
 from sentence_transformers import SentenceTransformer
 from sklearn.cluster import AgglomerativeClustering, KMeans
@@ -27,8 +28,8 @@ from src.triplet_verification import get_embedding_model, triplet_to_string
 
 def cluster_agglomerative(
     embeddings: np.ndarray,
-    distance_threshold: Optional[float] = 0.35,
-    n_clusters: Optional[int] = None,
+    distance_threshold: float | None = 0.35,
+    n_clusters: int | None = None,
     linkage: str = "average",
 ) -> np.ndarray:
     """
@@ -63,7 +64,7 @@ def cluster_agglomerative(
 
 def cluster_kmeans(
     embeddings: np.ndarray,
-    n_clusters: Optional[int] = None,
+    n_clusters: int | None = None,
     min_k: int = 2,
     max_k: int = 10,
     random_state: int = DEFAULT_RANDOM_SEED,
@@ -158,8 +159,8 @@ def cluster_graph(
 
 def _find_cluster_medoid(
     cluster_embeddings: np.ndarray,
-    cluster_indices: List[int],
-) -> Tuple[int, float, float]:
+    cluster_indices: list[int],
+) -> tuple[int, float, float]:
     """
     Finds the medoid (triplet closest to cluster centroid) within a cluster.
 
@@ -190,15 +191,15 @@ def _find_cluster_medoid(
 
 
 def group_triplets(
-    triplets: List[Union[Dict[str, str], List[str], Tuple[str, ...], str]],
-    model: Optional[SentenceTransformer] = None,
+    triplets: list[dict[str, str] | list[str] | tuple[str, ...] | str],
+    model: SentenceTransformer | None = None,
     method: str = "agglomerative",
     distance_threshold: float = 0.35,
-    n_clusters: Optional[int] = None,
+    n_clusters: int | None = None,
     similarity_threshold: float = 0.65,
     min_community_size: int = 1,
     random_state: int = DEFAULT_RANDOM_SEED,
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """
     Groups triplets using semantic embeddings and one of three clustering methods:
       - 'agglomerative': Hierarchical clustering with cosine distance threshold.
@@ -268,7 +269,7 @@ def group_triplets(
 
     # Aggregate clusters
     unique_labels = sorted(list(set(labels)))
-    groups_list: List[Dict[str, Any]] = []
+    groups_list: list[dict[str, Any]] = []
 
     for cluster_id in unique_labels:
         member_indices = [i for i, lbl in enumerate(labels) if lbl == cluster_id]
@@ -310,11 +311,11 @@ def group_triplets(
 
 
 def get_best_triplets_per_group(
-    triplets: List[Union[Dict[str, str], List[str], Tuple[str, ...], str]],
-    model: Optional[SentenceTransformer] = None,
+    triplets: list[dict[str, str] | list[str] | tuple[str, ...] | str],
+    model: SentenceTransformer | None = None,
     method: str = "agglomerative",
     **kwargs,
-) -> List[Union[Dict[str, str], List[str], Tuple[str, ...], str]]:
+) -> list[dict[str, str] | list[str] | tuple[str, ...] | str]:
     """
     Convenience function that groups triplets and directly returns only the list
     of best (medoid) triplets, one for each group.
@@ -324,11 +325,11 @@ def get_best_triplets_per_group(
 
 
 def get_groupes_with_multiple_members(
-    triplets: List[Union[Dict[str, str], List[str], Tuple[str, ...], str]],
-    model: Optional[SentenceTransformer] = None,
+    triplets: list[dict[str, str] | list[str] | tuple[str, ...] | str],
+    model: SentenceTransformer | None = None,
     method: str = "agglomerative",
     **kwargs,
-) -> List[Union[Dict[str, str], List[str], Tuple[str, ...], str]]:
+) -> list[dict[str, str] | list[str] | tuple[str, ...] | str]:
     """
     Convenience function that groups triplets and directly returns only the best (medoid) triplets
     of groups with more than one member.
@@ -342,12 +343,12 @@ get_only_groupes_with_multiple_members = get_groupes_with_multiple_members
 
 
 def get_groups_top_k_by_size(
-    triplets: List[Union[Dict[str, str], List[str], Tuple[str, ...], str]],
+    triplets: list[dict[str, str] | list[str] | tuple[str, ...] | str],
     k: int = 5,
-    model: Optional[SentenceTransformer] = None,
+    model: SentenceTransformer | None = None,
     method: str = "agglomerative",
     **kwargs,
-) -> List[Dict[str, Any]]:
+) -> list[dict[str, Any]]:
     """
     Convenience function that groups triplets and returns the top-k largest groups
     (with their best triplet and members).
@@ -356,7 +357,7 @@ def get_groups_top_k_by_size(
     return result["groups"][:k]
 
 
-def print_triplet_groups(grouping_result: Dict[str, Any], show_all_members: bool = True) -> None:
+def print_triplet_groups(grouping_result: dict[str, Any], show_all_members: bool = True) -> None:
     """
     Prints a human-readable summary of the triplet grouping results.
     """
@@ -388,12 +389,12 @@ def print_triplet_groups(grouping_result: Dict[str, Any], show_all_members: bool
 
 
 def compare_clustering_methods(
-    triplets: List[Union[Dict[str, str], List[str], Tuple[str, ...], str]],
-    model: Optional[SentenceTransformer] = None,
+    triplets: list[dict[str, str] | list[str] | tuple[str, ...] | str],
+    model: SentenceTransformer | None = None,
     distance_threshold: float = 0.35,
     similarity_threshold: float = 0.65,
-    kmeans_clusters: Optional[int] = None,
-) -> Dict[str, Dict[str, Any]]:
+    kmeans_clusters: int | None = None,
+) -> dict[str, dict[str, Any]]:
     """
     Runs and compares all three clustering methods (Agglomerative, K-Means, Graph)
     on the provided triplets, printing a side-by-side comparison.

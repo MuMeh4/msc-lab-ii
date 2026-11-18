@@ -1,166 +1,716 @@
-aggregation,signal,signal_label,target_metric,lag,n_obs,pearson_r,pearson_p
-daily,triplet_count,Aggregate triplet count,log_return,-5,1795,-0.015587106919517587,0.5092757209141514
-daily,triplet_count,Aggregate triplet count,log_return,-4,1796,-0.0574851301716282,0.014830376515289645
-daily,triplet_count,Aggregate triplet count,log_return,-3,1797,-0.06586850373012287,0.005216923855729953
-daily,triplet_count,Aggregate triplet count,log_return,-2,1798,-0.04188388378846721,0.07580889314969497
-daily,triplet_count,Aggregate triplet count,log_return,-1,1799,-0.035664867038876634,0.13049788767031834
-daily,triplet_count,Aggregate triplet count,log_return,0,1800,-0.07629891982642285,0.0011971286236685523
-daily,triplet_count,Aggregate triplet count,log_return,1,1799,0.04458953277778912,0.058641160877304664
-daily,triplet_count,Aggregate triplet count,log_return,2,1798,-0.03277417723590392,0.16479487377163632
-daily,triplet_count,Aggregate triplet count,log_return,3,1797,0.01816898472474921,0.44146024483171176
-daily,triplet_count,Aggregate triplet count,log_return,4,1796,-0.03784052877769775,0.10891025692592886
-daily,triplet_count,Aggregate triplet count,log_return,5,1795,-0.008541523441396115,0.717623316566002
-daily,triplet_count,Aggregate triplet count,abs_return,-5,1795,0.09168577368906877,0.00010025199442950451
-daily,triplet_count,Aggregate triplet count,abs_return,-4,1796,0.10720339314715313,5.284556646001109e-06
-daily,triplet_count,Aggregate triplet count,abs_return,-3,1797,0.10840333700631886,4.1106023153641565e-06
-daily,triplet_count,Aggregate triplet count,abs_return,-2,1798,0.16532615287380606,1.7382742188016015e-12
-daily,triplet_count,Aggregate triplet count,abs_return,-1,1799,0.10649467255946633,5.992060987529633e-06
-daily,triplet_count,Aggregate triplet count,abs_return,0,1800,0.19711014862722254,3.1789381607030214e-17
-daily,triplet_count,Aggregate triplet count,abs_return,1,1799,0.18367661657727602,4.092839492794535e-15
-daily,triplet_count,Aggregate triplet count,abs_return,2,1798,0.1377773099486335,4.462175823590467e-09
-daily,triplet_count,Aggregate triplet count,abs_return,3,1797,0.16620566650145283,1.3401947487023807e-12
-daily,triplet_count,Aggregate triplet count,abs_return,4,1796,0.10288729181849603,1.2490369770512032e-05
-daily,triplet_count,Aggregate triplet count,abs_return,5,1795,0.1397353627424778,2.7595788612819426e-09
-daily,triplet_count,Aggregate triplet count,log_volume_change,-5,1795,-0.06045233195941066,0.010414040371674234
-daily,triplet_count,Aggregate triplet count,log_volume_change,-4,1796,0.07231988293619583,0.0021640403011240258
-daily,triplet_count,Aggregate triplet count,log_volume_change,-3,1797,0.012007354940800945,0.610984687933245
-daily,triplet_count,Aggregate triplet count,log_volume_change,-2,1798,0.032227143075601115,0.1719620272645267
-daily,triplet_count,Aggregate triplet count,log_volume_change,-1,1799,0.009049666503660687,0.7012903342360246
-daily,triplet_count,Aggregate triplet count,log_volume_change,0,1800,-0.017223023151521636,0.4652327712524781
-daily,triplet_count,Aggregate triplet count,log_volume_change,1,1799,0.02685726723719858,0.2548890608068624
-daily,triplet_count,Aggregate triplet count,log_volume_change,2,1798,-0.04882243867306294,0.03845194047707154
-daily,triplet_count,Aggregate triplet count,log_volume_change,3,1797,0.004188306451888123,0.8591754439985337
-daily,triplet_count,Aggregate triplet count,log_volume_change,4,1796,-0.048793926186941124,0.038673751352535875
-daily,triplet_count,Aggregate triplet count,log_volume_change,5,1795,-0.03797376068981483,0.10776721827889492
-daily,triplet_rate,Aggregate triplet occurrence rate,log_return,-5,1795,-0.022928790047852362,0.3316055124855634
-daily,triplet_rate,Aggregate triplet occurrence rate,log_return,-4,1796,-0.025817887604298297,0.2741466933798969
-daily,triplet_rate,Aggregate triplet occurrence rate,log_return,-3,1797,-0.025337371889943006,0.28304575119072894
-daily,triplet_rate,Aggregate triplet occurrence rate,log_return,-2,1798,-0.01291162312929863,0.5842884466131125
-daily,triplet_rate,Aggregate triplet occurrence rate,log_return,-1,1799,-0.014853358684842576,0.5289586711295289
-daily,triplet_rate,Aggregate triplet occurrence rate,log_return,0,1800,-0.04389707982177735,0.06260320747241521
-daily,triplet_rate,Aggregate triplet occurrence rate,log_return,1,1799,0.035044934688616025,0.13732122323134666
-daily,triplet_rate,Aggregate triplet occurrence rate,log_return,2,1798,-0.006379634454908067,0.7869070182560285
-daily,triplet_rate,Aggregate triplet occurrence rate,log_return,3,1797,0.02969158383541335,0.2083705739981251
-daily,triplet_rate,Aggregate triplet occurrence rate,log_return,4,1796,-0.03948134147721337,0.09439099493259225
-daily,triplet_rate,Aggregate triplet occurrence rate,log_return,5,1795,0.023942014179159126,0.31067792599057836
-daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,-5,1795,0.04495012969900738,0.05690266736229649
-daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,-4,1796,0.05251701632306605,0.026039804598292218
-daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,-3,1797,0.0429626904341546,0.06863628681504422
-daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,-2,1798,0.05840095501769672,0.013258188757461866
-daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,-1,1799,0.057518942943547674,0.014688538837198301
-daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,0,1800,0.0723319822690353,0.0021357402712918363
-daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,1,1799,0.08138065939689962,0.0005501652069599285
-daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,2,1798,0.060423785032739354,0.010386192615620612
-daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,3,1797,0.07082766148040326,0.002663308761368284
-daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,4,1796,0.0533412478618346,0.02378421469768713
-daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,5,1795,0.0730806352865478,0.0019468290352264723
-daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,-5,1795,0.028075831487645593,0.23447632006930824
-daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,-4,1796,0.0020496684103196313,0.9308280985579476
-daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,-3,1797,-0.0063633391729664025,0.787496025600846
-daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,-2,1798,0.005356497289964142,0.8204437130132047
-daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,-1,1799,0.016637492372132807,0.4806663379642102
-daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,0,1800,0.03728256410383082,0.11382862356145042
-daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,1,1799,-0.004734859887039882,0.8409419000556531
-daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,2,1798,-0.053308056668182724,0.023793472470455285
-daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,3,1797,-0.02690949330793247,0.25423046700604707
-daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,4,1796,-0.002575912603559517,0.9131315842111297
-daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,5,1795,0.004676440384332864,0.8430514210722725
-daily,mean_sentiment,Mean sentiment,log_return,-5,1784,0.027964428733687,0.23778215724536836
-daily,mean_sentiment,Mean sentiment,log_return,-4,1784,0.05036058242537588,0.0334234024017108
-daily,mean_sentiment,Mean sentiment,log_return,-3,1784,0.005555903723213257,0.8145934222675492
-daily,mean_sentiment,Mean sentiment,log_return,-2,1784,0.0508853601976858,0.03162231697022064
-daily,mean_sentiment,Mean sentiment,log_return,-1,1784,0.07842394777929197,0.0009157407855699205
-daily,mean_sentiment,Mean sentiment,log_return,0,1784,0.14851955669986466,2.9066705977194747e-10
-daily,mean_sentiment,Mean sentiment,log_return,1,1784,-0.019318052784553223,0.4148153543528425
-daily,mean_sentiment,Mean sentiment,log_return,2,1784,0.02774652393129516,0.24145981075827838
-daily,mean_sentiment,Mean sentiment,log_return,3,1784,0.013301110651632708,0.5745005397512263
-daily,mean_sentiment,Mean sentiment,log_return,4,1784,0.0275230249815506,0.24527324969600645
-daily,mean_sentiment,Mean sentiment,log_return,5,1784,-0.012873759114103147,0.5868573000194162
-daily,mean_sentiment,Mean sentiment,abs_return,-5,1784,-0.159687092068469,1.1720323117659267e-11
-daily,mean_sentiment,Mean sentiment,abs_return,-4,1784,-0.14726516097371772,4.1086020945177216e-10
-daily,mean_sentiment,Mean sentiment,abs_return,-3,1784,-0.12947717511452697,4.063609702667223e-08
-daily,mean_sentiment,Mean sentiment,abs_return,-2,1784,-0.15699141258855986,2.5993220863200606e-11
-daily,mean_sentiment,Mean sentiment,abs_return,-1,1784,-0.14083555507985535,2.3127841449566778e-09
-daily,mean_sentiment,Mean sentiment,abs_return,0,1784,-0.14188040585132144,1.7556920979799513e-09
-daily,mean_sentiment,Mean sentiment,abs_return,1,1784,-0.1520925894279933,1.0673180451235257e-10
-daily,mean_sentiment,Mean sentiment,abs_return,2,1784,-0.16791802153534244,9.456501239333169e-13
-daily,mean_sentiment,Mean sentiment,abs_return,3,1784,-0.1757991579349828,7.522587109527368e-14
-daily,mean_sentiment,Mean sentiment,abs_return,4,1784,-0.14175761077331953,1.8136768061902143e-09
-daily,mean_sentiment,Mean sentiment,abs_return,5,1784,-0.1330687288138918,1.684312314554644e-08
-daily,mean_sentiment,Mean sentiment,log_volume_change,-5,1784,0.05059970159727043,0.03259212886230225
-daily,mean_sentiment,Mean sentiment,log_volume_change,-4,1784,-0.0018683024208761103,0.937146333001362
-daily,mean_sentiment,Mean sentiment,log_volume_change,-3,1784,-0.00888005170002529,0.7077980478396516
-daily,mean_sentiment,Mean sentiment,log_volume_change,-2,1784,-0.0517007552148377,0.028988963671680957
-daily,mean_sentiment,Mean sentiment,log_volume_change,-1,1784,-0.007522338161265086,0.7508596973249813
-daily,mean_sentiment,Mean sentiment,log_volume_change,0,1784,-0.013537228806737614,0.5677264296267153
-daily,mean_sentiment,Mean sentiment,log_volume_change,1,1784,0.044827785066758816,0.058353253187556874
-daily,mean_sentiment,Mean sentiment,log_volume_change,2,1784,-0.022610261067897628,0.33985497714377144
-daily,mean_sentiment,Mean sentiment,log_volume_change,3,1784,0.0008515281164803224,0.9713292825066336
-daily,mean_sentiment,Mean sentiment,log_volume_change,4,1784,0.010049929780669419,0.6714226303911043
-daily,mean_sentiment,Mean sentiment,log_volume_change,5,1784,0.0628981255437639,0.007874028769986184
-daily,mean_abs_sentiment,Mean absolute sentiment,log_return,-5,1784,-0.011583353928825353,0.6248951359158978
-daily,mean_abs_sentiment,Mean absolute sentiment,log_return,-4,1784,-0.024659065199009348,0.2978924117317345
-daily,mean_abs_sentiment,Mean absolute sentiment,log_return,-3,1784,-0.020075245260732788,0.3967623236114651
-daily,mean_abs_sentiment,Mean absolute sentiment,log_return,-2,1784,-0.034917220374538586,0.140419867925199
-daily,mean_abs_sentiment,Mean absolute sentiment,log_return,-1,1784,-0.006020799912377803,0.7993973350827864
-daily,mean_abs_sentiment,Mean absolute sentiment,log_return,0,1784,-0.05207175840039403,0.02785464307025739
-daily,mean_abs_sentiment,Mean absolute sentiment,log_return,1,1784,-0.006451890268021693,0.7853736287503639
-daily,mean_abs_sentiment,Mean absolute sentiment,log_return,2,1784,-0.0027577869322792333,0.9073352217260253
-daily,mean_abs_sentiment,Mean absolute sentiment,log_return,3,1784,0.008987336356137162,0.7044327742589309
-daily,mean_abs_sentiment,Mean absolute sentiment,log_return,4,1784,0.03159187200878306,0.1822835245746459
-daily,mean_abs_sentiment,Mean absolute sentiment,log_return,5,1784,0.0001693679815656221,0.9942962484551581
-daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,-5,1784,0.12022309185596677,3.527465980032214e-07
-daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,-4,1784,0.10978170672088254,3.35656159250382e-06
-daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,-3,1784,0.1332334383861741,1.616723731139459e-08
-daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,-2,1784,0.11926779619581297,4.370341086832114e-07
-daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,-1,1784,0.13505230928728007,1.0251365321158161e-08
-daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,0,1784,0.1407357266120712,2.3742392898505092e-09
-daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,1,1784,0.1666638871489568,1.3993072670628917e-12
-daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,2,1784,0.1532879814723136,7.59295131392291e-11
-daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,3,1784,0.14047083288544226,2.5451145267269136e-09
-daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,4,1784,0.1536530359764995,6.839391097877606e-11
-daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,5,1784,0.11692075744713999,7.346858847385948e-07
-daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,-5,1784,0.0005741175304737093,0.9806673527900533
-daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,-4,1784,-0.024328344964348565,0.30442121712866993
-daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,-3,1784,0.0335653702779006,0.15644772877932248
-daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,-2,1784,-0.0009983989498834962,0.9663868908611087
-daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,-1,1784,0.01576726272040891,0.5057031499813304
-daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,0,1784,0.03003133234464292,0.2048540157995405
-daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,1,1784,-0.010620801752530698,0.6539413681332467
-daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,2,1784,-0.031857276253672115,0.17863571519758595
-daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,3,1784,-0.0019997326000362548,0.9327348788340273
-daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,4,1784,-0.006082732051801484,0.7973785375925473
-daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,5,1784,0.026844750167941557,0.2571039907064519
-daily,news_volume,Daily news volume,log_return,-5,1795,-0.02909969340262318,0.21784389364004897
-daily,news_volume,Daily news volume,log_return,-4,1796,-0.038944344525493176,0.09896163727518605
-daily,news_volume,Daily news volume,log_return,-3,1797,-0.04304834909299725,0.06808556387177467
-daily,news_volume,Daily news volume,log_return,-2,1798,-0.056208571590343016,0.017142850054629857
-daily,news_volume,Daily news volume,log_return,-1,1799,-0.045880837378569884,0.051691949601886944
-daily,news_volume,Daily news volume,log_return,0,1800,-0.04121548845809064,0.08043750671185544
-daily,news_volume,Daily news volume,log_return,1,1799,0.02399170308480691,0.30913531875150096
-daily,news_volume,Daily news volume,log_return,2,1798,-0.06498654225673496,0.005840376088744518
-daily,news_volume,Daily news volume,log_return,3,1797,-0.01341364489642155,0.5698664347750606
-daily,news_volume,Daily news volume,log_return,4,1796,-0.0410625978695839,0.08190751168817396
-daily,news_volume,Daily news volume,log_return,5,1795,-0.01943022474134569,0.41067116342888227
-daily,news_volume,Daily news volume,abs_return,-5,1795,0.10682227412385582,5.743544589069761e-06
-daily,news_volume,Daily news volume,abs_return,-4,1796,0.158856243720094,1.2828946342460801e-11
-daily,news_volume,Daily news volume,abs_return,-3,1797,0.1269100847867135,6.740826231409287e-08
-daily,news_volume,Daily news volume,abs_return,-2,1798,0.18377985367076113,4.018336878482166e-15
-daily,news_volume,Daily news volume,abs_return,-1,1799,0.12851756717828958,4.502075879127261e-08
-daily,news_volume,Daily news volume,abs_return,0,1800,0.22913053444690717,7.153830270166228e-23
-daily,news_volume,Daily news volume,abs_return,1,1799,0.19307017502711754,1.4427571963063144e-16
-daily,news_volume,Daily news volume,abs_return,2,1798,0.15717827244960947,2.0577578308247533e-11
-daily,news_volume,Daily news volume,abs_return,3,1797,0.19120510299239377,2.9518035955315485e-16
-daily,news_volume,Daily news volume,abs_return,4,1796,0.1262300970326935,7.992712950920525e-08
-daily,news_volume,Daily news volume,abs_return,5,1795,0.1854508981241921,2.3673724528095656e-15
-daily,news_volume,Daily news volume,log_volume_change,-5,1795,-0.1327987961128775,1.6284029043502833e-08
-daily,news_volume,Daily news volume,log_volume_change,-4,1796,0.1442498355113462,8.195927135831166e-10
-daily,news_volume,Daily news volume,log_volume_change,-3,1797,0.009059496215133767,0.7011399662559988
-daily,news_volume,Daily news volume,log_volume_change,-2,1798,0.04220634540870961,0.07357920559874073
-daily,news_volume,Daily news volume,log_volume_change,-1,1799,-0.011891740516175137,0.6142256056976062
-daily,news_volume,Daily news volume,log_volume_change,0,1800,-0.08767385240426824,0.00019587662839688048
-daily,news_volume,Daily news volume,log_volume_change,1,1799,0.09610399404631098,4.448972326083165e-05
-daily,news_volume,Daily news volume,log_volume_change,2,1798,-0.014616160192736398,0.535673541981033
-daily,news_volume,Daily news volume,log_volume_change,3,1797,0.008208074965089926,0.7280560685187182
-daily,news_volume,Daily news volume,log_volume_change,4,1796,-0.040820888900275125,0.083724171806107
-daily,news_volume,Daily news volume,log_volume_change,5,1795,-0.10490634097447578,8.435933487457353e-06
+ticker,aggregation,signal,signal_label,target_metric,lag,n_obs,pearson_r,pearson_p
+SPY,daily,triplet_count,Aggregate triplet count,log_return,-5,1795,-0.03312890429518602,0.16061855935542313
+SPY,daily,triplet_count,Aggregate triplet count,log_return,-4,1796,-0.018735328704093515,0.4274831610971771
+SPY,daily,triplet_count,Aggregate triplet count,log_return,-3,1797,-0.05221456971611753,0.026870116084664344
+SPY,daily,triplet_count,Aggregate triplet count,log_return,-2,1798,-0.06737343364860618,0.004262057926718832
+SPY,daily,triplet_count,Aggregate triplet count,log_return,-1,1799,-0.05678866950786223,0.01599893712165547
+SPY,daily,triplet_count,Aggregate triplet count,log_return,0,1800,-0.08966512780630688,0.00013941642527208904
+SPY,daily,triplet_count,Aggregate triplet count,log_return,1,1799,-0.04809255024862246,0.04139121360366272
+SPY,daily,triplet_count,Aggregate triplet count,log_return,2,1798,-0.0680268517445552,0.0039033534492819966
+SPY,daily,triplet_count,Aggregate triplet count,log_return,3,1797,-0.02032341855446504,0.3892269002761705
+SPY,daily,triplet_count,Aggregate triplet count,log_return,4,1796,-0.014794110914716474,0.5309470616097167
+SPY,daily,triplet_count,Aggregate triplet count,log_return,5,1795,-0.04485368329201082,0.05743729389789382
+SPY,daily,triplet_count,Aggregate triplet count,abs_return,-5,1795,0.20044397310705594,1.0035667908909774e-17
+SPY,daily,triplet_count,Aggregate triplet count,abs_return,-4,1796,0.2466584969700292,2.669649964045892e-26
+SPY,daily,triplet_count,Aggregate triplet count,abs_return,-3,1797,0.17984990536185774,1.573173382354543e-14
+SPY,daily,triplet_count,Aggregate triplet count,abs_return,-2,1798,0.26116275822221396,2.013076663984159e-29
+SPY,daily,triplet_count,Aggregate triplet count,abs_return,-1,1799,0.2252177838031757,4.028555207237428e-22
+SPY,daily,triplet_count,Aggregate triplet count,abs_return,0,1800,0.31533551240434754,7.619955731204313e-43
+SPY,daily,triplet_count,Aggregate triplet count,abs_return,1,1799,0.27555213529992567,1.0417645209605166e-32
+SPY,daily,triplet_count,Aggregate triplet count,abs_return,2,1798,0.2548759859288999,4.67477564495863e-28
+SPY,daily,triplet_count,Aggregate triplet count,abs_return,3,1797,0.2900639272640896,3.5695481329228494e-36
+SPY,daily,triplet_count,Aggregate triplet count,abs_return,4,1796,0.24106322427309876,3.6860239990190225e-25
+SPY,daily,triplet_count,Aggregate triplet count,abs_return,5,1795,0.2519886920362116,2.1263906800971722e-27
+SPY,daily,triplet_count,Aggregate triplet count,log_volume_change,-5,1795,-0.013578354489979334,0.5653549502572105
+SPY,daily,triplet_count,Aggregate triplet count,log_volume_change,-4,1796,0.08059779040105249,0.0006288450586207899
+SPY,daily,triplet_count,Aggregate triplet count,log_volume_change,-3,1797,-0.045101422451265714,0.05593542482925337
+SPY,daily,triplet_count,Aggregate triplet count,log_volume_change,-2,1798,0.02034489221957371,0.3885938123673945
+SPY,daily,triplet_count,Aggregate triplet count,log_volume_change,-1,1799,0.06049310763889627,0.010277231518141045
+SPY,daily,triplet_count,Aggregate triplet count,log_volume_change,0,1800,0.026542153417362397,0.26037543003772706
+SPY,daily,triplet_count,Aggregate triplet count,log_volume_change,1,1799,0.01788124517512338,0.44847512618294605
+SPY,daily,triplet_count,Aggregate triplet count,log_volume_change,2,1798,-0.06441341593151519,0.006290351879425641
+SPY,daily,triplet_count,Aggregate triplet count,log_volume_change,3,1797,-0.008884709823873552,0.7066363312726498
+SPY,daily,triplet_count,Aggregate triplet count,log_volume_change,4,1796,-0.031953093525713426,0.17587977666884724
+SPY,daily,triplet_count,Aggregate triplet count,log_volume_change,5,1795,-0.03245514073366794,0.16930343490937258
+SPY,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,-5,1795,-0.020489019743661307,0.3856387082045513
+SPY,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,-4,1796,0.004019964425340913,0.8648173715965749
+SPY,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,-3,1797,-0.008099232114362547,0.7315220484993229
+SPY,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,-2,1798,-0.049235135904614764,0.036840859621023216
+SPY,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,-1,1799,-0.047479368729716045,0.04405624748692425
+SPY,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,0,1800,-0.021376496772514735,0.36472337816632633
+SPY,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,1,1799,-0.06533609736547834,0.005567163386189219
+SPY,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,2,1798,-0.039086033317362386,0.0975520409685931
+SPY,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,3,1797,-0.01700085189010803,0.47138073876301656
+SPY,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,4,1796,-0.00044599883693171726,0.984930505438863
+SPY,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,5,1795,-0.0427237523216668,0.07034831326314238
+SPY,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,-5,1795,0.1023443346689871,1.3961943035548813e-05
+SPY,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,-4,1796,0.12966519683708816,3.496103044627216e-08
+SPY,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,-3,1797,0.09806781287974833,3.12248066012269e-05
+SPY,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,-2,1798,0.1018816579860934,1.5024226626598086e-05
+SPY,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,-1,1799,0.13636065511959392,6.367514996001052e-09
+SPY,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,0,1800,0.14061734278936436,2.078678632757266e-09
+SPY,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,1,1799,0.15698594480942218,2.150455370896171e-11
+SPY,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,2,1798,0.1149077911323315,1.0331540895420944e-06
+SPY,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,3,1797,0.17297395653881723,1.545742105973557e-13
+SPY,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,4,1796,0.14877320030246607,2.3612119330110374e-10
+SPY,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,5,1795,0.13797417722087676,4.367594532442793e-09
+SPY,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,-5,1795,0.04893105555190743,0.03818334308279335
+SPY,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,-4,1796,0.003010854114410917,0.8985374210406355
+SPY,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,-3,1797,-0.05461925147648004,0.020586452912503203
+SPY,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,-2,1798,-0.022171794714942992,0.3474184012278962
+SPY,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,-1,1799,0.07713598269489111,0.0010592461740896908
+SPY,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,0,1800,0.0509629654651974,0.030612126090551563
+SPY,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,1,1799,-0.01692309881970859,0.4731647791023519
+SPY,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,2,1798,-0.04231696736963229,0.07282675780059515
+SPY,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,3,1797,-0.0081048311973367,0.7313436175758338
+SPY,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,4,1796,-0.0044342609061954474,0.8510407277621733
+SPY,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,5,1795,0.013725257208392353,0.561155327570064
+SPY,daily,mean_sentiment,Mean sentiment,log_return,-5,1784,0.027964428733687,0.23778215724536836
+SPY,daily,mean_sentiment,Mean sentiment,log_return,-4,1784,0.05036058242537588,0.0334234024017108
+SPY,daily,mean_sentiment,Mean sentiment,log_return,-3,1784,0.005555903723213257,0.8145934222675492
+SPY,daily,mean_sentiment,Mean sentiment,log_return,-2,1784,0.0508853601976858,0.03162231697022064
+SPY,daily,mean_sentiment,Mean sentiment,log_return,-1,1784,0.07842394777929197,0.0009157407855699205
+SPY,daily,mean_sentiment,Mean sentiment,log_return,0,1784,0.14851955669986466,2.9066705977194747e-10
+SPY,daily,mean_sentiment,Mean sentiment,log_return,1,1784,-0.019318052784553223,0.4148153543528425
+SPY,daily,mean_sentiment,Mean sentiment,log_return,2,1784,0.02774652393129516,0.24145981075827838
+SPY,daily,mean_sentiment,Mean sentiment,log_return,3,1784,0.013301110651632708,0.5745005397512263
+SPY,daily,mean_sentiment,Mean sentiment,log_return,4,1784,0.0275230249815506,0.24527324969600645
+SPY,daily,mean_sentiment,Mean sentiment,log_return,5,1784,-0.012873759114103147,0.5868573000194162
+SPY,daily,mean_sentiment,Mean sentiment,abs_return,-5,1784,-0.159687092068469,1.1720323117659267e-11
+SPY,daily,mean_sentiment,Mean sentiment,abs_return,-4,1784,-0.14726516097371772,4.1086020945177216e-10
+SPY,daily,mean_sentiment,Mean sentiment,abs_return,-3,1784,-0.12947717511452697,4.063609702667223e-08
+SPY,daily,mean_sentiment,Mean sentiment,abs_return,-2,1784,-0.15699141258855986,2.5993220863200606e-11
+SPY,daily,mean_sentiment,Mean sentiment,abs_return,-1,1784,-0.14083555507985535,2.3127841449566778e-09
+SPY,daily,mean_sentiment,Mean sentiment,abs_return,0,1784,-0.14188040585132144,1.7556920979799513e-09
+SPY,daily,mean_sentiment,Mean sentiment,abs_return,1,1784,-0.1520925894279933,1.0673180451235257e-10
+SPY,daily,mean_sentiment,Mean sentiment,abs_return,2,1784,-0.16791802153534244,9.456501239333169e-13
+SPY,daily,mean_sentiment,Mean sentiment,abs_return,3,1784,-0.1757991579349828,7.522587109527368e-14
+SPY,daily,mean_sentiment,Mean sentiment,abs_return,4,1784,-0.14175761077331953,1.8136768061902143e-09
+SPY,daily,mean_sentiment,Mean sentiment,abs_return,5,1784,-0.1330687288138918,1.684312314554644e-08
+SPY,daily,mean_sentiment,Mean sentiment,log_volume_change,-5,1784,0.05059970159727043,0.03259212886230225
+SPY,daily,mean_sentiment,Mean sentiment,log_volume_change,-4,1784,-0.0018683024208761103,0.937146333001362
+SPY,daily,mean_sentiment,Mean sentiment,log_volume_change,-3,1784,-0.00888005170002529,0.7077980478396516
+SPY,daily,mean_sentiment,Mean sentiment,log_volume_change,-2,1784,-0.0517007552148377,0.028988963671680957
+SPY,daily,mean_sentiment,Mean sentiment,log_volume_change,-1,1784,-0.007522338161265086,0.7508596973249813
+SPY,daily,mean_sentiment,Mean sentiment,log_volume_change,0,1784,-0.013537228806737614,0.5677264296267153
+SPY,daily,mean_sentiment,Mean sentiment,log_volume_change,1,1784,0.044827785066758816,0.058353253187556874
+SPY,daily,mean_sentiment,Mean sentiment,log_volume_change,2,1784,-0.022610261067897628,0.33985497714377144
+SPY,daily,mean_sentiment,Mean sentiment,log_volume_change,3,1784,0.0008515281164803224,0.9713292825066336
+SPY,daily,mean_sentiment,Mean sentiment,log_volume_change,4,1784,0.010049929780669419,0.6714226303911043
+SPY,daily,mean_sentiment,Mean sentiment,log_volume_change,5,1784,0.0628981255437639,0.007874028769986184
+SPY,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,-5,1784,-0.011583353928825353,0.6248951359158978
+SPY,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,-4,1784,-0.024659065199009348,0.2978924117317345
+SPY,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,-3,1784,-0.020075245260732788,0.3967623236114651
+SPY,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,-2,1784,-0.034917220374538586,0.140419867925199
+SPY,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,-1,1784,-0.006020799912377803,0.7993973350827864
+SPY,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,0,1784,-0.05207175840039403,0.02785464307025739
+SPY,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,1,1784,-0.006451890268021693,0.7853736287503639
+SPY,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,2,1784,-0.0027577869322792333,0.9073352217260253
+SPY,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,3,1784,0.008987336356137162,0.7044327742589309
+SPY,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,4,1784,0.03159187200878306,0.1822835245746459
+SPY,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,5,1784,0.0001693679815656221,0.9942962484551581
+SPY,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,-5,1784,0.12022309185596677,3.527465980032214e-07
+SPY,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,-4,1784,0.10978170672088254,3.35656159250382e-06
+SPY,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,-3,1784,0.1332334383861741,1.616723731139459e-08
+SPY,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,-2,1784,0.11926779619581297,4.370341086832114e-07
+SPY,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,-1,1784,0.13505230928728007,1.0251365321158161e-08
+SPY,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,0,1784,0.1407357266120712,2.3742392898505092e-09
+SPY,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,1,1784,0.1666638871489568,1.3993072670628917e-12
+SPY,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,2,1784,0.1532879814723136,7.59295131392291e-11
+SPY,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,3,1784,0.14047083288544226,2.5451145267269136e-09
+SPY,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,4,1784,0.1536530359764995,6.839391097877606e-11
+SPY,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,5,1784,0.11692075744713999,7.346858847385948e-07
+SPY,daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,-5,1784,0.0005741175304737093,0.9806673527900533
+SPY,daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,-4,1784,-0.024328344964348565,0.30442121712866993
+SPY,daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,-3,1784,0.0335653702779006,0.15644772877932248
+SPY,daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,-2,1784,-0.0009983989498834962,0.9663868908611087
+SPY,daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,-1,1784,0.01576726272040891,0.5057031499813304
+SPY,daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,0,1784,0.03003133234464292,0.2048540157995405
+SPY,daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,1,1784,-0.010620801752530698,0.6539413681332467
+SPY,daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,2,1784,-0.031857276253672115,0.17863571519758595
+SPY,daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,3,1784,-0.0019997326000362548,0.9327348788340273
+SPY,daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,4,1784,-0.006082732051801484,0.7973785375925473
+SPY,daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,5,1784,0.026844750167941557,0.2571039907064519
+SPY,daily,news_volume,Daily news volume,log_return,-5,1795,-0.02909969340262318,0.21784389364004897
+SPY,daily,news_volume,Daily news volume,log_return,-4,1796,-0.038944344525493176,0.09896163727518605
+SPY,daily,news_volume,Daily news volume,log_return,-3,1797,-0.04304834909299725,0.06808556387177467
+SPY,daily,news_volume,Daily news volume,log_return,-2,1798,-0.056208571590343016,0.017142850054629857
+SPY,daily,news_volume,Daily news volume,log_return,-1,1799,-0.045880837378569884,0.051691949601886944
+SPY,daily,news_volume,Daily news volume,log_return,0,1800,-0.04121548845809064,0.08043750671185544
+SPY,daily,news_volume,Daily news volume,log_return,1,1799,0.02399170308480691,0.30913531875150096
+SPY,daily,news_volume,Daily news volume,log_return,2,1798,-0.06498654225673496,0.005840376088744518
+SPY,daily,news_volume,Daily news volume,log_return,3,1797,-0.01341364489642155,0.5698664347750606
+SPY,daily,news_volume,Daily news volume,log_return,4,1796,-0.0410625978695839,0.08190751168817396
+SPY,daily,news_volume,Daily news volume,log_return,5,1795,-0.01943022474134569,0.41067116342888227
+SPY,daily,news_volume,Daily news volume,abs_return,-5,1795,0.10682227412385582,5.743544589069761e-06
+SPY,daily,news_volume,Daily news volume,abs_return,-4,1796,0.158856243720094,1.2828946342460801e-11
+SPY,daily,news_volume,Daily news volume,abs_return,-3,1797,0.1269100847867135,6.740826231409287e-08
+SPY,daily,news_volume,Daily news volume,abs_return,-2,1798,0.18377985367076113,4.018336878482166e-15
+SPY,daily,news_volume,Daily news volume,abs_return,-1,1799,0.12851756717828958,4.502075879127261e-08
+SPY,daily,news_volume,Daily news volume,abs_return,0,1800,0.22913053444690717,7.153830270166228e-23
+SPY,daily,news_volume,Daily news volume,abs_return,1,1799,0.19307017502711754,1.4427571963063144e-16
+SPY,daily,news_volume,Daily news volume,abs_return,2,1798,0.15717827244960947,2.0577578308247533e-11
+SPY,daily,news_volume,Daily news volume,abs_return,3,1797,0.19120510299239377,2.9518035955315485e-16
+SPY,daily,news_volume,Daily news volume,abs_return,4,1796,0.1262300970326935,7.992712950920525e-08
+SPY,daily,news_volume,Daily news volume,abs_return,5,1795,0.1854508981241921,2.3673724528095656e-15
+SPY,daily,news_volume,Daily news volume,log_volume_change,-5,1795,-0.1327987961128775,1.6284029043502833e-08
+SPY,daily,news_volume,Daily news volume,log_volume_change,-4,1796,0.1442498355113462,8.195927135831166e-10
+SPY,daily,news_volume,Daily news volume,log_volume_change,-3,1797,0.009059496215133767,0.7011399662559988
+SPY,daily,news_volume,Daily news volume,log_volume_change,-2,1798,0.04220634540870961,0.07357920559874073
+SPY,daily,news_volume,Daily news volume,log_volume_change,-1,1799,-0.011891740516175137,0.6142256056976062
+SPY,daily,news_volume,Daily news volume,log_volume_change,0,1800,-0.08767385240426824,0.00019587662839688048
+SPY,daily,news_volume,Daily news volume,log_volume_change,1,1799,0.09610399404631098,4.448972326083165e-05
+SPY,daily,news_volume,Daily news volume,log_volume_change,2,1798,-0.014616160192736398,0.535673541981033
+SPY,daily,news_volume,Daily news volume,log_volume_change,3,1797,0.008208074965089926,0.7280560685187182
+SPY,daily,news_volume,Daily news volume,log_volume_change,4,1796,-0.040820888900275125,0.083724171806107
+SPY,daily,news_volume,Daily news volume,log_volume_change,5,1795,-0.10490634097447578,8.435933487457353e-06
+^VIX,daily,triplet_count,Aggregate triplet count,log_return,-5,1795,-0.005369068916060051,0.8201773431946574
+^VIX,daily,triplet_count,Aggregate triplet count,log_return,-4,1796,0.017907994764227386,0.4481758579904615
+^VIX,daily,triplet_count,Aggregate triplet count,log_return,-3,1797,0.013278527851301873,0.573759269793539
+^VIX,daily,triplet_count,Aggregate triplet count,log_return,-2,1798,0.052585652026800475,0.025762544764850532
+^VIX,daily,triplet_count,Aggregate triplet count,log_return,-1,1799,0.04610654902303582,0.05055093269904373
+^VIX,daily,triplet_count,Aggregate triplet count,log_return,0,1800,0.06660362885919574,0.0046996745483706805
+^VIX,daily,triplet_count,Aggregate triplet count,log_return,1,1799,-0.0047154183141303015,0.8415863399106931
+^VIX,daily,triplet_count,Aggregate triplet count,log_return,2,1798,0.05590793671313414,0.01774672681270682
+^VIX,daily,triplet_count,Aggregate triplet count,log_return,3,1797,-0.006150701543492257,0.7944351917392811
+^VIX,daily,triplet_count,Aggregate triplet count,log_return,4,1796,-0.00015425117791413622,0.9947878589097864
+^VIX,daily,triplet_count,Aggregate triplet count,log_return,5,1795,0.02209317863347959,0.34953399901888904
+^VIX,daily,triplet_count,Aggregate triplet count,abs_return,-5,1795,0.05031469818389449,0.033042200883083614
+^VIX,daily,triplet_count,Aggregate triplet count,abs_return,-4,1796,0.0723440432435147,0.002156615823515509
+^VIX,daily,triplet_count,Aggregate triplet count,abs_return,-3,1797,0.03825443712176582,0.10499399987217893
+^VIX,daily,triplet_count,Aggregate triplet count,abs_return,-2,1798,0.09869080930777752,2.76388235844324e-05
+^VIX,daily,triplet_count,Aggregate triplet count,abs_return,-1,1799,0.08147306544573694,0.0005421873806502321
+^VIX,daily,triplet_count,Aggregate triplet count,abs_return,0,1800,0.14381038130450544,8.843132130657035e-10
+^VIX,daily,triplet_count,Aggregate triplet count,abs_return,1,1799,0.07197572917740676,0.002253130213714615
+^VIX,daily,triplet_count,Aggregate triplet count,abs_return,2,1798,0.059854690073778215,0.011132265513639128
+^VIX,daily,triplet_count,Aggregate triplet count,abs_return,3,1797,0.07343480640779934,0.0018393376382769546
+^VIX,daily,triplet_count,Aggregate triplet count,abs_return,4,1796,0.06852833476293173,0.0036658143159337946
+^VIX,daily,triplet_count,Aggregate triplet count,abs_return,5,1795,0.07937604964707634,0.0007628627686479967
+^VIX,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,-5,1795,-0.009897723514973629,0.6751727503308915
+^VIX,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,-4,1796,-0.00552570819595702,0.8149740593652716
+^VIX,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,-3,1797,-0.012043107216446238,0.6099232131172115
+^VIX,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,-2,1798,0.035076546547544676,0.1370760992239218
+^VIX,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,-1,1799,0.049670481190679426,0.035153081874878374
+^VIX,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,0,1800,-0.018740413577408417,0.426842804127594
+^VIX,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,1,1799,0.04238573641324749,0.07228275902305288
+^VIX,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,2,1798,0.03658625412085314,0.12094937502273705
+^VIX,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,3,1797,0.02531402898910973,0.2834896296694789
+^VIX,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,4,1796,-0.010970874412854732,0.6421981581204284
+^VIX,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,5,1795,0.012487855871419498,0.596992383719143
+^VIX,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,-5,1795,-0.003650232739640709,0.8771809767309988
+^VIX,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,-4,1796,0.020270382650761157,0.39059791718301234
+^VIX,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,-3,1797,-0.002557474104698741,0.9137270102688948
+^VIX,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,-2,1798,0.02274387178213128,0.33511686369357835
+^VIX,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,-1,1799,0.041160072813746236,0.08093004460825144
+^VIX,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,0,1800,0.035382012865372424,0.13346973663839298
+^VIX,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,1,1799,0.027423623007835157,0.2450028999690544
+^VIX,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,2,1798,0.0073835738165467495,0.7543787018420053
+^VIX,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,3,1797,0.034954949884622506,0.13855378187808953
+^VIX,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,4,1796,0.029604795538385457,0.2098310629576476
+^VIX,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,5,1795,0.023576959646743775,0.31811531016118666
+^VIX,daily,mean_sentiment,Mean sentiment,log_return,-5,1784,-0.010436368922098347,0.659568946579971
+^VIX,daily,mean_sentiment,Mean sentiment,log_return,-4,1784,-0.01993962208562153,0.39996057027970533
+^VIX,daily,mean_sentiment,Mean sentiment,log_return,-3,1784,0.02453906055293448,0.30025055615277646
+^VIX,daily,mean_sentiment,Mean sentiment,log_return,-2,1784,-0.03990760075161378,0.0919723475860843
+^VIX,daily,mean_sentiment,Mean sentiment,log_return,-1,1784,-0.021330878178284166,0.3678902323740268
+^VIX,daily,mean_sentiment,Mean sentiment,log_return,0,1784,-0.0897154155709894,0.00014803342014158499
+^VIX,daily,mean_sentiment,Mean sentiment,log_return,1,1784,0.03460013020935666,0.14406115154349472
+^VIX,daily,mean_sentiment,Mean sentiment,log_return,2,1784,0.014687249053439145,0.5352905732644149
+^VIX,daily,mean_sentiment,Mean sentiment,log_return,3,1784,0.0470679103579901,0.04684094457443619
+^VIX,daily,mean_sentiment,Mean sentiment,log_return,4,1784,0.008559619267599001,0.717883051496755
+^VIX,daily,mean_sentiment,Mean sentiment,log_return,5,1784,0.053817958254368685,0.023014963743453402
+^VIX,daily,mean_sentiment,Mean sentiment,abs_return,-5,1784,-0.08797465032770227,0.00019888112880501346
+^VIX,daily,mean_sentiment,Mean sentiment,abs_return,-4,1784,-0.10107011017557924,1.895099864707159e-05
+^VIX,daily,mean_sentiment,Mean sentiment,abs_return,-3,1784,-0.0527765786316722,0.025804730262589125
+^VIX,daily,mean_sentiment,Mean sentiment,abs_return,-2,1784,-0.0868824143575148,0.00023872062315968482
+^VIX,daily,mean_sentiment,Mean sentiment,abs_return,-1,1784,-0.0736667662522509,0.0018485453467588975
+^VIX,daily,mean_sentiment,Mean sentiment,abs_return,0,1784,-0.09148069558487458,0.00010914099278073815
+^VIX,daily,mean_sentiment,Mean sentiment,abs_return,1,1784,-0.06260346194547581,0.00817029256037067
+^VIX,daily,mean_sentiment,Mean sentiment,abs_return,2,1784,-0.1166287313034942,7.831931148533767e-07
+^VIX,daily,mean_sentiment,Mean sentiment,abs_return,3,1784,-0.07299093417424997,0.0020361810367314054
+^VIX,daily,mean_sentiment,Mean sentiment,abs_return,4,1784,-0.07030573502445525,0.002967073305531927
+^VIX,daily,mean_sentiment,Mean sentiment,abs_return,5,1784,-0.05489318445936705,0.020412938614802673
+^VIX,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,-5,1784,0.015927027953627448,0.5014005145981917
+^VIX,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,-4,1784,0.033179232179262816,0.16127127857069706
+^VIX,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,-3,1784,0.015379051296074387,0.5162384421360733
+^VIX,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,-2,1784,0.008267812199753212,0.7271101103032732
+^VIX,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,-1,1784,0.029125527211595566,0.21885223132340148
+^VIX,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,0,1784,0.031634448833515925,0.18169464553765455
+^VIX,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,1,1784,-0.009264034332619351,0.6957801730657508
+^VIX,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,2,1784,0.032997928441617426,0.1635744358807477
+^VIX,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,3,1784,-0.024089826668291063,0.30918833124332085
+^VIX,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,4,1784,-0.017665440044572146,0.4558620140364824
+^VIX,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,5,1784,-0.018502678979619342,0.4347880265205299
+^VIX,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,-5,1784,0.03778172369906951,0.11065550414247312
+^VIX,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,-4,1784,0.030999530720577075,0.19062340960745286
+^VIX,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,-3,1784,0.08168966496023589,0.0005529192438862755
+^VIX,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,-2,1784,0.05592440496904013,0.018162132460187688
+^VIX,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,-1,1784,0.07634554184496688,0.0012505633042916495
+^VIX,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,0,1784,0.11069436717279657,2.7781275042134883e-06
+^VIX,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,1,1784,0.09158428895176307,0.00010718813998855096
+^VIX,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,2,1784,0.09905526254260746,2.774612038007936e-05
+^VIX,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,3,1784,0.0763170581111899,0.0012558512312468549
+^VIX,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,4,1784,0.06695526478963729,0.004666293571140522
+^VIX,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,5,1784,0.04961680474621672,0.03612587167278398
+^VIX,daily,news_volume,Daily news volume,log_return,-5,1795,0.025555046511504764,0.27919725029207715
+^VIX,daily,news_volume,Daily news volume,log_return,-4,1796,0.025003623115876773,0.2895713706380638
+^VIX,daily,news_volume,Daily news volume,log_return,-3,1797,0.014162486276454325,0.5485230188549066
+^VIX,daily,news_volume,Daily news volume,log_return,-2,1798,0.027661538848019866,0.2410621237926698
+^VIX,daily,news_volume,Daily news volume,log_return,-1,1799,0.00061398894805041,0.9792381878784377
+^VIX,daily,news_volume,Daily news volume,log_return,0,1800,0.0866092372629856,0.00023425988550773602
+^VIX,daily,news_volume,Daily news volume,log_return,1,1799,-0.06574266442990835,0.0052784586084561646
+^VIX,daily,news_volume,Daily news volume,log_return,2,1798,0.028004290965212956,0.2352796337286131
+^VIX,daily,news_volume,Daily news volume,log_return,3,1797,-0.0068737867191264726,0.7709078221536728
+^VIX,daily,news_volume,Daily news volume,log_return,4,1796,-0.011828141190696419,0.616416046181368
+^VIX,daily,news_volume,Daily news volume,log_return,5,1795,0.023241899008444485,0.32504335948893526
+^VIX,daily,news_volume,Daily news volume,abs_return,-5,1795,0.05404872060453218,0.022022203044300356
+^VIX,daily,news_volume,Daily news volume,abs_return,-4,1796,0.06240156108709075,0.00816262936358189
+^VIX,daily,news_volume,Daily news volume,abs_return,-3,1797,0.04738480314241423,0.04459852950914113
+^VIX,daily,news_volume,Daily news volume,abs_return,-2,1798,0.07199028585344844,0.002254866550951529
+^VIX,daily,news_volume,Daily news volume,abs_return,-1,1799,0.06334626105374835,0.007195901218936222
+^VIX,daily,news_volume,Daily news volume,abs_return,0,1800,0.11819904572506365,4.932631986989342e-07
+^VIX,daily,news_volume,Daily news volume,abs_return,1,1799,0.08786807727798021,0.0001903279466112618
+^VIX,daily,news_volume,Daily news volume,abs_return,2,1798,0.039627717309619004,0.09299261325753233
+^VIX,daily,news_volume,Daily news volume,abs_return,3,1797,0.05838925875607909,0.01330232671767661
+^VIX,daily,news_volume,Daily news volume,abs_return,4,1796,0.05610056470351107,0.01742020404313578
+^VIX,daily,news_volume,Daily news volume,abs_return,5,1795,0.09905570601439828,2.6205788171057632e-05
+^TNX,daily,triplet_count,Aggregate triplet count,log_return,-5,1793,-0.02874974417500547,0.2236891370217283
+^TNX,daily,triplet_count,Aggregate triplet count,log_return,-4,1794,-0.035434705854048114,0.13354069677800035
+^TNX,daily,triplet_count,Aggregate triplet count,log_return,-3,1795,-0.005983918748803245,0.7999985468973198
+^TNX,daily,triplet_count,Aggregate triplet count,log_return,-2,1796,-0.07271520339271857,0.002045452418416902
+^TNX,daily,triplet_count,Aggregate triplet count,log_return,-1,1797,-0.058659924512869326,0.012880132793086061
+^TNX,daily,triplet_count,Aggregate triplet count,log_return,0,1798,-0.05368388495534958,0.022821650617065713
+^TNX,daily,triplet_count,Aggregate triplet count,log_return,1,1797,-0.01077101033946564,0.6481815831622589
+^TNX,daily,triplet_count,Aggregate triplet count,log_return,2,1796,-0.019813727955593517,0.40136353507904426
+^TNX,daily,triplet_count,Aggregate triplet count,log_return,3,1795,0.0018362626524619295,0.9380319954831873
+^TNX,daily,triplet_count,Aggregate triplet count,log_return,4,1794,0.04278897242041278,0.06999842899001837
+^TNX,daily,triplet_count,Aggregate triplet count,log_return,5,1793,-0.026576965878073948,0.2606804053301543
+^TNX,daily,triplet_count,Aggregate triplet count,abs_return,-5,1793,0.06966024146195234,0.0031653173619050007
+^TNX,daily,triplet_count,Aggregate triplet count,abs_return,-4,1794,0.09873046740094303,2.8004396546419912e-05
+^TNX,daily,triplet_count,Aggregate triplet count,abs_return,-3,1795,0.07695380997901813,0.0011027685712716548
+^TNX,daily,triplet_count,Aggregate triplet count,abs_return,-2,1796,0.09677431164916436,3.990802725671255e-05
+^TNX,daily,triplet_count,Aggregate triplet count,abs_return,-1,1797,0.09914702673771349,2.5492093160917216e-05
+^TNX,daily,triplet_count,Aggregate triplet count,abs_return,0,1798,0.16193850750173838,4.9321706244589176e-12
+^TNX,daily,triplet_count,Aggregate triplet count,abs_return,1,1797,0.12730203000405946,6.137327489423443e-08
+^TNX,daily,triplet_count,Aggregate triplet count,abs_return,2,1796,0.14124940583130235,1.8320325222371683e-09
+^TNX,daily,triplet_count,Aggregate triplet count,abs_return,3,1795,0.062020101682783484,0.008580448265715504
+^TNX,daily,triplet_count,Aggregate triplet count,abs_return,4,1794,0.0777112539198056,0.000987029473933072
+^TNX,daily,triplet_count,Aggregate triplet count,abs_return,5,1793,0.0359335682711724,0.12826108771456862
+^TNX,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,-5,1793,-0.007934317011385313,0.7370666657588594
+^TNX,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,-4,1794,-0.004816807239224564,0.8384488975272257
+^TNX,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,-3,1795,0.018265758529330253,0.43928635803955546
+^TNX,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,-2,1796,-0.0594481642727254,0.011740727193666166
+^TNX,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,-1,1797,-0.0561575488703788,0.017275128922810058
+^TNX,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,0,1798,-0.008534030254991058,0.7176345498226873
+^TNX,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,1,1797,-0.04173144008980255,0.07696424203258029
+^TNX,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,2,1796,-0.021163334830500702,0.3700594500258606
+^TNX,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,3,1795,-0.012467490589269038,0.59759080212876
+^TNX,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,4,1794,0.0036224172837161345,0.878143282974892
+^TNX,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,5,1793,0.005317853929823879,0.8219614883242659
+^TNX,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,-5,1793,-0.01831802097308832,0.43823372366883623
+^TNX,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,-4,1794,-0.02512687472059258,0.2874687309220496
+^TNX,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,-3,1795,-0.05409182783669801,0.02191639042085281
+^TNX,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,-2,1796,-0.045892290353313075,0.05182905652606469
+^TNX,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,-1,1797,-0.04310817366396937,0.06770309274436953
+^TNX,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,0,1798,0.01688433928228871,0.4743020714008606
+^TNX,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,1,1797,0.010234166544244156,0.6646178587096577
+^TNX,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,2,1796,-0.008210271540792681,0.7280589731287153
+^TNX,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,3,1795,-0.03577612647361765,0.12972883503779578
+^TNX,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,4,1794,-0.04082412515928301,0.08387224340222435
+^TNX,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,5,1793,-0.048544398534288734,0.03984674966282021
+^TNX,daily,mean_sentiment,Mean sentiment,log_return,-5,1783,0.0018314992417195614,0.9383992450735439
+^TNX,daily,mean_sentiment,Mean sentiment,log_return,-4,1783,0.046306967213879925,0.05058115119660881
+^TNX,daily,mean_sentiment,Mean sentiment,log_return,-3,1783,0.026340004802688433,0.26629513024275087
+^TNX,daily,mean_sentiment,Mean sentiment,log_return,-2,1783,0.060354867864328234,0.0108014868911948
+^TNX,daily,mean_sentiment,Mean sentiment,log_return,-1,1783,0.06028484399570352,0.010893601816344732
+^TNX,daily,mean_sentiment,Mean sentiment,log_return,0,1783,0.0983830342266506,3.162100209632884e-05
+^TNX,daily,mean_sentiment,Mean sentiment,log_return,1,1783,0.02337610161507782,0.323881865967373
+^TNX,daily,mean_sentiment,Mean sentiment,log_return,2,1783,-0.009862589008976241,0.6772844011690271
+^TNX,daily,mean_sentiment,Mean sentiment,log_return,3,1783,0.029253775260315782,0.21695866382473888
+^TNX,daily,mean_sentiment,Mean sentiment,log_return,4,1783,0.03192370090820204,0.17785304862227783
+^TNX,daily,mean_sentiment,Mean sentiment,log_return,5,1783,0.010644974995651209,0.6532961911339817
+^TNX,daily,mean_sentiment,Mean sentiment,abs_return,-5,1783,-0.15902594022271546,1.4454785633664554e-11
+^TNX,daily,mean_sentiment,Mean sentiment,abs_return,-4,1783,-0.12645883178384554,8.434659610376613e-08
+^TNX,daily,mean_sentiment,Mean sentiment,abs_return,-3,1783,-0.10440784511677093,9.977112378593022e-06
+^TNX,daily,mean_sentiment,Mean sentiment,abs_return,-2,1783,-0.16638672866072593,1.5472516227614562e-12
+^TNX,daily,mean_sentiment,Mean sentiment,abs_return,-1,1783,-0.1680924428971628,9.084482463624807e-13
+^TNX,daily,mean_sentiment,Mean sentiment,abs_return,0,1783,-0.15005505789991996,1.9175344866287363e-10
+^TNX,daily,mean_sentiment,Mean sentiment,abs_return,1,1783,-0.12538053520101822,1.0871120514404632e-07
+^TNX,daily,mean_sentiment,Mean sentiment,abs_return,2,1783,-0.17054416172160228,4.18477982943624e-13
+^TNX,daily,mean_sentiment,Mean sentiment,abs_return,3,1783,-0.16545512993707173,2.0646724236999242e-12
+^TNX,daily,mean_sentiment,Mean sentiment,abs_return,4,1783,-0.17498341742774223,9.986903963150522e-14
+^TNX,daily,mean_sentiment,Mean sentiment,abs_return,5,1783,-0.17371905748652575,1.5077409053966293e-13
+^TNX,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,-5,1783,0.03805245566170476,0.10822072876944003
+^TNX,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,-4,1783,-0.04086370335960264,0.0845267161414969
+^TNX,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,-3,1783,-0.014351584150159245,0.5447736053805314
+^TNX,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,-2,1783,-0.02821085667878778,0.23380221520295602
+^TNX,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,-1,1783,0.0026588305809342023,0.9106710615291619
+^TNX,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,0,1783,-0.024556261021797338,0.3000474818535518
+^TNX,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,1,1783,-0.0174668536908708,0.4610693833628338
+^TNX,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,2,1783,-0.028176319483946864,0.234375420999665
+^TNX,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,3,1783,0.03325495544668567,0.16043400854305134
+^TNX,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,4,1783,-0.0071659418949851506,0.762364101274453
+^TNX,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,5,1783,-0.007783935695975172,0.7425671267689203
+^TNX,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,-5,1783,0.08726852726825667,0.0002247651707961166
+^TNX,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,-4,1783,0.07607121598339527,0.0013064573191799034
+^TNX,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,-3,1783,0.07397126882726719,0.001774594813619527
+^TNX,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,-2,1783,0.08702328313427053,0.00023413819672945944
+^TNX,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,-1,1783,0.08543966768552062,0.0003040605772800213
+^TNX,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,0,1783,0.11747534562958217,6.551140491898098e-07
+^TNX,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,1,1783,0.11930669805802901,4.3648258620010043e-07
+^TNX,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,2,1783,0.0707478726856579,0.0027987277836338986
+^TNX,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,3,1783,0.08930557359695505,0.000159442421937366
+^TNX,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,4,1783,0.0866650707206228,0.0002484892596699985
+^TNX,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,5,1783,0.09790108425970019,3.4582177684088975e-05
+^TNX,daily,news_volume,Daily news volume,log_return,-5,1793,-0.055583678944439815,0.01858239162611166
+^TNX,daily,news_volume,Daily news volume,log_return,-4,1794,-0.03449329277021856,0.14417971592357834
+^TNX,daily,news_volume,Daily news volume,log_return,-3,1795,-0.027501840100753367,0.24418451986657078
+^TNX,daily,news_volume,Daily news volume,log_return,-2,1796,-0.020180126599142634,0.3927116858434069
+^TNX,daily,news_volume,Daily news volume,log_return,-1,1797,-0.012232231210680171,0.6043218481169061
+^TNX,daily,news_volume,Daily news volume,log_return,0,1798,-0.07100303618097717,0.0025915800713691606
+^TNX,daily,news_volume,Daily news volume,log_return,1,1797,0.026524885291398372,0.2610840011454067
+^TNX,daily,news_volume,Daily news volume,log_return,2,1796,0.0117003896998609,0.6202293211095267
+^TNX,daily,news_volume,Daily news volume,log_return,3,1795,-0.009553930670331771,0.6858429816119117
+^TNX,daily,news_volume,Daily news volume,log_return,4,1794,0.014572833029733097,0.5373375148255902
+^TNX,daily,news_volume,Daily news volume,log_return,5,1793,-0.06752754344310319,0.004227782838442588
+^TNX,daily,news_volume,Daily news volume,abs_return,-5,1793,0.08462422040841905,0.00033418284931098437
+^TNX,daily,news_volume,Daily news volume,abs_return,-4,1794,0.13731206621047357,5.233689144190611e-09
+^TNX,daily,news_volume,Daily news volume,abs_return,-3,1795,0.13899192038682295,3.3521190515771413e-09
+^TNX,daily,news_volume,Daily news volume,abs_return,-2,1796,0.16128228276188242,6.185163075903315e-12
+^TNX,daily,news_volume,Daily news volume,abs_return,-1,1797,0.16712127981923247,1.005797556624123e-12
+^TNX,daily,news_volume,Daily news volume,abs_return,0,1798,0.15006033204242736,1.607593243788716e-10
+^TNX,daily,news_volume,Daily news volume,abs_return,1,1797,0.1473195819757925,3.4974573642723375e-10
+^TNX,daily,news_volume,Daily news volume,abs_return,2,1796,0.15254711569844356,8.118034610574361e-11
+^TNX,daily,news_volume,Daily news volume,abs_return,3,1795,0.1736997986656836,1.2583489547346383e-13
+^TNX,daily,news_volume,Daily news volume,abs_return,4,1794,0.14872347159640073,2.449698159838252e-10
+^TNX,daily,news_volume,Daily news volume,abs_return,5,1793,0.09393533630566638,6.78736764493802e-05
+XLF,daily,triplet_count,Aggregate triplet count,log_return,-5,1795,-0.033247081008789724,0.15913055912792504
+XLF,daily,triplet_count,Aggregate triplet count,log_return,-4,1796,0.015458143752910708,0.512669033545766
+XLF,daily,triplet_count,Aggregate triplet count,log_return,-3,1797,-0.05708849564759836,0.01550640298850351
+XLF,daily,triplet_count,Aggregate triplet count,log_return,-2,1798,-0.06364466390301644,0.006942827285471069
+XLF,daily,triplet_count,Aggregate triplet count,log_return,-1,1799,-0.03598541474183776,0.1270743841033147
+XLF,daily,triplet_count,Aggregate triplet count,log_return,0,1800,-0.09753369701635624,3.397908311573017e-05
+XLF,daily,triplet_count,Aggregate triplet count,log_return,1,1799,-0.012192190594976443,0.6053049196764997
+XLF,daily,triplet_count,Aggregate triplet count,log_return,2,1798,-0.04124653419460014,0.08037790906357511
+XLF,daily,triplet_count,Aggregate triplet count,log_return,3,1797,-0.026887167196190154,0.25462485526788753
+XLF,daily,triplet_count,Aggregate triplet count,log_return,4,1796,0.01681429131276443,0.47638358248140855
+XLF,daily,triplet_count,Aggregate triplet count,log_return,5,1795,-0.04906619321818735,0.03765294349568403
+XLF,daily,triplet_count,Aggregate triplet count,abs_return,-5,1795,0.24757093997803173,1.7849723918166471e-26
+XLF,daily,triplet_count,Aggregate triplet count,abs_return,-4,1796,0.318068906541324,1.6597249617395384e-43
+XLF,daily,triplet_count,Aggregate triplet count,abs_return,-3,1797,0.23278493026138333,1.5426175962326253e-23
+XLF,daily,triplet_count,Aggregate triplet count,abs_return,-2,1798,0.2864200789428718,2.705816066564439e-35
+XLF,daily,triplet_count,Aggregate triplet count,abs_return,-1,1799,0.3054740985016855,3.648943159190902e-40
+XLF,daily,triplet_count,Aggregate triplet count,abs_return,0,1800,0.350911709751138,2.644364409971378e-53
+XLF,daily,triplet_count,Aggregate triplet count,abs_return,1,1799,0.32770710757190896,2.666027825309167e-46
+XLF,daily,triplet_count,Aggregate triplet count,abs_return,2,1798,0.31142284745457177,9.853335494891093e-42
+XLF,daily,triplet_count,Aggregate triplet count,abs_return,3,1797,0.33276261513711225,1.0187470608526882e-47
+XLF,daily,triplet_count,Aggregate triplet count,abs_return,4,1796,0.27421855916125215,2.4021702234021463e-32
+XLF,daily,triplet_count,Aggregate triplet count,abs_return,5,1795,0.2761848922382417,8.684230367565377e-33
+XLF,daily,triplet_count,Aggregate triplet count,log_volume_change,-5,1795,-0.021387938067234834,0.3651346105206741
+XLF,daily,triplet_count,Aggregate triplet count,log_volume_change,-4,1796,0.06348668399168683,0.007116146632196025
+XLF,daily,triplet_count,Aggregate triplet count,log_volume_change,-3,1797,-0.02244560844130015,0.34162958764640333
+XLF,daily,triplet_count,Aggregate triplet count,log_volume_change,-2,1798,0.03708284653160636,0.11598192241048277
+XLF,daily,triplet_count,Aggregate triplet count,log_volume_change,-1,1799,0.03669910626267768,0.11970312289380416
+XLF,daily,triplet_count,Aggregate triplet count,log_volume_change,0,1800,0.027136981285167484,0.24984055962050278
+XLF,daily,triplet_count,Aggregate triplet count,log_volume_change,1,1799,-0.0018069317018351105,0.9389520094464102
+XLF,daily,triplet_count,Aggregate triplet count,log_volume_change,2,1798,-0.046154728979631944,0.05037417486112275
+XLF,daily,triplet_count,Aggregate triplet count,log_volume_change,3,1797,-0.01918368602490658,0.41637559092423243
+XLF,daily,triplet_count,Aggregate triplet count,log_volume_change,4,1796,-0.04801964483527765,0.04187169696561357
+XLF,daily,triplet_count,Aggregate triplet count,log_volume_change,5,1795,-0.027068965266750282,0.2516901092457104
+XLF,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,-5,1795,-0.004357133142925537,0.853642515661604
+XLF,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,-4,1796,0.024388458851951084,0.30160464103018414
+XLF,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,-3,1797,-0.011398589620583505,0.6291827213120459
+XLF,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,-2,1798,-0.04599331762233115,0.05118536307839372
+XLF,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,-1,1799,-0.05057144931412036,0.03196481148826787
+XLF,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,0,1800,-0.028798959578737595,0.22199482303989826
+XLF,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,1,1799,-0.06587731392124951,0.005185865261811131
+XLF,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,2,1798,-0.029867591183549903,0.20555889804322855
+XLF,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,3,1797,-0.010202344971734929,0.6655973006716357
+XLF,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,4,1796,-0.0026822425525578476,0.9095608598720115
+XLF,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,5,1795,-0.04219485102933385,0.07389895259885879
+XLF,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,-5,1795,0.1595252873254676,1.0641767981508845e-11
+XLF,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,-4,1796,0.2046061459525451,1.99055544068753e-18
+XLF,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,-3,1797,0.13203260866458422,1.9350011949896263e-08
+XLF,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,-2,1798,0.15230975992511353,8.482654890951876e-11
+XLF,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,-1,1799,0.1978544515240971,2.4549574678248417e-17
+XLF,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,0,1800,0.18006758681646262,1.389580553869348e-14
+XLF,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,1,1799,0.1977481739985662,2.554730754853511e-17
+XLF,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,2,1798,0.17770433445165715,3.188829480718722e-14
+XLF,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,3,1797,0.2246150110216933,5.501127286121847e-22
+XLF,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,4,1796,0.19658075855989365,4.1953992022335156e-17
+XLF,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,5,1795,0.1758277380948517,6.251478540263906e-14
+XLF,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,-5,1795,-0.0021746865240125698,0.9266409710793629
+XLF,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,-4,1796,0.022361828800578958,0.34356950547233106
+XLF,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,-3,1797,-0.035083380235976916,0.13710895103214552
+XLF,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,-2,1798,-0.010163638317859285,0.6667021972310911
+XLF,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,-1,1799,0.0705086924346368,0.0027693361763662973
+XLF,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,0,1800,0.012526717374231985,0.5953389132279537
+XLF,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,1,1799,-0.01488449311885001,0.5280952736629159
+XLF,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,2,1798,-0.032213525774931424,0.17214336567636654
+XLF,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,3,1797,-0.006000191681173726,0.799356773163221
+XLF,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,4,1796,-0.013109666509660408,0.5787477725789596
+XLF,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,5,1795,0.0007835609641605065,0.9735355509539989
+XLF,daily,mean_sentiment,Mean sentiment,log_return,-5,1784,0.017573730729726775,0.4582047965817512
+XLF,daily,mean_sentiment,Mean sentiment,log_return,-4,1784,0.03950423347751985,0.09530804815915864
+XLF,daily,mean_sentiment,Mean sentiment,log_return,-3,1784,-0.006329869939521629,0.7893362042472143
+XLF,daily,mean_sentiment,Mean sentiment,log_return,-2,1784,0.051533790303830776,0.029512274665676606
+XLF,daily,mean_sentiment,Mean sentiment,log_return,-1,1784,0.08448849185931409,0.00035363808888975816
+XLF,daily,mean_sentiment,Mean sentiment,log_return,0,1784,0.12367705151325208,1.6034302421558437e-07
+XLF,daily,mean_sentiment,Mean sentiment,log_return,1,1784,-0.018587649940314113,0.43268111318423225
+XLF,daily,mean_sentiment,Mean sentiment,log_return,2,1784,0.02575402271144122,0.2769477789088823
+XLF,daily,mean_sentiment,Mean sentiment,log_return,3,1784,0.004360060688663101,0.8539902878165686
+XLF,daily,mean_sentiment,Mean sentiment,log_return,4,1784,0.002024961806346271,0.9318882923883498
+XLF,daily,mean_sentiment,Mean sentiment,log_return,5,1784,-0.000848672233307816,0.9714253981533525
+XLF,daily,mean_sentiment,Mean sentiment,abs_return,-5,1784,-0.1332934232320482,1.592768844847292e-08
+XLF,daily,mean_sentiment,Mean sentiment,abs_return,-4,1784,-0.11898291176772506,4.657220134103903e-07
+XLF,daily,mean_sentiment,Mean sentiment,abs_return,-3,1784,-0.11320857432603744,1.6372905918340753e-06
+XLF,daily,mean_sentiment,Mean sentiment,abs_return,-2,1784,-0.12512239503691303,1.1454614755303935e-07
+XLF,daily,mean_sentiment,Mean sentiment,abs_return,-1,1784,-0.12078609757869664,3.1066137266499054e-07
+XLF,daily,mean_sentiment,Mean sentiment,abs_return,0,1784,-0.12116222045878863,2.8529099023599135e-07
+XLF,daily,mean_sentiment,Mean sentiment,abs_return,1,1784,-0.1287794855810476,4.808694005461435e-08
+XLF,daily,mean_sentiment,Mean sentiment,abs_return,2,1784,-0.16227143309313152,5.3914794752151426e-12
+XLF,daily,mean_sentiment,Mean sentiment,abs_return,3,1784,-0.1531360064284135,7.930054097102423e-11
+XLF,daily,mean_sentiment,Mean sentiment,abs_return,4,1784,-0.1261644414550813,8.967011521296268e-08
+XLF,daily,mean_sentiment,Mean sentiment,abs_return,5,1784,-0.11890835259039069,4.735247349717507e-07
+XLF,daily,mean_sentiment,Mean sentiment,log_volume_change,-5,1784,0.04577542719430906,0.05322458146932401
+XLF,daily,mean_sentiment,Mean sentiment,log_volume_change,-4,1784,0.0190606938161622,0.4210601110459945
+XLF,daily,mean_sentiment,Mean sentiment,log_volume_change,-3,1784,-0.012463465154344456,0.5988353157684448
+XLF,daily,mean_sentiment,Mean sentiment,log_volume_change,-2,1784,-0.046340905497517765,0.05034747296774633
+XLF,daily,mean_sentiment,Mean sentiment,log_volume_change,-1,1784,0.002365845907871888,0.920457586347355
+XLF,daily,mean_sentiment,Mean sentiment,log_volume_change,0,1784,-0.001765588023247732,0.9405952913172907
+XLF,daily,mean_sentiment,Mean sentiment,log_volume_change,1,1784,-0.011630081599154742,0.6234993047806453
+XLF,daily,mean_sentiment,Mean sentiment,log_volume_change,2,1784,0.0004916485950129645,0.9834439532705535
+XLF,daily,mean_sentiment,Mean sentiment,log_volume_change,3,1784,0.004555543305767572,0.8475224533261915
+XLF,daily,mean_sentiment,Mean sentiment,log_volume_change,4,1784,0.008791279745582812,0.7105869416589232
+XLF,daily,mean_sentiment,Mean sentiment,log_volume_change,5,1784,0.03523720473558592,0.13681746838487183
+XLF,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,-5,1784,-0.013326652554876351,0.5737659151619552
+XLF,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,-4,1784,-0.02171473164963146,0.3593315467886945
+XLF,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,-3,1784,-0.018445818955898273,0.43620120916268257
+XLF,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,-2,1784,-0.029293757418921665,0.21620181079823333
+XLF,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,-1,1784,0.023927639617131232,0.31245786756213206
+XLF,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,0,1784,-0.024633864580834688,0.29838658662706713
+XLF,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,1,1784,0.006484633173888791,0.7843112524761253
+XLF,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,2,1784,0.014338439078340945,0.5450292634391246
+XLF,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,3,1784,0.025854124297181647,0.2750843086536488
+XLF,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,4,1784,0.00982386020810132,0.6783954099649119
+XLF,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,5,1784,0.0023651747873141174,0.9204800753751655
+XLF,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,-5,1784,0.13219517741634457,2.0912014351702857e-08
+XLF,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,-4,1784,0.10890928203326172,4.016179822971386e-06
+XLF,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,-3,1784,0.14128012912640714,2.0573903389031857e-09
+XLF,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,-2,1784,0.10447607784369187,9.78761514389553e-06
+XLF,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,-1,1784,0.1558331141057331,3.6447754048727055e-11
+XLF,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,0,1784,0.1479257835316154,3.4253016391718684e-10
+XLF,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,1,1784,0.15164445034774676,1.2118086030062594e-10
+XLF,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,2,1784,0.13204983070168916,2.1675685475595746e-08
+XLF,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,3,1784,0.12041667391141057,3.376909882935402e-07
+XLF,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,4,1784,0.12247059900011938,2.1169864517161502e-07
+XLF,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,5,1784,0.09080662173556496,0.0001226907355222984
+XLF,daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,-5,1784,-0.02062997325814378,0.38384213822486507
+XLF,daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,-4,1784,-0.003037627079211985,0.8979812728301166
+XLF,daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,-3,1784,-0.0009972615140984087,0.9664251623205631
+XLF,daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,-2,1784,0.0061863609867556955,0.7940035858537161
+XLF,daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,-1,1784,0.02562285710638733,0.279402513218502
+XLF,daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,0,1784,-0.009554562265716477,0.6867375093662372
+XLF,daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,1,1784,-0.010385079487684749,0.6611373799075005
+XLF,daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,2,1784,-0.027017082210753548,0.25406126312119715
+XLF,daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,3,1784,-0.013161823599396973,0.5785144558317225
+XLF,daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,4,1784,-0.01397406942644596,0.5552953712112981
+XLF,daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,5,1784,0.001910793462480436,0.9357199036545105
+XLF,daily,news_volume,Daily news volume,log_return,-5,1795,-0.043970587268878036,0.06252922002848552
+XLF,daily,news_volume,Daily news volume,log_return,-4,1796,-0.021042854809832333,0.37279077051372317
+XLF,daily,news_volume,Daily news volume,log_return,-3,1797,-0.022985863086269626,0.3301333981817515
+XLF,daily,news_volume,Daily news volume,log_return,-2,1798,-0.05913463695555737,0.012144175182513048
+XLF,daily,news_volume,Daily news volume,log_return,-1,1799,-0.013518979592412864,0.5666243654828478
+XLF,daily,news_volume,Daily news volume,log_return,0,1800,-0.07640333382118687,0.0011785974905600036
+XLF,daily,news_volume,Daily news volume,log_return,1,1799,0.05713813293002764,0.015359568924519562
+XLF,daily,news_volume,Daily news volume,log_return,2,1798,-0.04523870607648426,0.055124068040139654
+XLF,daily,news_volume,Daily news volume,log_return,3,1797,-0.01029396576890623,0.6627788355736641
+XLF,daily,news_volume,Daily news volume,log_return,4,1796,-0.019093553382329456,0.41869886429347924
+XLF,daily,news_volume,Daily news volume,log_return,5,1795,-0.02909684149001778,0.21788901395426874
+XLF,daily,news_volume,Daily news volume,abs_return,-5,1795,0.10937030031503756,3.4098314014302955e-06
+XLF,daily,news_volume,Daily news volume,abs_return,-4,1796,0.16501210535481167,1.971194466287039e-12
+XLF,daily,news_volume,Daily news volume,abs_return,-3,1797,0.13981100298394067,2.6510599408197735e-09
+XLF,daily,news_volume,Daily news volume,abs_return,-2,1798,0.16470890287756415,2.1054937994756268e-12
+XLF,daily,news_volume,Daily news volume,abs_return,-1,1799,0.13806614180236526,4.099355089158102e-09
+XLF,daily,news_volume,Daily news volume,abs_return,0,1800,0.21040900110418537,1.8489502465126695e-19
+XLF,daily,news_volume,Daily news volume,abs_return,1,1799,0.19813741603938478,2.2076575722514162e-17
+XLF,daily,news_volume,Daily news volume,abs_return,2,1798,0.1684621937825066,6.49112037796079e-13
+XLF,daily,news_volume,Daily news volume,abs_return,3,1797,0.18227303284344112,6.879144991708376e-15
+XLF,daily,news_volume,Daily news volume,abs_return,4,1796,0.12345170670129804,1.535643056321102e-07
+XLF,daily,news_volume,Daily news volume,abs_return,5,1795,0.17494140500833127,8.375147584321488e-14
+XLF,daily,news_volume,Daily news volume,log_volume_change,-5,1795,-0.07211188061091015,0.002235284563599194
+XLF,daily,news_volume,Daily news volume,log_volume_change,-4,1796,0.1030441932133438,1.211288849519609e-05
+XLF,daily,news_volume,Daily news volume,log_volume_change,-3,1797,0.012286154354188339,0.6027290206727893
+XLF,daily,news_volume,Daily news volume,log_volume_change,-2,1798,0.04858560740475921,0.039403216897581535
+XLF,daily,news_volume,Daily news volume,log_volume_change,-1,1799,-0.024708233412665287,0.29490507083076356
+XLF,daily,news_volume,Daily news volume,log_volume_change,0,1800,-0.026306868684748744,0.2646260935014918
+XLF,daily,news_volume,Daily news volume,log_volume_change,1,1799,0.06499424421496786,0.005820849466959385
+XLF,daily,news_volume,Daily news volume,log_volume_change,2,1798,-0.018409738706139843,0.43530361504771
+XLF,daily,news_volume,Daily news volume,log_volume_change,3,1797,-0.006474155989551035,0.7838862880031896
+XLF,daily,news_volume,Daily news volume,log_volume_change,4,1796,-0.04644570920442728,0.049065096741069646
+XLF,daily,news_volume,Daily news volume,log_volume_change,5,1795,-0.057302448446636595,0.0151797452252718
+KRE,daily,triplet_count,Aggregate triplet count,log_return,-5,1795,-0.0034685152183248176,0.8832502712664487
+KRE,daily,triplet_count,Aggregate triplet count,log_return,-4,1796,0.035364006724575084,0.13410080130131502
+KRE,daily,triplet_count,Aggregate triplet count,log_return,-3,1797,-0.020564654124666962,0.38362173330492866
+KRE,daily,triplet_count,Aggregate triplet count,log_return,-2,1798,-0.015091256193473594,0.5224955236601163
+KRE,daily,triplet_count,Aggregate triplet count,log_return,-1,1799,-0.019239994177943694,0.4147487858920202
+KRE,daily,triplet_count,Aggregate triplet count,log_return,0,1800,-0.03522950706338751,0.13515291180932665
+KRE,daily,triplet_count,Aggregate triplet count,log_return,1,1799,0.009966790350522685,0.6726934554704992
+KRE,daily,triplet_count,Aggregate triplet count,log_return,2,1798,-0.03222263589958452,0.17202203245512243
+KRE,daily,triplet_count,Aggregate triplet count,log_return,3,1797,0.023458188052387065,0.3202901898064257
+KRE,daily,triplet_count,Aggregate triplet count,log_return,4,1796,-0.005595845420973982,0.8126688716406573
+KRE,daily,triplet_count,Aggregate triplet count,log_return,5,1795,-0.013204343711298793,0.5761146900236362
+KRE,daily,triplet_count,Aggregate triplet count,abs_return,-5,1795,0.21736648247709806,1.226093924966941e-20
+KRE,daily,triplet_count,Aggregate triplet count,abs_return,-4,1796,0.2750562120232323,1.5326318425260994e-32
+KRE,daily,triplet_count,Aggregate triplet count,abs_return,-3,1797,0.20718652958097286,7.108084056795454e-19
+KRE,daily,triplet_count,Aggregate triplet count,abs_return,-2,1798,0.26931893676053326,2.9893512661672212e-31
+KRE,daily,triplet_count,Aggregate triplet count,abs_return,-1,1799,0.2350225030509859,5.3413752808319835e-24
+KRE,daily,triplet_count,Aggregate triplet count,abs_return,0,1800,0.29391216411611454,3.389700232840306e-37
+KRE,daily,triplet_count,Aggregate triplet count,abs_return,1,1799,0.29454896635840994,2.448419516389894e-37
+KRE,daily,triplet_count,Aggregate triplet count,abs_return,2,1798,0.25198533946346047,1.9286704148171565e-27
+KRE,daily,triplet_count,Aggregate triplet count,abs_return,3,1797,0.340755281482629,4.277122505353176e-50
+KRE,daily,triplet_count,Aggregate triplet count,abs_return,4,1796,0.22754078311373485,1.5965913681789881e-22
+KRE,daily,triplet_count,Aggregate triplet count,abs_return,5,1795,0.2504081378736521,4.574223517368736e-27
+KRE,daily,triplet_count,Aggregate triplet count,log_volume_change,-5,1795,-0.010335979874973889,0.6616649236931689
+KRE,daily,triplet_count,Aggregate triplet count,log_volume_change,-4,1796,0.042772689347277765,0.06994890112126134
+KRE,daily,triplet_count,Aggregate triplet count,log_volume_change,-3,1797,-0.025235537426878667,0.284985644946431
+KRE,daily,triplet_count,Aggregate triplet count,log_volume_change,-2,1798,0.03485782970247177,0.13954387747326827
+KRE,daily,triplet_count,Aggregate triplet count,log_volume_change,-1,1799,-0.0004695436136738945,0.9841218107327836
+KRE,daily,triplet_count,Aggregate triplet count,log_volume_change,0,1800,-0.004565670295108047,0.8465114674201687
+KRE,daily,triplet_count,Aggregate triplet count,log_volume_change,1,1799,0.010752260865315607,0.6485703001512506
+KRE,daily,triplet_count,Aggregate triplet count,log_volume_change,2,1798,-0.05099555159788986,0.030598232023289117
+KRE,daily,triplet_count,Aggregate triplet count,log_volume_change,3,1797,0.010421287759464994,0.6588700355232486
+KRE,daily,triplet_count,Aggregate triplet count,log_volume_change,4,1796,-0.017733333424219015,0.4526159278144801
+KRE,daily,triplet_count,Aggregate triplet count,log_volume_change,5,1795,-0.028918133110755417,0.22072977380742356
+KRE,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,-5,1795,0.0142208744649,0.5470990606515119
+KRE,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,-4,1796,0.03561770132811083,0.13132971573073815
+KRE,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,-3,1797,0.004894762362968444,0.8357358147476635
+KRE,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,-2,1798,-0.016209960801784988,0.49213608327111164
+KRE,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,-1,1799,-0.022883760155787393,0.33201738629395744
+KRE,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,0,1800,-0.0031814730530703756,0.8927027626401126
+KRE,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,1,1799,-0.04160355829625599,0.0777090141607758
+KRE,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,2,1798,-0.037282496848109976,0.11403053962205752
+KRE,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,3,1797,0.0023532510281508933,0.9205924440835332
+KRE,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,4,1796,0.011509202554119165,0.625955180380958
+KRE,daily,triplet_rate,Aggregate triplet occurrence rate,log_return,5,1795,-0.0428448032578482,0.06955565198018264
+KRE,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,-5,1795,0.150400824684791,1.5124045213648978e-10
+KRE,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,-4,1796,0.17799422083295782,2.9897562513906435e-14
+KRE,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,-3,1797,0.12307344293479912,1.6634101440676972e-07
+KRE,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,-2,1798,0.13857889915095375,3.62310842471873e-09
+KRE,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,-1,1799,0.15568208574015951,3.155508582613437e-11
+KRE,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,0,1800,0.15576132106860252,3.044665655485843e-11
+KRE,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,1,1799,0.1874000880168685,1.1096628826951684e-15
+KRE,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,2,1798,0.16042742380437255,7.798197461090952e-12
+KRE,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,3,1797,0.20208196412251936,5.154819214975085e-18
+KRE,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,4,1796,0.17824912543727764,2.7447317747680633e-14
+KRE,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,5,1795,0.17034603626367326,3.7232396175503267e-13
+KRE,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,-5,1795,0.013663347265435062,0.5629233557650631
+KRE,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,-4,1796,0.012905265428130537,0.5846828893776633
+KRE,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,-3,1797,-0.02293224021142275,0.3312631342663237
+KRE,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,-2,1798,-0.004922865495448975,0.8347608816615925
+KRE,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,-1,1799,0.01017354772600396,0.6663095757879237
+KRE,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,0,1800,0.0027891532498020887,0.9058681647176946
+KRE,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,1,1799,-0.012372672204670067,0.5999742710549206
+KRE,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,2,1798,-0.03659564752871921,0.1208538927796704
+KRE,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,3,1797,0.015689466936693,0.5062610169512061
+KRE,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,4,1796,0.005383232422083352,0.8196616961206628
+KRE,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,5,1795,-0.016709876429468185,0.479249026534189
+KRE,daily,mean_sentiment,Mean sentiment,log_return,-5,1784,0.026670826785829344,0.2602003426005984
+KRE,daily,mean_sentiment,Mean sentiment,log_return,-4,1784,0.040400637991381556,0.08802310094082305
+KRE,daily,mean_sentiment,Mean sentiment,log_return,-3,1784,0.0033576199735256213,0.8873025835503104
+KRE,daily,mean_sentiment,Mean sentiment,log_return,-2,1784,0.04876115241464126,0.039462929249507415
+KRE,daily,mean_sentiment,Mean sentiment,log_return,-1,1784,0.07935989216559505,0.0007939358932572239
+KRE,daily,mean_sentiment,Mean sentiment,log_return,0,1784,0.10360621819207856,1.1609394186134738e-05
+KRE,daily,mean_sentiment,Mean sentiment,log_return,1,1784,-0.018617838223475704,0.43193399794316056
+KRE,daily,mean_sentiment,Mean sentiment,log_return,2,1784,0.032397659295499794,0.17137668814066212
+KRE,daily,mean_sentiment,Mean sentiment,log_return,3,1784,0.0005074663659447856,0.9829113770177089
+KRE,daily,mean_sentiment,Mean sentiment,log_return,4,1784,0.008574013848878962,0.7174289384461734
+KRE,daily,mean_sentiment,Mean sentiment,log_return,5,1784,-0.013287147826320725,0.5749023201088875
+KRE,daily,mean_sentiment,Mean sentiment,abs_return,-5,1784,-0.12653437167931622,8.2166196106075e-08
+KRE,daily,mean_sentiment,Mean sentiment,abs_return,-4,1784,-0.11178674429471196,2.21098699831484e-06
+KRE,daily,mean_sentiment,Mean sentiment,abs_return,-3,1784,-0.09719884392803453,3.9175121530258984e-05
+KRE,daily,mean_sentiment,Mean sentiment,abs_return,-2,1784,-0.11347581793359121,1.5467832226492212e-06
+KRE,daily,mean_sentiment,Mean sentiment,abs_return,-1,1784,-0.10951560195033018,3.545875886211677e-06
+KRE,daily,mean_sentiment,Mean sentiment,abs_return,0,1784,-0.11247198096765493,1.913850625621654e-06
+KRE,daily,mean_sentiment,Mean sentiment,abs_return,1,1784,-0.13321589912156998,1.623793828273088e-08
+KRE,daily,mean_sentiment,Mean sentiment,abs_return,2,1784,-0.13198874934245214,2.200462591683492e-08
+KRE,daily,mean_sentiment,Mean sentiment,abs_return,3,1784,-0.14945176480104094,2.2432407102871365e-10
+KRE,daily,mean_sentiment,Mean sentiment,abs_return,4,1784,-0.10818749460574101,4.654072147441467e-06
+KRE,daily,mean_sentiment,Mean sentiment,abs_return,5,1784,-0.12460375088760488,1.2929599072541523e-07
+KRE,daily,mean_sentiment,Mean sentiment,log_volume_change,-5,1784,0.048869256804992066,0.03902739174885958
+KRE,daily,mean_sentiment,Mean sentiment,log_volume_change,-4,1784,-0.024185091408857277,0.30727845492236655
+KRE,daily,mean_sentiment,Mean sentiment,log_volume_change,-3,1784,-0.019505840677894706,0.41029344267899437
+KRE,daily,mean_sentiment,Mean sentiment,log_volume_change,-2,1784,-0.014487282942637965,0.5408628469791597
+KRE,daily,mean_sentiment,Mean sentiment,log_volume_change,-1,1784,0.02395762060680979,0.3118517710180367
+KRE,daily,mean_sentiment,Mean sentiment,log_volume_change,0,1784,-0.00022989789964600712,0.9922578572007722
+KRE,daily,mean_sentiment,Mean sentiment,log_volume_change,1,1784,-0.020085348414928494,0.3965246911611496
+KRE,daily,mean_sentiment,Mean sentiment,log_volume_change,2,1784,0.00935362921523632,0.6929868530188561
+KRE,daily,mean_sentiment,Mean sentiment,log_volume_change,3,1784,-0.01189673066371542,0.6155600164749946
+KRE,daily,mean_sentiment,Mean sentiment,log_volume_change,4,1784,-0.02513508159913146,0.28866053213101983
+KRE,daily,mean_sentiment,Mean sentiment,log_volume_change,5,1784,0.03905610728722559,0.09912667179074927
+KRE,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,-5,1784,0.0019247621789020442,0.935251016973337
+KRE,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,-4,1784,-0.011254048514894822,0.6347699409709944
+KRE,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,-3,1784,0.0006543643656917006,0.9779657912929123
+KRE,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,-2,1784,-0.016514341569397843,0.4857515468993874
+KRE,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,-1,1784,0.031106054236820658,0.18910326472864503
+KRE,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,0,1784,-0.004463795094092203,0.8505568300990342
+KRE,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,1,1784,0.03246586893114126,0.17047633375900612
+KRE,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,2,1784,0.010764736104924748,0.6495631110258443
+KRE,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,3,1784,0.03528875853807178,0.13624379718158944
+KRE,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,4,1784,0.03466228016812386,0.14334181528674317
+KRE,daily,mean_abs_sentiment,Mean absolute sentiment,log_return,5,1784,0.016784686000825336,0.4786379704597536
+KRE,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,-5,1784,0.09775641399617621,3.5342066796159676e-05
+KRE,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,-4,1784,0.10992704949981214,3.2572902597091267e-06
+KRE,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,-3,1784,0.12363009164970112,1.6209452754615462e-07
+KRE,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,-2,1784,0.09676895583110341,4.23961813719679e-05
+KRE,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,-1,1784,0.1417148113093893,1.834321866120344e-09
+KRE,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,0,1784,0.11503103939776156,1.108172440738741e-06
+KRE,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,1,1784,0.14364907702751212,1.0960957739371518e-09
+KRE,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,2,1784,0.1404162118140425,2.5818085121399613e-09
+KRE,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,3,1784,0.11664959375417232,7.796278993432547e-07
+KRE,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,4,1784,0.1159369815391568,9.107057902400384e-07
+KRE,daily,mean_abs_sentiment,Mean absolute sentiment,abs_return,5,1784,0.10406721109111941,1.060704557956124e-05
+KRE,daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,-5,1784,0.002579604466131051,0.9132979379848186
+KRE,daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,-4,1784,0.007244849960543848,0.759762002683852
+KRE,daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,-3,1784,-0.026503208443073568,0.26320875569363295
+KRE,daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,-2,1784,-0.012127491048467417,0.6087253495602064
+KRE,daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,-1,1784,0.0196873138751468,0.40595151926268874
+KRE,daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,0,1784,0.018425839762193644,0.4366983936316482
+KRE,daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,1,1784,-0.01960845377728351,0.40783494583001756
+KRE,daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,2,1784,0.0026422075066836214,0.9112024102115673
+KRE,daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,3,1784,-0.004740248105029755,0.8414206247121063
+KRE,daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,4,1784,-0.02258902069524731,0.3403089510958359
+KRE,daily,mean_abs_sentiment,Mean absolute sentiment,log_volume_change,5,1784,-0.033468371190877054,0.15764901206032306
+KRE,daily,news_volume,Daily news volume,log_return,-5,1795,-0.030315586247937513,0.19921399601768258
+KRE,daily,news_volume,Daily news volume,log_return,-4,1796,-0.013289086603727508,0.5735614445430881
+KRE,daily,news_volume,Daily news volume,log_return,-3,1797,-0.0007637983621922538,0.9741884065392488
+KRE,daily,news_volume,Daily news volume,log_return,-2,1798,-0.027900292460151042,0.23702370491588343
+KRE,daily,news_volume,Daily news volume,log_return,-1,1799,-0.030372957445596684,0.19786465306977052
+KRE,daily,news_volume,Daily news volume,log_return,0,1800,-0.022890561382421293,0.33173913374403075
+KRE,daily,news_volume,Daily news volume,log_return,1,1799,0.053755850713154564,0.022601882440096522
+KRE,daily,news_volume,Daily news volume,log_return,2,1798,-0.018160349482972384,0.4415501698521471
+KRE,daily,news_volume,Daily news volume,log_return,3,1797,0.03329983682094394,0.1582376326222152
+KRE,daily,news_volume,Daily news volume,log_return,4,1796,-0.026903991299136853,0.25445999837249966
+KRE,daily,news_volume,Daily news volume,log_return,5,1795,-0.0007559422505926053,0.9744680376341158
+KRE,daily,news_volume,Daily news volume,abs_return,-5,1795,0.0757523299530863,0.0013190054488928626
+KRE,daily,news_volume,Daily news volume,abs_return,-4,1796,0.1328180904309778,1.6058011837811287e-08
+KRE,daily,news_volume,Daily news volume,abs_return,-3,1797,0.11800022893535374,5.270205285145376e-07
+KRE,daily,news_volume,Daily news volume,abs_return,-2,1798,0.15758218780792824,1.8259247113794835e-11
+KRE,daily,news_volume,Daily news volume,abs_return,-1,1799,0.09979680557989795,2.2303131512038896e-05
+KRE,daily,news_volume,Daily news volume,abs_return,0,1800,0.15787913845990376,1.6294398188899846e-11
+KRE,daily,news_volume,Daily news volume,abs_return,1,1799,0.14672731393444047,4.028285456685769e-10
+KRE,daily,news_volume,Daily news volume,abs_return,2,1798,0.12718546328667346,6.258227859325683e-08
+KRE,daily,news_volume,Daily news volume,abs_return,3,1797,0.1727641108813439,1.6549939225634936e-13
+KRE,daily,news_volume,Daily news volume,abs_return,4,1796,0.10174043244199955,1.56104335197242e-05
+KRE,daily,news_volume,Daily news volume,abs_return,5,1795,0.11635239849367007,7.696271565010929e-07
+KRE,daily,news_volume,Daily news volume,log_volume_change,-5,1795,-0.0705423298000745,0.0027866547806006145
+KRE,daily,news_volume,Daily news volume,log_volume_change,-4,1796,0.07348981007160187,0.0018301870451345216
+KRE,daily,news_volume,Daily news volume,log_volume_change,-3,1797,-0.011371474947875172,0.6299986390675969
+KRE,daily,news_volume,Daily news volume,log_volume_change,-2,1798,0.025768280382965133,0.27480256621268695
+KRE,daily,news_volume,Daily news volume,log_volume_change,-1,1799,-0.028462788884021234,0.22756937510564143
+KRE,daily,news_volume,Daily news volume,log_volume_change,0,1800,-0.015624584975453736,0.5076668866702219
+KRE,daily,news_volume,Daily news volume,log_volume_change,1,1799,0.044063492976863045,0.061686164659570185
+KRE,daily,news_volume,Daily news volume,log_volume_change,2,1798,-0.02128384745211945,0.36707285570345904
+KRE,daily,news_volume,Daily news volume,log_volume_change,3,1797,0.011925280200957677,0.6134245528228931
+KRE,daily,news_volume,Daily news volume,log_volume_change,4,1796,-0.034141883876756166,0.14808707999168008
+KRE,daily,news_volume,Daily news volume,log_volume_change,5,1795,-0.013797669845936101,0.5590907754725929

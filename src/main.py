@@ -13,11 +13,10 @@ Workflow:
 import argparse
 import asyncio
 import json
-import os
-from pathlib import Path
 import sys
-from typing import Any, Dict, List, Optional, Tuple
 import warnings
+from pathlib import Path
+from typing import Any
 
 # Suppress statsmodels / pandas date index and frequency warnings
 try:
@@ -31,34 +30,33 @@ warnings.filterwarnings("ignore", category=FutureWarning, module="statsmodels")
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import matplotlib
+
 matplotlib.use("Agg")  # Non-interactive backend for headless execution
 import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
 import matplotlib.ticker as mtick
-import numpy as np
 import pandas as pd
 
 from src.config import DEFAULT_RANDOM_SEED, set_random_seed
 from src.data import load_all_preprocessed_data, load_saved_triplets
+from src.market_correlation import (
+    generate_ticker_config_template,
+    run_market_cross_correlation_analysis,
+)
+from src.signal_comparison import run_signal_correlation_comparison
 from src.triplet_extraction import (
     NEWS_SYSTEM_INSTRUCTION,
     extract_text_triplets_batch,
-    get_mistral_client,
     get_deepseek_client,
     get_gemini_client,
+    get_mistral_client,
     get_zai_client,
 )
 from src.triplet_grouping import group_triplets
 from src.triplet_verification import (
     evaluate_triplets_on_articles_batch,
     get_embedding_model,
-    triplet_to_string,
 )
-from src.market_correlation import (
-    generate_ticker_config_template,
-    run_market_cross_correlation_analysis,
-)
-from src.signal_comparison import run_signal_correlation_comparison
 
 
 def parse_arguments() -> argparse.Namespace:
@@ -418,7 +416,7 @@ def parse_arguments() -> argparse.Namespace:
         "--ticker",
         type=str,
         default="SPY",
-        help="Market ticker to compare against (default: SPY)",
+        help="Market ticker(s) to compare against, comma-separated (e.g. 'SPY,^VIX,^TNX'; default: SPY)",
     )
     compare_parser.add_argument(
         "--metrics",
@@ -492,9 +490,9 @@ def parse_arguments() -> argparse.Namespace:
 
 
 def plot_triplet_occurrences(
-    evaluated_results: List[Dict[str, Any]],
+    evaluated_results: list[dict[str, Any]],
     output_dir: Path,
-) -> List[Path]:
+) -> list[Path]:
     """
     Plots semantic and entity-confirmed occurrence timelines by date.
 
@@ -504,12 +502,12 @@ def plot_triplet_occurrences(
     to article counts.
     """
 
-    def get_match_sets(result: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    def get_match_sets(result: dict[str, Any]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
         confirmed_matches = result.get("matches", [])
         rejected_matches = result.get("rejected_matches", [])
         return confirmed_matches + rejected_matches, confirmed_matches
 
-    def get_sentence_denominator(result: Dict[str, Any]) -> float:
+    def get_sentence_denominator(result: dict[str, Any]) -> float:
         """Total evaluated sentences across all calendar days for one result."""
         totals = result.get("daily_sentence_totals") or {}
         total = 0.0
@@ -522,7 +520,7 @@ def plot_triplet_occurrences(
                 total += amount
         return total
 
-    def get_matched_sentences(matches: List[Dict[str, Any]]) -> float:
+    def get_matched_sentences(matches: list[dict[str, Any]]) -> float:
         """Total above-threshold sentences across a set of matches."""
         total = 0.0
         for match in matches:
@@ -532,7 +530,7 @@ def plot_triplet_occurrences(
                 total += 1.0
         return total
 
-    def get_monthly_counts(matches: List[Dict[str, Any]]) -> pd.Series:
+    def get_monthly_counts(matches: list[dict[str, Any]]) -> pd.Series:
         dates = []
         for match in matches:
             date_value = match.get("date")
@@ -548,9 +546,9 @@ def plot_triplet_occurrences(
             .sort_index()
         )
 
-    def get_monthly_matched_sentences(matches: List[Dict[str, Any]]) -> pd.Series:
+    def get_monthly_matched_sentences(matches: list[dict[str, Any]]) -> pd.Series:
         """Sum ``matches_above_threshold`` per month across a set of matches."""
-        monthly: Dict[pd.Period, float] = {}
+        monthly: dict[pd.Period, float] = {}
         for match in matches:
             date_value = match.get("date")
             if date_value is None or pd.isna(date_value):
@@ -571,9 +569,9 @@ def plot_triplet_occurrences(
             return pd.Series(dtype=float)
         return pd.Series(monthly).sort_index()
 
-    def get_monthly_sentence_totals(result: Dict[str, Any]) -> pd.Series:
+    def get_monthly_sentence_totals(result: dict[str, Any]) -> pd.Series:
         """Aggregate daily evaluated-sentence counts into monthly denominators."""
-        monthly: Dict[pd.Period, float] = {}
+        monthly: dict[pd.Period, float] = {}
         for day, total in (result.get("daily_sentence_totals") or {}).items():
             try:
                 timestamp = pd.to_datetime(str(day), utc=True)
@@ -646,7 +644,7 @@ def plot_triplet_occurrences(
 
     plots_dir = output_dir / "plots"
     plots_dir.mkdir(parents=True, exist_ok=True)
-    saved_plot_paths: List[Path] = []
+    saved_plot_paths: list[Path] = []
 
     # Normalize only when every result has usable sentence denominators, so a
     # single plot never mixes rates and article counts.
@@ -815,10 +813,10 @@ def plot_triplet_occurrences(
 
 
 def save_evaluation_results(
-    evaluated_results: List[Dict[str, Any]],
-    top_groups: List[Dict[str, Any]],
+    evaluated_results: list[dict[str, Any]],
+    top_groups: list[dict[str, Any]],
     output_dir: Path,
-) -> Tuple[Path, Path]:
+) -> tuple[Path, Path]:
     """
     Saves evaluated triplet results to JSON and a summary CSV.
     """
@@ -827,8 +825,8 @@ def save_evaluation_results(
     csv_path = output_dir / "evaluated_triplets_summary.csv"
 
     # Enrich evaluated results with group statistics
-    enriched_results: List[Dict[str, Any]] = []
-    summary_rows: List[Dict[str, Any]] = []
+    enriched_results: list[dict[str, Any]] = []
+    summary_rows: list[dict[str, Any]] = []
 
     for idx, res in enumerate(evaluated_results):
         rank = idx + 1

@@ -1,128 +1,43 @@
 [
   {
     "rank": 1,
-    "triplet_str": "European Financial Stability Facility (EFSF) lack sufficient finances to carry out increased mandate",
+    "triplet_str": "the Federal Reserve keep interest rates near zero",
     "tickers": [
-      "^STOXX50E",
-      "EURUSD=X"
-    ]
-  },
-  {
-    "rank": 2,
-    "triplet_str": "Bank of Greece forecast further narrowing of current account deficit to ~7 percent of GDP in 2012",
-    "tickers": [
-      "GREK",
-      "EURUSD=X"
-    ]
-  },
-  {
-    "rank": 3,
-    "triplet_str": "Deutsche Boerse and NYSE Euronext offer concessions to address European Commission competition concerns",
-    "tickers": [
-      "DB1.DE",
-      "ICE",
-      "NDAQ"
-    ]
-  },
-  {
-    "rank": 4,
-    "triplet_str": "Moody's downgrade Portugal's credit rating by four notches",
-    "tickers": [
-      "EWP",
-      "EURUSD=X"
-    ]
-  },
-  {
-    "rank": 5,
-    "triplet_str": "subprime market remain weak business",
-    "tickers": [
-      "XLF",
-      "^VIX"
-    ]
-  },
-  {
-    "rank": 6,
-    "triplet_str": "Roche lead targeted therapies market",
-    "tickers": [
-      "RHHBY",
-      "^SSMI"
-    ]
-  },
-  {
-    "rank": 7,
-    "triplet_str": "Federal Reserve stop lowering interest rates",
-    "tickers": [
+      "SPY",
       "^TNX",
       "TLT"
     ]
   },
   {
-    "rank": 8,
-    "triplet_str": "United States debt default risk cause market impact on emerging markets and developing world",
+    "rank": 2,
+    "triplet_str": "Mortgage Bankers Association's seasonally adjusted mortgage applications index fall 12.6 percent to 649.7",
     "tickers": [
-      "EEM",
-      "^VIX"
+      "XHB",
+      "ITB",
+      "KRE"
     ]
   },
   {
-    "rank": 9,
-    "triplet_str": "U.S. airlines face potential bankruptcies due to $61 billion fuel costs and heavy losses",
+    "rank": 3,
+    "triplet_str": "euro zone finance ministers agree 130 billion euro bailout for Greece",
     "tickers": [
-      "DAL",
-      "UAL",
-      "CL=F"
-    ]
-  },
-  {
-    "rank": 10,
-    "triplet_str": "persistent yen strength hurt Japan's economic recovery",
-    "tickers": [
-      "EWJ",
-      "USDJPY=X"
-    ]
-  },
-  {
-    "rank": 11,
-    "triplet_str": "the European Central Bank refuse to intervene massively as lender of last resort on bond markets to shield Italy and Spain",
-    "tickers": [
-      "^STOXX50E",
+      "GREK",
+      "EWP",
       "EURUSD=X"
     ]
   },
   {
-    "rank": 12,
-    "triplet_str": "China's luxury market grow to $14.6 billion in five years, becoming world's No. 1 market",
+    "rank": 4,
+    "triplet_str": "The Federal Reserve cut interest rates",
     "tickers": [
-      "FXI",
-      "MC.PA"
+      "SPY",
+      "^TNX",
+      "TLT"
     ]
   },
   {
-    "rank": 13,
-    "triplet_str": "Fitch Ratings downgrade Berkshire Hathaway's credit rating to below triple-A",
-    "tickers": [
-      "BRK-B",
-      "XLF"
-    ]
-  },
-  {
-    "rank": 14,
-    "triplet_str": "the U.S. Federal Communications Commission aim to rule on the $4.2 billion satellite radio merger",
-    "tickers": [
-      "SIRI"
-    ]
-  },
-  {
-    "rank": 15,
-    "triplet_str": "Deutsche Bank experience leadership flux investment banking in Asia",
-    "tickers": [
-      "DB",
-      "XLF"
-    ]
-  },
-  {
-    "rank": 16,
-    "triplet_str": "investors fret over Lehman Brothers' subprime mortgage exposure",
+    "rank": 5,
+    "triplet_str": "Lehman Brothers face potential bankruptcy",
     "tickers": [
       "XLF",
       "KRE",
@@ -130,35 +45,138 @@
     ]
   },
   {
-    "rank": 17,
-    "triplet_str": "Cadbury Schweppes Plc demerge into Cadbury Plc and Dr Pepper Snapple Group in 2008",
+    "rank": 6,
+    "triplet_str": "OPEC not increase supply",
     "tickers": [
-      "MDLZ",
-      "HSY"
+      "CL=F",
+      "XLE",
+      "USO"
+    ]
+  },
+  {
+    "rank": 7,
+    "triplet_str": "same-store sales at U.S. locations rise 4 percent",
+    "tickers": [
+      "XRT",
+      "XLY",
+      "SPY"
+    ]
+  },
+  {
+    "rank": 8,
+    "triplet_str": "RadioShack report net sales of $990 million",
+    "tickers": [
+      "BBY",
+      "XRT",
+      "XLY"
+    ]
+  },
+  {
+    "rank": 9,
+    "triplet_str": "the government take control of Fannie Mae and Freddie Mac",
+    "tickers": [
+      "FNMA",
+      "FMCC",
+      "XLF"
+    ]
+  },
+  {
+    "rank": 10,
+    "triplet_str": "Procter & Gamble forecast fourth-quarter earnings of 68 to 74 cents per share",
+    "tickers": [
+      "PG",
+      "XLP",
+      "SPY"
+    ]
+  },
+  {
+    "rank": 11,
+    "triplet_str": "Ford Motor Co report U.S. sales down for June",
+    "tickers": [
+      "F",
+      "GM",
+      "XLY"
+    ]
+  },
+  {
+    "rank": 12,
+    "triplet_str": "National Association of Realtors report Pending Home Sales Index rose 1.0 percent to 96.6",
+    "tickers": [
+      "XHB",
+      "ITB",
+      "^TNX"
+    ]
+  },
+  {
+    "rank": 13,
+    "triplet_str": "AIG have first-quarter loss of $4.35 billion",
+    "tickers": [
+      "AIG",
+      "XLF",
+      "KRE"
+    ]
+  },
+  {
+    "rank": 14,
+    "triplet_str": "JPMorgan set aside $9.7 billion for credit losses",
+    "tickers": [
+      "JPM",
+      "XLF",
+      "KRE"
+    ]
+  },
+  {
+    "rank": 15,
+    "triplet_str": "Anheuser-Busch reject InBev's $65-per-share offer",
+    "tickers": [
+      "BUD",
+      "TAP",
+      "XLP"
+    ]
+  },
+  {
+    "rank": 16,
+    "triplet_str": "OPEC expect world oil demand to rise 500,000 bpd in 2010",
+    "tickers": [
+      "CL=F",
+      "XLE",
+      "USO"
+    ]
+  },
+  {
+    "rank": 17,
+    "triplet_str": "the National Association of Realtors report existing-home sales fell 5.3 percent to 4.49 million-unit annual rate in January",
+    "tickers": [
+      "XHB",
+      "ITB",
+      "KRE"
     ]
   },
   {
     "rank": 18,
-    "triplet_str": "Telus revive share consolidation proposal with reduced voting threshold",
+    "triplet_str": "AIG take charge of more than $4 billion",
     "tickers": [
-      "TU",
-      "^GSPTSE"
+      "AIG",
+      "XLF",
+      "^VIX"
     ]
   },
   {
     "rank": 19,
-    "triplet_str": "Air France reduce staffing on long-haul trips",
+    "triplet_str": "the People's Bank of China raise bank reserve ratio requirements",
     "tickers": [
-      "AF.PA",
-      "^FCHI"
+      "FXI",
+      "EWH",
+      "^HSI"
     ]
   },
   {
     "rank": 20,
-    "triplet_str": "analysts value the stake at about $5 billion",
+    "triplet_str": "American Airlines and US Airways Group merge merger",
     "tickers": [
-      "SPY",
-      "^VIX"
+      "UAL",
+      "DAL",
+      "LUV"
     ]
   }
 ]

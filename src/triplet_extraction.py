@@ -7,16 +7,16 @@ import asyncio
 import json
 import os
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any
 
+import pandas as pd
 from dotenv import dotenv_values
 from google import genai
 from google.genai import types
-from zai import ZaiClient
 from mistralai.client import Mistral
 from openai import OpenAI
 from tqdm.asyncio import tqdm, tqdm_asyncio
-import pandas as pd
+from zai import ZaiClient
 
 from src.config import DEFAULT_RANDOM_SEED
 
@@ -209,7 +209,7 @@ You are an expert NLP system specializing in financial domain text analysis and 
 """
 
 
-def get_gemini_client(api_key: Optional[str] = None) -> genai.Client:
+def get_gemini_client(api_key: str | None = None) -> genai.Client:
     """
     Initialize and return a Gemini API client.
 
@@ -226,7 +226,7 @@ def get_gemini_client(api_key: Optional[str] = None) -> genai.Client:
     return genai.Client(api_key=api_key)
 
 
-def get_zai_client(api_key: Optional[str] = None) -> ZaiClient:
+def get_zai_client(api_key: str | None = None) -> ZaiClient:
     """
     Initialize and return a Zai API client.
 
@@ -243,7 +243,7 @@ def get_zai_client(api_key: Optional[str] = None) -> ZaiClient:
     return ZaiClient(api_key=api_key)
 
 
-def get_mistral_client(api_key: Optional[str] = None) -> Mistral:
+def get_mistral_client(api_key: str | None = None) -> Mistral:
     """
     Initialize and return a Mistral API client.
 
@@ -260,7 +260,7 @@ def get_mistral_client(api_key: Optional[str] = None) -> Mistral:
     return Mistral(api_key=api_key)
 
 
-def get_deepseek_client(api_key: Optional[str] = None) -> OpenAI:
+def get_deepseek_client(api_key: str | None = None) -> OpenAI:
     """
     Initialize and return a DeepSeek (OpenAI) API client.
 
@@ -284,7 +284,7 @@ async def extract_triplets_async(
     index: Any = None,
     system_instruction: str = FED_SYSTEM_INSTRUCTION,
     temperature: float = 0.05,
-) -> Tuple[Any, str, str]:
+) -> tuple[Any, str, str]:
     """
     Asynchronously extract (Agent, Verb, Patient) triplets from text using Gemini.
 
@@ -341,20 +341,20 @@ async def extract_triplets_async(
         else:
             response_stripped = response.choices[0].message.content
         return index, text, response_stripped
-    
+
 async def extract_text_triplets_batch(
     client: genai.Client | ZaiClient | Mistral | OpenAI,
     df: pd.DataFrame,
     model: str,
     text_column: str = "Article",
     num_texts: int = 10,
-    output_path: Optional[Union[str, Path]] = "output/text_triplets.json",
+    output_path: str | Path | None = "output/text_triplets.json",
     system_instruction: str = FED_SYSTEM_INSTRUCTION,
     temperature: float = 0.05,
-    random_state: Optional[int] = DEFAULT_RANDOM_SEED,
+    random_state: int | None = DEFAULT_RANDOM_SEED,
     verbose: bool = False,
     wait_time: float = 0.0
-) -> List[Dict[str, Any]]:
+) -> list[dict[str, Any]]:
     """
     Extract triplets from a random `num_texts` rows in `df` concurrently,
     and optionally save them to a JSON file.
@@ -394,7 +394,7 @@ async def extract_text_triplets_batch(
                 print(f"Waiting for {wait_time} seconds before next request...")
             await asyncio.sleep(wait_time)
 
-    saved_results: List[Dict[str, Any]] = []
+    saved_results: list[dict[str, Any]] = []
     for index, text, extracted_triplets in results:
         try:
             parsed_triplets = json.loads(extracted_triplets)

@@ -26,7 +26,7 @@
   \bibEarlyBegin
 \else \let\bibEarlyEnd\relax \fi
 
-\begin{thebibliography}{1}
+\begin{thebibliography}{10}
 \frenchspacing
 \makeatletter
 \global\def\bibIE@lowc{%
@@ -93,7 +93,97 @@
 \def\bibInSelf#1{In u\H{o}: }
 \csname bibOverride\endcsname
 
-\bibitem{NBERw23075}
+\bibitem{ash2024relatio}
+Elliott Ash\bibAnd 0Germain Gauthier\bibAnd 2Philine Widmer:
+\bibNewBlock Relatio: Text semantics capture political and economic narratives.
+\bibNewBlock {\em Political Analysis}, 32. \'evf. (2024) 1. sz., 115--132.~p.
+
+\bibitem{Campello2013}
+Ricardo Campello\bibAnd 0Davoud Moulavi\bibAnd 2Joerg Sander:
+\bibNewBlock Density-based clustering based on hierarchical density estimates.
+\bibNewBlock \bibVolume {7819.}.
+\bibNewBlock 2013.\ 04, 160--172.~p.
+\bibNewBlock ISBN 978-3-642-37455-5.
+
+\bibitem{Dohmen2006}
+Thomas Dohmen\bibAnd 0Armin Falk\bibAnd 0David~B. Huffman\bibAnd 2Uwe Sunde:
+\bibNewBlock Seemingly irrelevant events affect economic perceptions and
+  expectations: The {FIFA} {World Cup} 2006 as a natural experiment.
+\bibNewBlock 2275. IZA Discussion Paper, Bonn, 2006.\ Aug, Institute of Labor
+  Economics (IZA).
+\bibNewBlock
+\bibUrll{URL} >https://www.iza.org/publications/dp/2275>.
+
+\bibitem{Ferrell2025}
+Brian Ferrell:
+\bibNewBlock financial-news-multisource (revision b509ef6).
+\bibNewBlock
+  \url{https://huggingface.co/datasets/Brianferrell787/financial-news-multisource},
+  2025.
+
+\bibitem{gardner2018allennlp}
+Matt Gardner\bibAnd 0Joel Grus\bibAnd 0Mark Neumann\bibAnd 0Oyvind
+  Tafjord\bibAnd 0Pradeep Dasigi\bibAnd 0Nelson~F. Liu\bibAnd 0Matthew
+  Peters\bibAnd 0Michael Schmitz\bibAnd 2Luke~S. Zettlemoyer:
+\bibNewBlock {AllenNLP}: A deep semantic natural language processing platform,
+  2018.
+
+\bibitem{NBERw22143}
+William~N Goetzmann\bibAnd 0Dasol Kim\bibAnd 2Robert~J Shiller:
+\bibNewBlock Crash beliefs from investor surveys.
+\bibNewBlock 22143. Working Paper, 2016.\ April, National Bureau of Economic
+  Research.
+\bibNewBlock
+\bibUrll{URL} >http://www.nber.org/papers/w22143>.
+
+\bibitem{Grootendorst2022}
+Maarten Grootendorst:
+\bibNewBlock Bertopic: Neural topic modeling with a class-based {TF-IDF}
+  procedure, 2022.
+\bibNewBlock
+\bibUrll{URL} >https://arxiv.org/abs/2203.05794>.
+
+\bibitem{Kermack1927}
+William~Ogilvy Kermack\bibAnd 1A.~G. McKendrick:
+\bibNewBlock A contribution to the mathematical theory of epidemics.
+\bibNewBlock {\em Proceedings of the Royal Society of London. Series A,
+  Containing Papers of a Mathematical and Physical Character}, 115. \'evf.
+  (1927.\ 08) 772. sz., 700--721.~p.
+\bibNewBlock ISSN 0950-1207.
+\bibNewBlock
+\bibUrll{URL} >https://doi.org/10.1098/rspa.1927.0118>.
+
+\bibitem{McInnes2018}
+Leland McInnes\bibAnd 0John Healy\bibAnd 2James Melville:
+\bibNewBlock {UMAP}: Uniform manifold approximation and projection for
+  dimension reduction.
+\bibNewBlock 2020.
+\bibNewBlock
+\bibUrll{URL} >https://arxiv.org/abs/1802.03426>.
+
+\bibitem{ProsusAI-finbert}
+{ProsusAI}:
+\bibNewBlock {ProsusAI/finbert} model.
+\bibNewBlock \url{https://huggingface.co/ProsusAI/finbert}, 2020.
+\bibNewBlock Hugging Face model.
+
+\bibitem{reimers2019sbert}
+Nils Reimers\bibAnd 1Iryna Gurevych:
+\bibNewBlock Sentence-{BERT}: Sentence embeddings using siamese
+  {BERT}-networks.
+\bibNewBlock In {\em Proceedings of the 2019 Conference on Empirical Methods in
+  Natural Language Processing and the 9th International Joint Conference on
+  Natural Language Processing (EMNLP-IJCNLP)} (kon\-fe\-ren\-cia\-anyag).
+\bibNewBlock 2019, 3982--3992.~p.
+
+\bibitem{all-MiniLM-L6-v2}
+{SentenceTransformers}:
+\bibNewBlock {all-MiniLM-L6-v2} model.
+\bibNewBlock
+  \url{https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2}, 2021.
+\bibNewBlock Hugging Face model.
+
+\bibitem{shiller2019}
 Robert~J. Shiller:
 \bibNewBlock {\em Narrative Economics: How Stories Go Viral and Drive Major
   Economic Events}.
@@ -101,5 +191,11 @@ Robert~J. Shiller:
 \bibNewBlock ISBN 9780691210261.
 \bibNewBlock
 \bibUrll{URL} >http://www.jstor.org/stable/j.ctv10vm1xf>.
+
+\bibitem{Taylor2018}
+Sean~J Taylor\bibAnd 1Benjamin Letham:
+\bibNewBlock Forecasting at scale.
+\bibNewBlock {\em The American Statistician}, 72. \'evf. (2018) 1. sz.,
+  37--45.~p.
 
 \end{thebibliography}

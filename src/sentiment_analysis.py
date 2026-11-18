@@ -18,7 +18,7 @@ Provides functions to:
 """
 
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -40,7 +40,7 @@ def _get_vader_analyzer():
 def compute_daily_sentiment(
     news_df: pd.DataFrame,
     text_source: str = "Headline",
-    output_csv_path: Optional[Union[str, Path]] = None,
+    output_csv_path: str | Path | None = None,
     batch_size: int = 10000,
 ) -> pd.DataFrame:
     """
@@ -82,8 +82,8 @@ def compute_daily_sentiment(
         raise ValueError(f"No suitable text column found for sentiment (checked '{text_source}', 'Headline').")
 
     print(f"Scoring {len(texts):,} articles for sentiment...")
-    compounds: List[float] = []
-    
+    compounds: list[float] = []
+
     # Fast iteration
     for i in tqdm(range(0, len(texts), batch_size), desc="Sentiment scoring"):
         batch = texts[i : i + batch_size]
@@ -157,8 +157,8 @@ def compute_daily_sentiment(
 
 
 def load_or_compute_daily_sentiment(
-    news_df: Optional[pd.DataFrame] = None,
-    cache_path: Union[str, Path] = "output/daily_news_sentiment.csv",
+    news_df: pd.DataFrame | None = None,
+    cache_path: str | Path = "output/daily_news_sentiment.csv",
     force_recompute: bool = False,
     text_source: str = "Headline",
 ) -> pd.DataFrame:
@@ -186,7 +186,7 @@ def load_or_compute_daily_sentiment(
 
 def align_sentiment_to_trading_days(
     daily_sentiment_df: pd.DataFrame,
-    trading_days: Union[np.ndarray, List[Any], pd.Series],
+    trading_days: np.ndarray | list[Any] | pd.Series,
 ) -> pd.DataFrame:
     """
     Rolls forward weekend and holiday news sentiment to the next trading day.
@@ -209,7 +209,7 @@ def align_sentiment_to_trading_days(
     trading_day_set = set(pd.Timestamp(d) for d in t_days)
 
     # Map each calendar date to the next available trading day
-    day_to_trading: Dict[pd.Timestamp, Optional[pd.Timestamp]] = {}
+    day_to_trading: dict[pd.Timestamp, pd.Timestamp | None] = {}
     for d in sent_df["date"]:
         ts = pd.Timestamp(d)
         if ts in trading_day_set:

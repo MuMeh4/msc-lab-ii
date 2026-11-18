@@ -1,21 +1,21 @@
 rank,triplet_str,agent,verb,patient,group_size,group_coherence,found_articles,checked_articles,occurrence_rate_pct
-1,European Financial Stability Facility (EFSF) lack sufficient finances to carry out increased mandate,European Financial Stability Facility (EFSF),lack sufficient finances,to carry out increased mandate,4,0.7558,608,49960,1.22
-2,Bank of Greece forecast further narrowing of current account deficit to ~7 percent of GDP in 2012,Bank of Greece,forecast,further narrowing of current account deficit to ~7 percent of GDP in 2012,4,0.7364,1304,49960,2.61
-3,Deutsche Boerse and NYSE Euronext offer concessions to address European Commission competition concerns,Deutsche Boerse and NYSE Euronext,offer concessions,to address European Commission competition concerns,3,0.6861,245,49960,0.49
-4,Moody's downgrade Portugal's credit rating by four notches,Moody's,downgrade,Portugal's credit rating by four notches,3,0.6994,493,49960,0.99
-5,subprime market remain weak business,subprime market,remain weak,business,3,0.6819,492,49960,0.98
-6,Roche lead targeted therapies market,Roche,lead,targeted therapies market,3,0.6904,81,49960,0.16
-7,Federal Reserve stop lowering interest rates,Federal Reserve,stop lowering,interest rates,3,0.7184,2031,49960,4.07
-8,United States debt default risk cause market impact on emerging markets and developing world,United States debt default risk,cause,market impact on emerging markets and developing world,3,0.684,1258,49960,2.52
-9,U.S. airlines face potential bankruptcies due to $61 billion fuel costs and heavy losses,U.S. airlines,face potential bankruptcies,due to $61 billion fuel costs and heavy losses,3,0.6903,606,49960,1.21
-10,persistent yen strength hurt Japan's economic recovery,persistent yen strength,hurt,Japan's economic recovery,3,0.7228,1700,49960,3.4
-11,the European Central Bank refuse to intervene massively as lender of last resort on bond markets to shield Italy and Spain,the European Central Bank,refuse to intervene massively,as lender of last resort on bond markets to shield Italy and Spain,3,0.7454,1479,49960,2.96
-12,"China's luxury market grow to $14.6 billion in five years, becoming world's No. 1 market",China's luxury market,grow,"to $14.6 billion in five years, becoming world's No. 1 market",2,0.652,863,49960,1.73
-13,Fitch Ratings downgrade Berkshire Hathaway's credit rating to below triple-A,Fitch Ratings,downgrade,Berkshire Hathaway's credit rating to below triple-A,2,0.6562,454,49960,0.91
-14,the U.S. Federal Communications Commission aim to rule on the $4.2 billion satellite radio merger,the U.S. Federal Communications Commission,aim to rule on,the $4.2 billion satellite radio merger,2,0.658,52,49960,0.1
-15,Deutsche Bank experience leadership flux investment banking in Asia,Deutsche Bank,experience leadership flux,investment banking in Asia,2,0.6663,160,49960,0.32
-16,investors fret over Lehman Brothers' subprime mortgage exposure,investors,fret over,Lehman Brothers' subprime mortgage exposure,2,0.6625,1642,49960,3.29
-17,Cadbury Schweppes Plc demerge into Cadbury Plc and Dr Pepper Snapple Group in 2008,Cadbury Schweppes Plc,demerge,into Cadbury Plc and Dr Pepper Snapple Group in 2008,2,0.6756,52,49960,0.1
-18,Telus revive share consolidation proposal with reduced voting threshold,Telus,revive,share consolidation proposal with reduced voting threshold,2,0.6601,32,49960,0.06
-19,Air France reduce staffing on long-haul trips,Air France,reduce,staffing on long-haul trips,2,0.6586,32,49960,0.06
-20,analysts value the stake at about $5 billion,analysts,value,the stake at about $5 billion,2,0.6585,3507,49960,7.02
+1,the Federal Reserve keep interest rates near zero,the Federal Reserve,keep,interest rates near zero,11,0.738,1226,49960,2.45
+2,Mortgage Bankers Association's seasonally adjusted mortgage applications index fall 12.6 percent to 649.7,Mortgage Bankers Association's seasonally adjusted mortgage applications index,fall,12.6 percent to 649.7,9,0.7958,249,49960,0.5
+3,euro zone finance ministers agree 130 billion euro bailout for Greece,euro zone finance ministers,agree,130 billion euro bailout for Greece,8,0.723,1435,49960,2.87
+4,The Federal Reserve cut interest rates,The Federal Reserve,cut,interest rates,8,0.7405,2648,49960,5.3
+5,Lehman Brothers face potential bankruptcy,Lehman Brothers,face,potential bankruptcy,6,0.6935,687,49960,1.38
+6,OPEC not increase supply,OPEC,not increase,supply,6,0.735,385,49960,0.77
+7,same-store sales at U.S. locations rise 4 percent,same-store sales at U.S. locations,rise,4 percent,6,0.6926,1314,49960,2.63
+8,RadioShack report net sales of $990 million,RadioShack,report,net sales of $990 million,6,0.7013,26,49960,0.05
+9,the government take control of Fannie Mae and Freddie Mac,the government,take control of,Fannie Mae and Freddie Mac,6,0.7522,554,49960,1.11
+10,Procter & Gamble forecast fourth-quarter earnings of 68 to 74 cents per share,Procter & Gamble,forecast,fourth-quarter earnings of 68 to 74 cents per share,6,0.7241,1938,49960,3.88
+11,Ford Motor Co report U.S. sales down for June,Ford Motor Co,report,U.S. sales down for June,6,0.7344,337,49960,0.67
+12,National Association of Realtors report Pending Home Sales Index rose 1.0 percent to 96.6,National Association of Realtors,report,Pending Home Sales Index rose 1.0 percent to 96.6,6,0.8428,382,49960,0.76
+13,AIG have first-quarter loss of $4.35 billion,AIG,have,first-quarter loss of $4.35 billion,6,0.8179,1157,49960,2.32
+14,JPMorgan set aside $9.7 billion for credit losses,JPMorgan,set aside,$9.7 billion for credit losses,6,0.701,1074,49960,2.15
+15,Anheuser-Busch reject InBev's $65-per-share offer,Anheuser-Busch,reject,InBev's $65-per-share offer,6,0.7966,78,49960,0.16
+16,"OPEC expect world oil demand to rise 500,000 bpd in 2010",OPEC,expect,"world oil demand to rise 500,000 bpd in 2010",6,0.7763,455,49960,0.91
+17,the National Association of Realtors report existing-home sales fell 5.3 percent to 4.49 million-unit annual rate in January,the National Association of Realtors,report,existing-home sales fell 5.3 percent to 4.49 million-unit annual rate in January,6,0.7647,1044,49960,2.09
+18,AIG take charge of more than $4 billion,AIG,take,charge of more than $4 billion,5,0.6794,562,49960,1.12
+19,the People's Bank of China raise bank reserve ratio requirements,the People's Bank of China,raise,bank reserve ratio requirements,5,0.7287,324,49960,0.65
+20,American Airlines and US Airways Group merge merger,American Airlines and US Airways Group,merge,merger,5,0.7186,222,49960,0.44

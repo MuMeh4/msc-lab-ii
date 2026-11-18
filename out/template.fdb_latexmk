@@ -1,16 +1,16 @@
 # Fdb version 4
-["bibtex /home/zeleim/Documents/9felev/onlab/out/template"] 1794942787.24472 "/home/zeleim/Documents/9felev/onlab/out/template.aux" "/home/zeleim/Documents/9felev/onlab/out/template.bbl" "/home/zeleim/Documents/9felev/onlab/out/template" 1794942787.9543 0
+["bibtex /home/zeleim/Documents/9felev/onlab/out/template"] 1795029105.13215 "/home/zeleim/Documents/9felev/onlab/out/template.aux" "/home/zeleim/Documents/9felev/onlab/out/template.bbl" "/home/zeleim/Documents/9felev/onlab/out/template" 1795029246.21226 0
   "./huplain.bst" 1746433642 55007 19b732f16ed2ff430a69c7e60f4f48e4 ""
-  "./references.bib" 1794942547.53445 1635 42e3b63398ddd6cea0e408888c6989bf ""
-  "/home/zeleim/Documents/9felev/onlab/out/template.aux" 1794942787.76441 2484 ef42bb11a50bb23b8e6540b0aab4229d "pdflatex"
+  "./references.bib" 1795029035.13683 9848 d09159d1735dfe78eb2ad94836d57629 ""
+  "/home/zeleim/Documents/9felev/onlab/out/template.aux" 1795029246.03908 4670 668edccd128c57c638ed62e54fc8f2a8 "pdflatex"
   (generated)
   "/home/zeleim/Documents/9felev/onlab/out/template.bbl"
   "/home/zeleim/Documents/9felev/onlab/out/template.blg"
   (rewritten before read)
-["pdflatex"] 1794942787.32407 "template.tex" "/home/zeleim/Documents/9felev/onlab/out/template.pdf" "template" 1794942787.95466 0
-  "/home/zeleim/Documents/9felev/onlab/out/template.aux" 1794942787.76441 2484 ef42bb11a50bb23b8e6540b0aab4229d "pdflatex"
-  "/home/zeleim/Documents/9felev/onlab/out/template.bbl" 1794942787.3144 4152 31e764cbfdab9a1f2f8c86540d6b8690 "bibtex /home/zeleim/Documents/9felev/onlab/out/template"
-  "/home/zeleim/Documents/9felev/onlab/out/template.out" 1794942787.76441 1251 7c0a54351c9b0d0d1f17a728aaac202b "pdflatex"
+["pdflatex"] 1795029245.56845 "template.tex" "/home/zeleim/Documents/9felev/onlab/out/template.pdf" "template" 1795029246.21244 0
+  "/home/zeleim/Documents/9felev/onlab/out/template.aux" 1795029246.03908 4670 668edccd128c57c638ed62e54fc8f2a8 "pdflatex"
+  "/home/zeleim/Documents/9felev/onlab/out/template.bbl" 1795029105.19641 7760 6ed9ad678d8215b5f7e1bab7c54d1baf "bibtex /home/zeleim/Documents/9felev/onlab/out/template"
+  "/home/zeleim/Documents/9felev/onlab/out/template.out" 1795029246.03908 1732 537a3336b9a8e7a9aca1c98305ccf94c "pdflatex"
   "/usr/share/texmf-dist/fonts/enc/dvips/base/8r.enc" 1775415801 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/share/texmf-dist/fonts/map/fontname/texfonts.map" 1775415801 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texmf-dist/fonts/tfm/adobe/courier/pcrb8r.tfm" 1775415801 1292 3059476c50a24578715759f22652f3d0 ""
@@ -28,10 +28,15 @@
   "/usr/share/texmf-dist/fonts/tfm/jknappen/ec/ecrm1000.tfm" 1775415801 3584 adb004a0c8e7c46ee66cad73671f37b4 ""
   "/usr/share/texmf-dist/fonts/tfm/public/cm/cmmi6.tfm" 1775415801 1512 f21f83efb36853c0b70002322c1ab3ad ""
   "/usr/share/texmf-dist/fonts/tfm/public/cm/cmmi8.tfm" 1775415801 1520 eccf95517727cb11801f4f1aee3a21b4 ""
+  "/usr/share/texmf-dist/fonts/tfm/public/cm/cmmi9.tfm" 1775415801 1524 d89e2d087a9828407a196f428428ef4a ""
   "/usr/share/texmf-dist/fonts/tfm/public/cm/cmr6.tfm" 1775415801 1300 b62933e007d01cfd073f79b963c01526 ""
   "/usr/share/texmf-dist/fonts/tfm/public/cm/cmr8.tfm" 1775415801 1292 21c1c5bfeaebccffdb478fd231a0997d ""
+  "/usr/share/texmf-dist/fonts/tfm/public/cm/cmr9.tfm" 1775415801 1292 6b21b9c2c7bebb38aa2273f7ca0fb3af ""
   "/usr/share/texmf-dist/fonts/tfm/public/cm/cmsy6.tfm" 1775415801 1116 933a60c408fc0a863a92debe84b2d294 ""
   "/usr/share/texmf-dist/fonts/tfm/public/cm/cmsy8.tfm" 1775415801 1120 8b7d695260f3cff42e636090a8002094 ""
+  "/usr/share/texmf-dist/fonts/tfm/public/cm/cmsy9.tfm" 1775415801 1116 25a7bf822c58caf309a702ef79f4afbb ""
+  "/usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb" 1775415801 35752 024fb6c41858982481f6968b5fc26508 ""
+  "/usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb" 1775415801 32569 5e5ddc8df908dea60932f3c484a54c0d ""
   "/usr/share/texmf-dist/fonts/type1/urw/courier/ucrb8a.pfb" 1775415801 50493 4ed1f7e9eba8f1f3e1ec25195460190d ""
   "/usr/share/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb" 1775415801 45758 19968a0990191524e34e1994d4a31cb6 ""
   "/usr/share/texmf-dist/fonts/type1/urw/times/utmb8a.pfb" 1775415801 44729 811d6c62865936705a31c797a1d5dada ""
@@ -98,6 +103,7 @@
   "/usr/share/texmf-dist/tex/latex/psnfss/times.sty" 1775415801 856 8e0e5c8cca7b18e0400f97f5a2b90a99 ""
   "/usr/share/texmf-dist/tex/latex/refcount/refcount.sty" 1775415801 9878 9e94e8fa600d95f9c7731bb21dfb67a4 ""
   "/usr/share/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty" 1775415801 9684 a33a14b82ce60d6e77cb9be689d79ee6 ""
+  "/usr/share/texmf-dist/tex/latex/tools/array.sty" 1775415801 15651 9d7c62df82cb29a555c00550babfe364 ""
   "/usr/share/texmf-dist/tex/latex/url/url.sty" 1775415801 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
   "/usr/share/texmf-dist/tex/latex/xurl/xurl.sty" 1775415801 4675 e4b8c405820368c2dfb03526e16d725a ""
   "/usr/share/texmf-dist/web2c/texmf.cnf" 1775415801 43569 fd570f2fa160877d211e859f687312ba ""
@@ -106,7 +112,7 @@
   "figs/bme_logo.pdf" 1746433642 204651 7b6329ce4ae22d227f43ffc0242aaded ""
   "magyar.ldf" 1746433642 246098 e34376e859c098ea23248dce3c966258 ""
   "onlabmacros.tex" 1777212934.9916 2087 ff938d0b10902fc62a54df570092d9a3 ""
-  "template.tex" 1794942756.72065 6828 eb851a77098a7eacc62c9b2b0f644b2f ""
+  "template.tex" 1795029245.4526 23356 c80244319f32709478b13724963cbe7b ""
   (generated)
   "/home/zeleim/Documents/9felev/onlab/out/template.aux"
   "/home/zeleim/Documents/9felev/onlab/out/template.log"

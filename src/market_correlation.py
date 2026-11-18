@@ -14,17 +14,16 @@ Key steps:
 - Detect peak correlation and determine whether news triplets lead (predictive) or lag (reactive) the market.
 """
 
-from dataclasses import asdict, dataclass, field
 import json
 import math
-import os
-from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple, Union
 import warnings
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+from typing import Any
 
 import matplotlib
+
 matplotlib.use("Agg")
-import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -32,6 +31,7 @@ from scipy import stats
 
 # Suppress statsmodels / pandas frequency and date index warnings
 from statsmodels.tools.sm_exceptions import ValueWarning
+
 warnings.simplefilter("ignore", ValueWarning)
 warnings.filterwarnings("ignore", category=FutureWarning, module="statsmodels")
 
@@ -47,12 +47,12 @@ class StationarityResult:
     p_value: float
     used_lag: int
     n_obs: int
-    critical_values: Dict[str, float]
+    critical_values: dict[str, float]
     is_stationary: bool
     was_differenced: bool
     alpha: float = 0.05
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
 
@@ -66,24 +66,24 @@ class VARAnalysisResult:
     bic: float
     hqic: float
     fpe: float
-    variables: List[str]
-    triplet_names: Dict[str, str]
+    variables: list[str]
+    triplet_names: dict[str, str]
     # Joint Granger Causality: All Triplets -> Target Metric (Block Exogeneity)
     joint_granger_stat: float
     joint_granger_pvalue: float
-    joint_granger_df: Tuple[int, int]
+    joint_granger_df: tuple[int, int]
     is_joint_significant: bool
     # Reverse Joint Granger Causality: Target Metric -> All Triplets
-    reverse_joint_stat: Optional[float]
-    reverse_joint_pvalue: Optional[float]
-    reverse_joint_df: Optional[Tuple[int, int]]
+    reverse_joint_stat: float | None
+    reverse_joint_pvalue: float | None
+    reverse_joint_df: tuple[int, int] | None
     is_reverse_joint_significant: bool
     # Individual Granger Causality: Triplet_i -> Target Metric
-    individual_granger: List[Dict[str, Any]]
-    irf_plot_path: Optional[str] = None
+    individual_granger: list[dict[str, Any]]
+    irf_plot_path: str | None = None
     alpha: float = 0.05
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
 
@@ -98,14 +98,14 @@ class VARModelSummary:
     joint_granger_stat: float
     joint_granger_pvalue: float
     is_joint_significant: bool
-    triplets_granger_stat: Optional[float] = None
-    triplets_granger_pvalue: Optional[float] = None
-    sentiment_granger_stat: Optional[float] = None
-    sentiment_granger_pvalue: Optional[float] = None
-    irf_plot_path: Optional[str] = None
-    variables: List[str] = field(default_factory=list)
+    triplets_granger_stat: float | None = None
+    triplets_granger_pvalue: float | None = None
+    sentiment_granger_stat: float | None = None
+    sentiment_granger_pvalue: float | None = None
+    irf_plot_path: str | None = None
+    variables: list[str] = field(default_factory=list)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
 
@@ -119,7 +119,7 @@ class VARSentimentComparisonResult:
     model_both: VARModelSummary
     alpha: float = 0.05
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
 
@@ -132,16 +132,16 @@ class LagCorrelation:
     conf_interval_95: float  # +/- 1.96 / sqrt(N)
     is_significant: bool
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
 
 @dataclass
 class CrossCorrelationResult:
     target_metric: str
-    lags: List[int]
-    correlations: List[float]
-    lag_details: List[LagCorrelation]
+    lags: list[int]
+    correlations: list[float]
+    lag_details: list[LagCorrelation]
     peak_lag: int
     peak_correlation: float
     peak_p_value: float
@@ -150,7 +150,7 @@ class CrossCorrelationResult:
     triplet_stationarity: StationarityResult
     metric_stationarity: StationarityResult
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return {
             "target_metric": self.target_metric,
             "peak_lag": self.peak_lag,
@@ -193,11 +193,11 @@ def _standardize_columns(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def load_market_data(
-    files: Optional[Union[str, List[str], List[Path]]] = None,
+    files: str | list[str] | list[Path] | None = None,
     ticker: str = "SPY",
-    start_date: Optional[str] = None,
-    end_date: Optional[str] = None,
-    cache_dir: Optional[Union[str, Path]] = "data",
+    start_date: str | None = None,
+    end_date: str | None = None,
+    cache_dir: str | Path | None = "data",
 ) -> pd.DataFrame:
     """
     Load market data from CSV/Parquet files or fallback to downloading via yfinance.
@@ -333,10 +333,10 @@ def compute_financial_metrics(df: pd.DataFrame) -> pd.DataFrame:
 # -----------------------------------------------------------------------------
 
 def align_triplet_counts_to_trading_days(
-    matches: List[Dict[str, Any]],
-    trading_days: Union[pd.Series, np.ndarray, List[pd.Timestamp]],
+    matches: list[dict[str, Any]],
+    trading_days: pd.Series | np.ndarray | list[pd.Timestamp],
     use_confirmed_only: bool = False,
-    daily_sentence_totals: Optional[Dict[str, int]] = None,
+    daily_sentence_totals: dict[str, int] | None = None,
 ) -> pd.Series:
     """
     Aligns news triplet occurrences to financial market trading days.
@@ -380,7 +380,7 @@ def align_triplet_counts_to_trading_days(
     first_trading_day = trading_days_sorted[0]
     last_trading_day = trading_days_sorted[-1]
 
-    def _parse_news_day(value: Any) -> Optional[pd.Timestamp]:
+    def _parse_news_day(value: Any) -> pd.Timestamp | None:
         if value is None:
             return None
         try:
@@ -391,7 +391,7 @@ def align_triplet_counts_to_trading_days(
             return None
         return pd.Timestamp(parsed).tz_localize(None).normalize()
 
-    def _target_trading_day(news_dt: pd.Timestamp) -> Optional[pd.Timestamp]:
+    def _target_trading_day(news_dt: pd.Timestamp) -> pd.Timestamp | None:
         # If news date is after the last trading day, we cannot roll to future market session
         if news_dt > last_trading_day:
             return None
@@ -409,7 +409,7 @@ def align_triplet_counts_to_trading_days(
         return None
 
     if daily_sentence_totals:
-        totals_by_day: Dict[str, float] = {}
+        totals_by_day: dict[str, float] = {}
         for date_val, total in daily_sentence_totals.items():
             if total is None:
                 continue
@@ -470,7 +470,7 @@ def align_triplet_counts_to_trading_days(
             "falling back to article counts."
         )
 
-    rolled_dates: List[pd.Timestamp] = []
+    rolled_dates: list[pd.Timestamp] = []
     for m in matches:
         if use_confirmed_only and not m.get("entity_match", True):
             continue
@@ -500,7 +500,7 @@ def check_stationarity(
     alpha: float = 0.05,
     name: str = "series",
     force_diff: bool = False,
-) -> Tuple[pd.Series, StationarityResult]:
+) -> tuple[pd.Series, StationarityResult]:
     """
     Runs an Augmented Dickey-Fuller (ADF) test on a time series.
     If non-stationary (p-value > alpha) or force_diff is True, applies first-differencing.
@@ -634,7 +634,7 @@ def compute_cross_correlation(
     y = aligned["y"].values
     n_total = len(aligned)
 
-    lag_details: List[LagCorrelation] = []
+    lag_details: list[LagCorrelation] = []
     lags = list(range(-max_lags, max_lags + 1))
     correlations = []
 
@@ -788,7 +788,7 @@ def plot_cross_correlation_result(
 
 
 def plot_combined_ccf_grid(
-    triplet_results: List[Dict[str, Any]],
+    triplet_results: list[dict[str, Any]],
     target_metric: str,
     output_path: Path,
 ) -> None:
@@ -846,7 +846,7 @@ def plot_combined_ccf_grid(
 # Triplet Tickers Configuration
 # -----------------------------------------------------------------------------
 
-def load_triplet_tickers_config(config_path: Union[str, Path]) -> Dict[Any, List[str]]:
+def load_triplet_tickers_config(config_path: str | Path) -> dict[Any, list[str]]:
     """
     Load a configuration mapping triplet groups to lists of ticker symbols or file paths.
 
@@ -881,7 +881,7 @@ def load_triplet_tickers_config(config_path: Union[str, Path]) -> Dict[Any, List
     with open(path, "r", encoding="utf-8") as f:
         data = json.load(f)
 
-    config_map: Dict[Any, List[str]] = {}
+    config_map: dict[Any, list[str]] = {}
 
     if isinstance(data, list):
         for idx, item in enumerate(data):
@@ -912,11 +912,11 @@ def load_triplet_tickers_config(config_path: Union[str, Path]) -> Dict[Any, List
 
 
 def get_tickers_for_triplet(
-    rank: Union[int, str],
+    rank: int | str,
     triplet_str: str,
-    config: Optional[Dict[Any, List[str]]],
-    fallback_ticker: Optional[str] = "SPY",
-) -> List[str]:
+    config: dict[Any, list[str]] | None,
+    fallback_ticker: str | None = "SPY",
+) -> list[str]:
     """
     Returns the list of tickers for a specific triplet.
     - If config is provided and contains this triplet, returns the configured list (which may be [] for 0 tickers).
@@ -936,8 +936,8 @@ def get_tickers_for_triplet(
 
 
 def generate_ticker_config_template(
-    evaluated_triplets_path: Union[str, Path] = "output/evaluated_triplets.json",
-    output_path: Union[str, Path] = "output/triplet_tickers_config.json",
+    evaluated_triplets_path: str | Path = "output/evaluated_triplets.json",
+    output_path: str | Path = "output/triplet_tickers_config.json",
     default_ticker: str = "SPY",
 ) -> Path:
     """
@@ -969,7 +969,7 @@ def generate_ticker_config_template(
     return out_path
 
 
-def benjamini_hochberg_correction(p_values: List[float], alpha: float = 0.05) -> List[bool]:
+def benjamini_hochberg_correction(p_values: list[float], alpha: float = 0.05) -> list[bool]:
     """
     Applies the Benjamini-Hochberg procedure to control the false discovery rate (FDR) for multiple hypothesis testing.
 
@@ -1020,7 +1020,7 @@ class VARXModel:
     the heavy k penalty and allowing AIC/BIC to properly reward external news predictability.
     """
 
-    def __init__(self, endog: pd.Series, exog_dict: Dict[str, pd.Series]):
+    def __init__(self, endog: pd.Series, exog_dict: dict[str, pd.Series]):
         self.endog_name = str(endog.name or "market_return")
         # Align endog and exog on common date index
         series_to_align = [endog.rename(self.endog_name)]
@@ -1038,22 +1038,22 @@ class VARXModel:
         self.coefs_: np.ndarray = np.array([])
         self.intercept_: float = 0.0
         self.phi_: np.ndarray = np.array([])
-        self.beta_: Dict[str, np.ndarray] = {}
+        self.beta_: dict[str, np.ndarray] = {}
         self.residuals_: np.ndarray = np.array([])
         self.ssr: float = 0.0
         self.sigma2: float = 0.0
         self.aic: float = 0.0
         self.bic: float = 0.0
         self.cov_params_: np.ndarray = np.array([])
-        self.col_names_: List[str] = []
+        self.col_names_: list[str] = []
 
     def _build_design(
         self,
         p: int,
         y_data: np.ndarray,
         x_data: np.ndarray,
-        x_names: List[str],
-    ) -> Tuple[np.ndarray, np.ndarray, List[str]]:
+        x_names: list[str],
+    ) -> tuple[np.ndarray, np.ndarray, list[str]]:
         N = len(y_data)
         Y_target = y_data[p:]
         cols = [np.ones(N - p)]
@@ -1119,7 +1119,7 @@ class VARXModel:
                 best_p = cand_p
         return best_p
 
-    def test_block_exogeneity(self, omitted_features: List[str]) -> Tuple[float, float, Tuple[int, int]]:
+    def test_block_exogeneity(self, omitted_features: list[str]) -> tuple[float, float, tuple[int, int]]:
         """
         Tests whether the omitted exogenous features jointly Granger-cause the endogenous target,
         controlling for past market returns and any remaining exogenous regressors.
@@ -1140,7 +1140,7 @@ class VARXModel:
         p_val = float(1.0 - stats.f.cdf(f_stat, q, df2))
         return f_stat, p_val, (q, df2)
 
-    def test_reverse_causality(self, target_name: str) -> Tuple[float, float, Tuple[int, int]]:
+    def test_reverse_causality(self, target_name: str) -> tuple[float, float, tuple[int, int]]:
         """
         Tests whether past market returns predict the exogenous news variables (reverse causality).
         """
@@ -1179,7 +1179,7 @@ class VARXModel:
         p_val = float(1.0 - stats.f.cdf(avg_f, self.p, df_denom))
         return avg_f, p_val, (self.p, df_denom)
 
-    def compute_irf(self, feature_name: str, periods: int = 10) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+    def compute_irf(self, feature_name: str, periods: int = 10) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         """
         Computes dynamic impulse response of Y to a unit shock in exogenous feature X_j at t=0.
         """
@@ -1210,7 +1210,7 @@ class VARXModel:
 
     def plot_irfs(
         self,
-        plots_dir: Union[str, Path],
+        plots_dir: str | Path,
         filename_prefix: str,
         ticker_name: str,
         target_metric: str,
@@ -1238,7 +1238,7 @@ class VARXModel:
             horizons = np.arange(periods + 1)
 
             ax.plot(horizons, irf, color="#1f77b4", lw=2, label="Impulse Response")
-            ax.fill_between(horizons, lower, upper, color="#1f77b4", alpha=0.2, label=f"95% CI")
+            ax.fill_between(horizons, lower, upper, color="#1f77b4", alpha=0.2, label="95% CI")
             ax.axhline(0, color="black", linestyle="--", lw=1, alpha=0.7)
 
             clean_feat = feat.replace("Sent_", "").replace("_", " ")[:35]
@@ -1273,7 +1273,7 @@ class VARXModel:
 
 def run_var_analysis(
     market_df: pd.DataFrame,
-    triplets_data: List[Dict[str, Any]],
+    triplets_data: list[dict[str, Any]],
     ticker_name: str,
     target_metric: str = "log_return",
     max_lags: int = 5,
@@ -1281,9 +1281,9 @@ def run_var_analysis(
     alpha: float = 0.05,
     force_diff_triplet: bool = False,
     use_confirmed_only: bool = False,
-    plots_dir: Optional[Union[str, Path]] = None,
+    plots_dir: str | Path | None = None,
     max_triplets: int = 8,
-) -> Optional[VARAnalysisResult]:
+) -> VARAnalysisResult | None:
     """
     Fits a Vector Autoregression with Exogenous Inputs (VARX) model treating financial
     returns as the endogenous variable and prominent triplet time series as exogenous inputs:
@@ -1323,8 +1323,8 @@ def run_var_analysis(
     )
 
     # Prepare stationary triplet time series (as exogenous inputs)
-    triplet_series_dict: Dict[str, pd.Series] = {}
-    col_to_str: Dict[str, str] = {}
+    triplet_series_dict: dict[str, pd.Series] = {}
+    col_to_str: dict[str, str] = {}
 
     # Sort triplet groups by size descending
     sorted_triplets = sorted(
@@ -1391,7 +1391,7 @@ def run_var_analysis(
 
     # 3. Individual Granger Causality: Triplet_i -> Stock Returns
     indiv_results = []
-    for t_col in triplet_series_dict.keys():
+    for t_col in triplet_series_dict:
         t_stat, t_p, t_df = varx.test_block_exogeneity([t_col])
         indiv_results.append({
             "triplet_col": t_col,
@@ -1441,7 +1441,7 @@ def run_var_analysis(
 
 def run_sentiment_triplet_var_comparison(
     market_df: pd.DataFrame,
-    triplets_data: List[Dict[str, Any]],
+    triplets_data: list[dict[str, Any]],
     daily_sentiment_df: pd.DataFrame,
     ticker_name: str,
     target_metric: str = "log_return",
@@ -1450,10 +1450,10 @@ def run_sentiment_triplet_var_comparison(
     alpha: float = 0.05,
     force_diff_triplet: bool = False,
     use_confirmed_only: bool = False,
-    plots_dir: Optional[Union[str, Path]] = None,
+    plots_dir: str | Path | None = None,
     max_triplets: int = 8,
-    sentiment_columns: Optional[List[str]] = None,
-) -> Optional[VARSentimentComparisonResult]:
+    sentiment_columns: list[str] | None = None,
+) -> VARSentimentComparisonResult | None:
     """
     Fits and compares THREE separate Vector Autoregression (VAR) models for a given asset:
       1. Model 'only_sentiment': [Return, Sentiment_Features]
@@ -1493,7 +1493,7 @@ def run_sentiment_triplet_var_comparison(
     aligned_sent.set_index("date", inplace=True)
 
     sent_cols_to_use = sentiment_columns or ["mean_sentiment", "num_very_positive", "num_positive", "num_negative", "num_very_negative", "sentiment_spread"]
-    sent_dict: Dict[str, pd.Series] = {}
+    sent_dict: dict[str, pd.Series] = {}
     for col in sent_cols_to_use:
         if col in aligned_sent.columns:
             s_series = aligned_sent[col]
@@ -1511,7 +1511,7 @@ def run_sentiment_triplet_var_comparison(
         key=lambda x: (x.get("group_size", 1), len(x.get("matches", []))),
         reverse=True,
     )
-    trip_dict: Dict[str, pd.Series] = {}
+    trip_dict: dict[str, pd.Series] = {}
     for item in sorted_triplets:
         if len(trip_dict) >= max_triplets:
             break
@@ -1665,7 +1665,7 @@ def run_sentiment_triplet_var_comparison(
     # Print Console Summary Table
     # -------------------------------------------------------------------------
     print("\n" + "=" * 105)
-    print(f"VARX (EXOGENOUS INPUTS) MODEL COMPARISON: SENTIMENT vs. TRIPLETS vs. BOTH")
+    print("VARX (EXOGENOUS INPUTS) MODEL COMPARISON: SENTIMENT vs. TRIPLETS vs. BOTH")
     print(f"Ticker: {ticker_name:<6} | Target Metric: {target_metric:<14} | Aligned Trading Days: {varx3.nobs}")
     print("=" * 105)
     header = f"{'Model':<30} | {'Lag':>3} | {'AIC':>10} | {'BIC':>10} | {'Joint Granger F':>15} | {'p-value':>9} | {'Sig?'}"
@@ -1696,15 +1696,15 @@ def run_sentiment_triplet_var_comparison(
 # -----------------------------------------------------------------------------
 
 def run_market_cross_correlation_analysis(
-    evaluated_triplets_path: Union[str, Path] = "output/evaluated_triplets.json",
-    market_files: Optional[Union[str, List[str]]] = None,
+    evaluated_triplets_path: str | Path = "output/evaluated_triplets.json",
+    market_files: str | list[str] | None = None,
     ticker: str = "SPY",
-    ticker_config_path: Optional[Union[str, Path]] = None,
-    metrics: Optional[List[str]] = None,
+    ticker_config_path: str | Path | None = None,
+    metrics: list[str] | None = None,
     max_lags: int = 5,
     top_k: int = 10,
     alpha: float = 0.05,
-    output_dir: Union[str, Path] = "output",
+    output_dir: str | Path = "output",
     analyze_individual: bool = True,
     analyze_aggregate: bool = True,
     run_var: bool = True,
@@ -1712,12 +1712,12 @@ def run_market_cross_correlation_analysis(
     var_irf_periods: int = 10,
     var_top_k: int = 8,
     force_diff_triplet: bool = False,
-    start_date: Optional[str] = None,
-    end_date: Optional[str] = None,
+    start_date: str | None = None,
+    end_date: str | None = None,
     use_confirmed_only: bool = False,
-    sentiment_file: Optional[Union[str, Path]] = None,
+    sentiment_file: str | Path | None = None,
     run_sentiment_var: bool = False,
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """
     Executes the end-to-end data alignment, stationarity testing, cross-correlation analysis,
     and Vector Autoregression (VAR) with System-wide Granger Causality and Impulse Response Functions.
@@ -1732,7 +1732,7 @@ def run_market_cross_correlation_analysis(
     plots_dir.mkdir(parents=True, exist_ok=True)
 
     # Check for sentiment data if requested or present
-    daily_sentiment_df: Optional[pd.DataFrame] = None
+    daily_sentiment_df: pd.DataFrame | None = None
     sent_path = Path(sentiment_file) if sentiment_file else Path("output/daily_news_sentiment.csv")
     if (run_sentiment_var or sentiment_file) and sent_path.exists():
         try:
@@ -1768,12 +1768,12 @@ def run_market_cross_correlation_analysis(
         raise FileNotFoundError(f"Evaluated triplets file not found at: {eval_path}")
 
     with open(eval_path, "r", encoding="utf-8") as f:
-        evaluated_data: List[Dict[str, Any]] = json.load(f)
+        evaluated_data: list[dict[str, Any]] = json.load(f)
 
     print(f"Loaded {len(evaluated_data)} evaluated triplet groups from {eval_path}")
 
     # Load ticker configuration if provided
-    ticker_config: Optional[Dict[Any, List[str]]] = None
+    ticker_config: dict[Any, list[str]] | None = None
     if ticker_config_path:
         ticker_config = load_triplet_tickers_config(ticker_config_path)
         print(f"Loaded ticker configuration for {len(ticker_config)} triplet entries from {ticker_config_path}")
@@ -1795,7 +1795,7 @@ def run_market_cross_correlation_analysis(
             print(f"Market data fetch window: {start_date} to {end_date}")
 
     # Market data loader cache
-    market_cache: Dict[str, pd.DataFrame] = {}
+    market_cache: dict[str, pd.DataFrame] = {}
 
     def _get_market_metrics_for_ticker(tk: str) -> pd.DataFrame:
         if tk in market_cache:
@@ -1825,8 +1825,8 @@ def run_market_cross_correlation_analysis(
     triplets_to_run = evaluated_data[:top_k] if (top_k > 0 and top_k < len(evaluated_data)) else evaluated_data
 
     # Collect results
-    summary_rows: List[Dict[str, Any]] = []
-    detailed_results: List[Dict[str, Any]] = []
+    summary_rows: list[dict[str, Any]] = []
+    detailed_results: list[dict[str, Any]] = []
     tickers_analyzed_set = set()
 
     # Helper function to analyze a specific count series against a specific market dataframe
@@ -1836,9 +1836,9 @@ def run_market_cross_correlation_analysis(
         ticker_name: str,
         identifier: str,
         triplet_str: str,
-        rank: Union[int, str],
+        rank: int | str,
         group_size: int,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         available_metrics = [
             c for c in ["log_return", "abs_return", "sq_return", "garman_klass_vol", "log_volume_change"]
             if c in market_df.columns and market_df[c].dropna().count() >= 2 * max_lags + 10
@@ -1847,7 +1847,7 @@ def run_market_cross_correlation_analysis(
         if not target_metrics:
             target_metrics = [m for m in ["log_return", "abs_return"] if m in available_metrics]
 
-        ccf_dict: Dict[str, CrossCorrelationResult] = {}
+        ccf_dict: dict[str, CrossCorrelationResult] = {}
         for metric_name in target_metrics:
             metric_series = market_df.set_index("date")[metric_name]
             try:
@@ -1940,7 +1940,7 @@ def run_market_cross_correlation_analysis(
                     matches=matches,
                     trading_days=trading_days,
                     use_confirmed_only=use_confirmed_only,
-                    # daily_sentence_totals=item.get("daily_sentence_totals"),
+                    daily_sentence_totals=item.get("daily_sentence_totals"),
                 )
 
                 res = _analyze_series(
@@ -2010,7 +2010,7 @@ def run_market_cross_correlation_analysis(
                     matches=all_matches,
                     trading_days=trading_days,
                     use_confirmed_only=use_confirmed_only,
-                    # daily_sentence_totals=aggregate_sentence_totals,
+                    daily_sentence_totals=aggregate_sentence_totals,
                 )
 
                 agg_res = _analyze_series(
@@ -2031,8 +2031,8 @@ def run_market_cross_correlation_analysis(
                     print(f"[Aggregate vs {tk}] No valid metrics available for correlation.")
 
     # 6. Vector Autoregression with Exogenous Inputs (VARX) & System-Wide Granger Causality
-    var_results_list: List[VARAnalysisResult] = []
-    sentiment_comp_results_list: List[VARSentimentComparisonResult] = []
+    var_results_list: list[VARAnalysisResult] = []
+    sentiment_comp_results_list: list[VARSentimentComparisonResult] = []
     if run_var:
         print("\n" + "=" * 80)
         print("VECTOR AUTOREGRESSION WITH EXOGENOUS INPUTS (VARX) & SYSTEM-WIDE GRANGER CAUSALITY")
@@ -2190,7 +2190,7 @@ def run_market_cross_correlation_analysis(
         print(f"Saved 3-Way VAR Sentiment Comparison CSV to: {comparison_csv_path}")
 
     # Serialize detailed results to JSON
-    json_export: Dict[str, Any] = {
+    json_export: dict[str, Any] = {
         "cross_correlation_results": [],
         "var_analysis": [v.to_dict() for v in var_results_list],
         "sentiment_var_comparison": [c.to_dict() for c in sentiment_comp_results_list],
@@ -2219,7 +2219,7 @@ def run_market_cross_correlation_analysis(
             sig_marker = "[*SIG*]" if row["is_significant_fdr"] else "[*sig*]" if row["is_significant"] else "[     ]"
             tr_short = row["triplet_str"][:30]
             print(
-                f"{sig_marker} Rank: {str(row['rank']):>3} | Ticker: {row['ticker']:<6} | {tr_short:<30} | "
+                f"{sig_marker} Rank: {row['rank']!s:>3} | Ticker: {row['ticker']:<6} | {tr_short:<30} | "
                 f"{row['target_metric']:<16} | Peak Lag: {row['peak_lag']:+2d} | "
                 f"r = {row['peak_correlation']:+.4f} (p={row['peak_p_value']:.3f})"
             )
@@ -2273,4 +2273,3 @@ def run_market_cross_correlation_analysis(
         "var_sentiment_summary_csv": comparison_csv_path,
         "var_sentiment_summary_df": comparison_summary_df,
     }
-

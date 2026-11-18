@@ -4,7 +4,7 @@ Global configuration and reproducibility settings.
 
 import os
 import random
-from typing import Optional
+
 import numpy as np
 
 DEFAULT_RANDOM_SEED: int = 42

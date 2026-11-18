@@ -1,6 +1,7 @@
 import pandas as pd
 from datasets import DatasetDict
 
+
 def preprocess_reuters_financial_news_dataset(dataset: "DatasetDict") -> "pd.DataFrame":
     """
     Preprocess the Reuters Financial News dataset.
@@ -32,7 +33,7 @@ def preprocess_federal_reserve_speeches_dataset(dataset: "DatasetDict", date_fro
     fed_df = fed_df[fed_df["country"] == "United States"]
     fed_df["date"] = pd.to_datetime(fed_df["date"], utc=True)
     fed_df = fed_df[(fed_df["date"] >= date_from) & (fed_df["date"] <= date_to)]
-    
+
     for index, row in fed_df.iterrows():
         if "* * *" in row["text"]:
             fed_df.at[index, "text"] = row["text"].split("* * *", 1)[1]

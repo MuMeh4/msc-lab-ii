@@ -9,7 +9,8 @@ import sys
 sys.modules.setdefault("torchvision", None)
 
 import re
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any
+
 import nltk
 import numpy as np
 import pandas as pd
@@ -19,8 +20,7 @@ from tqdm import tqdm
 
 from src.config import DEFAULT_RANDOM_SEED
 
-
-DEFAULT_ENTITY_ALIASES: Dict[str, List[str]] = {
+DEFAULT_ENTITY_ALIASES: dict[str, list[str]] = {
     "the federal reserve": ["the fed", "fed"],
     "federal reserve": ["the fed", "fed"],
     "european central bank": ["ecb", "the ecb"],
@@ -44,7 +44,7 @@ def get_embedding_model(model_name: str = "all-MiniLM-L6-v2") -> SentenceTransfo
     return SentenceTransformer(model_name)
 
 
-def triplet_to_string(triplet: Union[Dict[str, str], List[str], Tuple[str, ...], str]) -> str:
+def triplet_to_string(triplet: dict[str, str] | list[str] | tuple[str, ...] | str) -> str:
     """
     Reconstructs an (Agent, Verb, Patient) triplet into a natural language string.
     Supports:
@@ -73,7 +73,7 @@ def _normalize_entity_text(value: str) -> str:
     return re.sub(r"\s+", " ", normalized).strip()
 
 
-def _date_key(value: Any) -> Optional[str]:
+def _date_key(value: Any) -> str | None:
     """Normalize a date-like value to a UTC calendar date string (YYYY-MM-DD)."""
     if value is None:
         return None
@@ -87,10 +87,10 @@ def _date_key(value: Any) -> Optional[str]:
 
 
 def check_triplet_entities(
-    triplet: Union[Dict[str, str], List[str], Tuple[str, ...], str],
+    triplet: dict[str, str] | list[str] | tuple[str, ...] | str,
     text: str,
-    aliases: Optional[Dict[str, List[str]]] = None,
-) -> Dict[str, Any]:
+    aliases: dict[str, list[str]] | None = None,
+) -> dict[str, Any]:
     """
     Check whether the triplet's agent and patient phrases occur in candidate text.
 
@@ -121,7 +121,7 @@ def check_triplet_entities(
     normalized_text = _normalize_entity_text(text)
     alias_map = {**DEFAULT_ENTITY_ALIASES, **(aliases or {})}
 
-    def find_phrase(value: str) -> Tuple[bool, Optional[str]]:
+    def find_phrase(value: str) -> tuple[bool, str | None]:
         candidates = [value]
         for key, values in alias_map.items():
             if _normalize_entity_text(key) == _normalize_entity_text(value):
@@ -156,7 +156,7 @@ def check_triplet_entities(
     }
 
 
-def chunk_text_into_sliding_windows(text: str, window_size: int = 2, step: int = 1) -> List[str]:
+def chunk_text_into_sliding_windows(text: str, window_size: int = 2, step: int = 1) -> list[str]:
     """
     Splits target text into individual sentences and overlapping sliding windows of sentences.
     Preserves multi-sentence context and passive/split constructions across clauses.
@@ -172,7 +172,7 @@ def chunk_text_into_sliding_windows(text: str, window_size: int = 2, step: int =
     if not sentences:
         return [text.strip()]
 
-    chunks: List[str] = []
+    chunks: list[str] = []
     # 1. Single sentences
     for sent in sentences:
         if sent not in chunks:
@@ -189,7 +189,7 @@ def chunk_text_into_sliding_windows(text: str, window_size: int = 2, step: int =
 
 
 def check_triplet_in_text(
-    triplet: Union[Dict[str, str], List[str], Tuple[str, ...], str],
+    triplet: dict[str, str] | list[str] | tuple[str, ...] | str,
     text: str,
     model: SentenceTransformer,
     threshold: float = 0.70,
@@ -197,8 +197,8 @@ def check_triplet_in_text(
     step: int = 1,
     top_k: int = 3,
     entity_check: bool = False,
-    aliases: Optional[Dict[str, List[str]]] = None,
-) -> Dict[str, Any]:
+    aliases: dict[str, list[str]] | None = None,
+) -> dict[str, Any]:
     """
     Checks whether a given triplet is semantically present in the target text using
     Sentence-BERT embeddings and cosine similarity against sliding text windows.
@@ -271,7 +271,7 @@ def check_triplet_in_text(
 
 
 def search_triplet_in_dataframe(
-    triplet: Union[Dict[str, str], List[str], Tuple[str, ...], str],
+    triplet: dict[str, str] | list[str] | tuple[str, ...] | str,
     df: pd.DataFrame,
     text_column: str,
     model: SentenceTransformer,
@@ -303,17 +303,17 @@ def search_triplet_in_dataframe(
 
 
 def check_triplet_on_random_articles(
-    triplet: Union[Dict[str, str], List[str], Tuple[str, ...], str],
+    triplet: dict[str, str] | list[str] | tuple[str, ...] | str,
     articles_df: pd.DataFrame,
     x: int = 500,
     threshold: float = 0.5,
-    model: Optional[SentenceTransformer] = None,
+    model: SentenceTransformer | None = None,
     window_size: int = 1,
-    random_state: Optional[int] = DEFAULT_RANDOM_SEED,
+    random_state: int | None = DEFAULT_RANDOM_SEED,
     verbose: bool = True,
     entity_check: bool = False,
-    aliases: Optional[Dict[str, List[str]]] = None,
-) -> Dict[str, Any]:
+    aliases: dict[str, list[str]] | None = None,
+) -> dict[str, Any]:
     """
     Checks semantic presence of a given triplet in a random sample of `x` articles from `articles_df`.
 
@@ -336,7 +336,7 @@ def check_triplet_on_random_articles(
     found_articles = 0
     matches = []
     rejected_matches = []
-    daily_sentence_totals: Dict[str, int] = {}
+    daily_sentence_totals: dict[str, int] = {}
 
     for idx, row in sampled_df.iterrows():
         article_text = row.get("Article")
@@ -421,20 +421,20 @@ def check_triplet_on_random_articles(
 
 
 def evaluate_triplets_on_articles_batch(
-    triplets: List[Union[Dict[str, str], List[str], Tuple[str, ...], str]],
+    triplets: list[dict[str, str] | list[str] | tuple[str, ...] | str],
     articles_df: pd.DataFrame,
     x: int = 10000,
     threshold: float = 0.5,
-    model: Optional[SentenceTransformer] = None,
+    model: SentenceTransformer | None = None,
     window_size: int = 1,
     step: int = 1,
     batch_size: int = 256,
     article_chunk_size: int = 25000,
-    random_state: Optional[int] = DEFAULT_RANDOM_SEED,
+    random_state: int | None = DEFAULT_RANDOM_SEED,
     print_summary: bool = True,
     entity_check: bool = False,
-    aliases: Optional[Dict[str, List[str]]] = None,
-) -> List[Dict[str, Any]]:
+    aliases: dict[str, list[str]] | None = None,
+) -> list[dict[str, Any]]:
     """
     High-throughput, memory-safe batched semantic evaluation of multiple triplets across articles.
     Streams articles in manageable chunks (default 25000 articles per chunk) to keep RAM usage
@@ -467,11 +467,11 @@ def evaluate_triplets_on_articles_batch(
         normalize_embeddings=True,
     )
 
-    all_matches: List[List[Dict[str, Any]]] = [[] for _ in triplets]
-    all_rejected_matches: List[List[Dict[str, Any]]] = [[] for _ in triplets]
+    all_matches: list[list[dict[str, Any]]] = [[] for _ in triplets]
+    all_rejected_matches: list[list[dict[str, Any]]] = [[] for _ in triplets]
     total_valid_articles = 0
     # Calendar date -> number of evaluated sentence chunks across all sampled articles.
-    daily_sentence_totals: Dict[str, int] = {}
+    daily_sentence_totals: dict[str, int] = {}
 
     # Stream articles in chunks to prevent memory explosion
     num_chunks = int(np.ceil(n_samples / article_chunk_size))
@@ -480,9 +480,9 @@ def evaluate_triplets_on_articles_batch(
         end_row = min(start_row + article_chunk_size, n_samples)
         chunk_slice = sampled_df.iloc[start_row:end_row]
 
-        chunk_sentences: List[str] = []
+        chunk_sentences: list[str] = []
         # (row_index, headline, date, start_idx, end_idx)
-        article_spans: List[Tuple[Any, Any, Any, int, int]] = []
+        article_spans: list[tuple[Any, Any, Any, int, int]] = []
 
         for idx, row in chunk_slice.iterrows():
             article_text = row.get("Article")
@@ -561,7 +561,7 @@ def evaluate_triplets_on_articles_batch(
         del chunk_embeddings
         del sim_matrix
 
-    all_results: List[Dict[str, Any]] = []
+    all_results: list[dict[str, Any]] = []
     for t_idx, (triplet, triplet_str) in enumerate(zip(triplets, triplet_strings)):
         matches = all_matches[t_idx]
         all_results.append(
@@ -592,19 +592,19 @@ def evaluate_triplets_on_articles_batch(
 
 
 def evaluate_triplets_on_articles(
-    triplets: List[Union[Dict[str, str], List[str], str]],
+    triplets: list[dict[str, str] | list[str] | str],
     articles_df: pd.DataFrame,
     x: int = 50,
     threshold: float = 0.5,
-    model: Optional[SentenceTransformer] = None,
+    model: SentenceTransformer | None = None,
     window_size: int = 1,
-    random_state: Optional[int] = DEFAULT_RANDOM_SEED,
+    random_state: int | None = DEFAULT_RANDOM_SEED,
     verbose: bool = False,
     print_summary: bool = True,
     use_batch: bool = True,
     entity_check: bool = False,
-    aliases: Optional[Dict[str, List[str]]] = None,
-) -> List[Dict[str, Any]]:
+    aliases: dict[str, list[str]] | None = None,
+) -> list[dict[str, Any]]:
     """
     Evaluates a collection of triplets against randomly sampled articles from `articles_df`.
     Uses high-throughput batching by default when evaluating multiple articles.
@@ -654,7 +654,7 @@ def evaluate_triplets_on_articles(
     return all_results
 
 
-def run_verification_test_cases(model: Optional[SentenceTransformer] = None) -> None:
+def run_verification_test_cases(model: SentenceTransformer | None = None) -> None:
     """
     Runs reference test cases for semantic triplet verification:
       1. General domain triplet (Apple acquired Beats)
