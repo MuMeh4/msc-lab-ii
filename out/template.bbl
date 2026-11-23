@@ -161,6 +161,17 @@ Leland McInnes\bibAnd 0John Healy\bibAnd 2James Melville:
 \bibNewBlock
 \bibUrll{URL} >https://arxiv.org/abs/1802.03426>.
 
+\bibitem{Pedregosa2011}
+Fabian Pedregosa\bibAnd 0Ga\"el Varoquaux\bibAnd 0Alexandre Gramfort\bibAnd
+  0Vincent Michel\bibAnd 0Bertrand Thirion\bibAnd 0Olivier Grisel\bibAnd
+  0Mathieu Blondel\bibAnd 0Peter Prettenhofer\bibAnd 0Ron Weiss\bibAnd 0Vincent
+  Dubourg\bibAnd 0Jake Vanderplas\bibAnd 0Alexandre Passos\bibAnd 0David
+  Cournapeau\bibAnd 0Matthieu Brucher\bibAnd 0Matthieu Perrot\bibAnd 2\'Edouard
+  Duchesnay:
+\bibNewBlock Scikit-learn: Machine learning in {P}ython.
+\bibNewBlock {\em Journal of Machine Learning Research}, 12. \'evf. (2011),
+  2825--2830.~p.
+
 \bibitem{ProsusAI-finbert}
 {ProsusAI}:
 \bibNewBlock {ProsusAI/finbert} model.

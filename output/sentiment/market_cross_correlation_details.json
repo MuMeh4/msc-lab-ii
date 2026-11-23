@@ -1,0 +1,2849 @@
+{
+  "cross_correlation_results": [
+    {
+      "rank": 1,
+      "ticker": "SPY",
+      "triplet_str": "the Federal Reserve keep interest rates near zero",
+      "group_size": 11,
+      "triplet_series_metric": "triplet_count",
+      "ccf_metrics": {
+        "log_return": {
+          "target_metric": "log_return",
+          "peak_lag": -2,
+          "peak_correlation": 0.04595748744495585,
+          "peak_p_value": 0.05136690552416474,
+          "peak_significant": false,
+          "lead_lag_interpretation": "No statistically significant lead/lag relationship at \u03b1 = 0.05 (highest |r| = 0.0460 at lag -2, 95% threshold = \u00b10.0462).",
+          "triplet_stationarity": {
+            "series_name": "Triplet Count",
+            "adf_statistic": -7.882115711570184,
+            "p_value": 4.6727591554205185e-12,
+            "used_lag": 14,
+            "n_obs": 1785,
+            "critical_values": {
+              "1%": -3.434018755659214,
+              "5%": -2.8631605515716476,
+              "10%": -2.5676327303470408
+            },
+            "is_stationary": true,
+            "was_differenced": false,
+            "alpha": 0.05
+          },
+          "metric_stationarity": {
+            "series_name": "log_return",
+            "adf_statistic": -8.98537016345673,
+            "p_value": 7.124905549334595e-15,
+            "used_lag": 21,
+            "n_obs": 1778,
+            "critical_values": {
+              "1%": -3.4340332205127657,
+              "5%": -2.8631669370039785,
+              "10%": -2.567636130407771
+            },
+            "is_stationary": true,
+            "was_differenced": false,
+            "alpha": 0.05
+          },
+          "lag_details": [
+            {
+              "lag": -5,
+              "correlation": -0.020493626456351954,
+              "p_value": 0.38553187036765474,
+              "n_obs": 1795,
+              "conf_interval_95": 0.04626194041454833,
+              "is_significant": false
+            },
+            {
+              "lag": -4,
+              "correlation": -0.009445984868958918,
+              "p_value": 0.68912419620974,
+              "n_obs": 1796,
+              "conf_interval_95": 0.046249059461934854,
+              "is_significant": false
+            },
+            {
+              "lag": -3,
+              "correlation": 0.008028508996070039,
+              "p_value": 0.7337770907558988,
+              "n_obs": 1797,
+              "conf_interval_95": 0.046236189262865025,
+              "is_significant": false
+            },
+            {
+              "lag": -2,
+              "correlation": 0.04595748744495585,
+              "p_value": 0.05136690552416474,
+              "n_obs": 1798,
+              "conf_interval_95": 0.046223329802384666,
+              "is_significant": false
+            },
+            {
+              "lag": -1,
+              "correlation": -0.022399957418992873,
+              "p_value": 0.3423437716284532,
+              "n_obs": 1799,
+              "conf_interval_95": 0.04621048106556871,
+              "is_significant": false
+            },
+            {
+              "lag": 0,
+              "correlation": -0.031301368646605106,
+              "p_value": 0.18437397626187496,
+              "n_obs": 1800,
+              "conf_interval_95": 0.0461976430375211,
+              "is_significant": false
+            },
+            {
+              "lag": 1,
+              "correlation": -0.02549685235523493,
+              "p_value": 0.27975790112343674,
+              "n_obs": 1799,
+              "conf_interval_95": 0.04621048106556871,
+              "is_significant": false
+            },
+            {
+              "lag": 2,
+              "correlation": -0.03795307596378682,
+              "p_value": 0.10766483737132168,
+              "n_obs": 1798,
+              "conf_interval_95": 0.046223329802384666,
+              "is_significant": false
+            },
+            {
+              "lag": 3,
+              "correlation": -0.014621891457582487,
+              "p_value": 0.5356272270672164,
+              "n_obs": 1797,
+              "conf_interval_95": 0.046236189262865025,
+              "is_significant": false
+            },
+            {
+              "lag": 4,
+              "correlation": -0.01888154062424257,
+              "p_value": 0.42388490436855897,
+              "n_obs": 1796,
+              "conf_interval_95": 0.046249059461934854,
+              "is_significant": false
+            },
+            {
+              "lag": 5,
+              "correlation": 0.014993645462974383,
+              "p_value": 0.5255356738763964,
+              "n_obs": 1795,
+              "conf_interval_95": 0.04626194041454833,
+              "is_significant": false
+            }
+          ]
+        },
+        "abs_return": {
+          "target_metric": "abs_return",
+          "peak_lag": 0,
+          "peak_correlation": 0.09676506183360574,
+          "peak_p_value": 3.919150739036213e-05,
+          "peak_significant": true,
+          "lead_lag_interpretation": "Contemporaneous correlation at lag 0 (peak r = +0.0968, p = 3.919e-05). Co-movement occurs on the same trading day.",
+          "triplet_stationarity": {
+            "series_name": "Triplet Count",
+            "adf_statistic": -7.882115711570184,
+            "p_value": 4.6727591554205185e-12,
+            "used_lag": 14,
+            "n_obs": 1785,
+            "critical_values": {
+              "1%": -3.434018755659214,
+              "5%": -2.8631605515716476,
+              "10%": -2.5676327303470408
+            },
+            "is_stationary": true,
+            "was_differenced": false,
+            "alpha": 0.05
+          },
+          "metric_stationarity": {
+            "series_name": "abs_return",
+            "adf_statistic": -4.1979562712166585,
+            "p_value": 0.0006641685918324038,
+            "used_lag": 17,
+            "n_obs": 1782,
+            "critical_values": {
+              "1%": -3.4340249409468155,
+              "5%": -2.8631632820375903,
+              "10%": -2.5676341842417187
+            },
+            "is_stationary": true,
+            "was_differenced": false,
+            "alpha": 0.05
+          },
+          "lag_details": [
+            {
+              "lag": -5,
+              "correlation": 0.059119591205628735,
+              "p_value": 0.01223848442501223,
+              "n_obs": 1795,
+              "conf_interval_95": 0.04626194041454833,
+              "is_significant": true
+            },
+            {
+              "lag": -4,
+              "correlation": 0.07398766822228121,
+              "p_value": 0.001703027298992817,
+              "n_obs": 1796,
+              "conf_interval_95": 0.046249059461934854,
+              "is_significant": true
+            },
+            {
+              "lag": -3,
+              "correlation": 0.021820607827244636,
+              "p_value": 0.3552444665885045,
+              "n_obs": 1797,
+              "conf_interval_95": 0.046236189262865025,
+              "is_significant": false
+            },
+            {
+              "lag": -2,
+              "correlation": 0.06835439678536234,
+              "p_value": 0.0037340538175329404,
+              "n_obs": 1798,
+              "conf_interval_95": 0.046223329802384666,
+              "is_significant": true
+            },
+            {
+              "lag": -1,
+              "correlation": 0.03425972171697468,
+              "p_value": 0.1463544392567805,
+              "n_obs": 1799,
+              "conf_interval_95": 0.04621048106556871,
+              "is_significant": false
+            },
+            {
+              "lag": 0,
+              "correlation": 0.09676506183360574,
+              "p_value": 3.919150739036213e-05,
+              "n_obs": 1800,
+              "conf_interval_95": 0.0461976430375211,
+              "is_significant": true
+            },
+            {
+              "lag": 1,
+              "correlation": 0.07692074691449358,
+              "p_value": 0.0010941192388607805,
+              "n_obs": 1799,
+              "conf_interval_95": 0.04621048106556871,
+              "is_significant": true
+            },
+            {
+              "lag": 2,
+              "correlation": 0.036602516492467665,
+              "p_value": 0.12078410835416457,
+              "n_obs": 1798,
+              "conf_interval_95": 0.046223329802384666,
+              "is_significant": false
+            },
+            {
+              "lag": 3,
+              "correlation": 0.07357355659922196,
+              "p_value": 0.0018028732211914803,
+              "n_obs": 1797,
+              "conf_interval_95": 0.046236189262865025,
+              "is_significant": true
+            },
+            {
+              "lag": 4,
+              "correlation": 0.06983786654431672,
+              "p_value": 0.00306411833550573,
+              "n_obs": 1796,
+              "conf_interval_95": 0.046249059461934854,
+              "is_significant": true
+            },
+            {
+              "lag": 5,
+              "correlation": 0.04646360596274988,
+              "p_value": 0.04904091635306162,
+              "n_obs": 1795,
+              "conf_interval_95": 0.04626194041454833,
+              "is_significant": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "rank": 2,
+      "ticker": "SPY",
+      "triplet_str": "Mortgage Bankers Association's seasonally adjusted mortgage applications index fall 12.6 percent to 649.7",
+      "group_size": 9,
+      "triplet_series_metric": "triplet_count",
+      "ccf_metrics": {
+        "log_return": {
+          "target_metric": "log_return",
+          "peak_lag": 2,
+          "peak_correlation": -0.047112858266884404,
+          "peak_p_value": 0.04577758081440217,
+          "peak_significant": true,
+          "lead_lag_interpretation": "Triplets LEAD log_return by 2 trading day(s) (peak r = -0.0471, p = 0.04578). Predictive power: news coverage precedes market moves.",
+          "triplet_stationarity": {
+            "series_name": "Triplet Count",
+            "adf_statistic": -6.250597857641575,
+            "p_value": 4.463975896198192e-08,
+            "used_lag": 23,
+            "n_obs": 1776,
+            "critical_values": {
+              "1%": -3.4340373743018104,
+              "5%": -2.8631687706662676,
+              "10%": -2.567637106781613
+            },
+            "is_stationary": true,
+            "was_differenced": false,
+            "alpha": 0.05
+          },
+          "metric_stationarity": {
+            "series_name": "log_return",
+            "adf_statistic": -8.98537016345673,
+            "p_value": 7.124905549334595e-15,
+            "used_lag": 21,
+            "n_obs": 1778,
+            "critical_values": {
+              "1%": -3.4340332205127657,
+              "5%": -2.8631669370039785,
+              "10%": -2.567636130407771
+            },
+            "is_stationary": true,
+            "was_differenced": false,
+            "alpha": 0.05
+          },
+          "lag_details": [
+            {
+              "lag": -5,
+              "correlation": 0.00887909591832641,
+              "p_value": 0.7069689922619431,
+              "n_obs": 1795,
+              "conf_interval_95": 0.04626194041454833,
+              "is_significant": false
+            },
+            {
+              "lag": -4,
+              "correlation": -0.004415040797496884,
+              "p_value": 0.8516788859554459,
+              "n_obs": 1796,
+              "conf_interval_95": 0.046249059461934854,
+              "is_significant": false
+            },
+            {
+              "lag": -3,
+              "correlation": -0.03337576937861312,
+              "p_value": 0.1572905719842468,
+              "n_obs": 1797,
+              "conf_interval_95": 0.046236189262865025,
+              "is_significant": false
+            },
+            {
+              "lag": -2,
+              "correlation": -0.01632635254993337,
+              "p_value": 0.4890326505970963,
+              "n_obs": 1798,
+              "conf_interval_95": 0.046223329802384666,
+              "is_significant": false
+            },
+            {
+              "lag": -1,
+              "correlation": 0.008744632072639534,
+              "p_value": 0.7108985796322091,
+              "n_obs": 1799,
+              "conf_interval_95": 0.04621048106556871,
+              "is_significant": false
+            },
+            {
+              "lag": 0,
+              "correlation": -0.0024093088420567006,
+              "p_value": 0.9186396320938265,
+              "n_obs": 1800,
+              "conf_interval_95": 0.0461976430375211,
+              "is_significant": false
+            },
+            {
+              "lag": 1,
+              "correlation": -0.04144387008683054,
+              "p_value": 0.07885659530318521,
+              "n_obs": 1799,
+              "conf_interval_95": 0.04621048106556871,
+              "is_significant": false
+            },
+            {
+              "lag": 2,
+              "correlation": -0.047112858266884404,
+              "p_value": 0.04577758081440217,
+              "n_obs": 1798,
+              "conf_interval_95": 0.046223329802384666,
+              "is_significant": true
+            },
+            {
+              "lag": 3,
+              "correlation": -0.02193215697204224,
+              "p_value": 0.3527897453966809,
+              "n_obs": 1797,
+              "conf_interval_95": 0.046236189262865025,
+              "is_significant": false
+            },
+            {
+              "lag": 4,
+              "correlation": 0.04603876285322397,
+              "p_value": 0.05108515034828979,
+              "n_obs": 1796,
+              "conf_interval_95": 0.046249059461934854,
+              "is_significant": false
+            },
+            {
+              "lag": 5,
+              "correlation": -0.006901010139485675,
+              "p_value": 0.7701505751574004,
+              "n_obs": 1795,
+              "conf_interval_95": 0.04626194041454833,
+              "is_significant": false
+            }
+          ]
+        },
+        "abs_return": {
+          "target_metric": "abs_return",
+          "peak_lag": 3,
+          "peak_correlation": 0.0813714786322421,
+          "peak_p_value": 0.000554907288849938,
+          "peak_significant": true,
+          "lead_lag_interpretation": "Triplets LEAD abs_return by 3 trading day(s) (peak r = +0.0814, p = 0.0005549). Predictive power: news coverage precedes market moves.",
+          "triplet_stationarity": {
+            "series_name": "Triplet Count",
+            "adf_statistic": -6.250597857641575,
+            "p_value": 4.463975896198192e-08,
+            "used_lag": 23,
+            "n_obs": 1776,
+            "critical_values": {
+              "1%": -3.4340373743018104,
+              "5%": -2.8631687706662676,
+              "10%": -2.567637106781613
+            },
+            "is_stationary": true,
+            "was_differenced": false,
+            "alpha": 0.05
+          },
+          "metric_stationarity": {
+            "series_name": "abs_return",
+            "adf_statistic": -4.1979562712166585,
+            "p_value": 0.0006641685918324038,
+            "used_lag": 17,
+            "n_obs": 1782,
+            "critical_values": {
+              "1%": -3.4340249409468155,
+              "5%": -2.8631632820375903,
+              "10%": -2.5676341842417187
+            },
+            "is_stationary": true,
+            "was_differenced": false,
+            "alpha": 0.05
+          },
+          "lag_details": [
+            {
+              "lag": -5,
+              "correlation": 0.00020616626665173463,
+              "p_value": 0.9930356314029247,
+              "n_obs": 1795,
+              "conf_interval_95": 0.04626194041454833,
+              "is_significant": false
+            },
+            {
+              "lag": -4,
+              "correlation": 0.01657186013971129,
+              "p_value": 0.48276517786424866,
+              "n_obs": 1796,
+              "conf_interval_95": 0.046249059461934854,
+              "is_significant": false
+            },
+            {
+              "lag": -3,
+              "correlation": 0.004994955613077582,
+              "p_value": 0.8324227515676792,
+              "n_obs": 1797,
+              "conf_interval_95": 0.046236189262865025,
+              "is_significant": false
+            },
+            {
+              "lag": -2,
+              "correlation": 0.056126789253745965,
+              "p_value": 0.017305313883859176,
+              "n_obs": 1798,
+              "conf_interval_95": 0.046223329802384666,
+              "is_significant": true
+            },
+            {
+              "lag": -1,
+              "correlation": 0.0295381234451567,
+              "p_value": 0.21047851993861352,
+              "n_obs": 1799,
+              "conf_interval_95": 0.04621048106556871,
+              "is_significant": false
+            },
+            {
+              "lag": 0,
+              "correlation": 0.005710584485930858,
+              "p_value": 0.8086924105131865,
+              "n_obs": 1800,
+              "conf_interval_95": 0.0461976430375211,
+              "is_significant": false
+            },
+            {
+              "lag": 1,
+              "correlation": 0.037986822414923425,
+              "p_value": 0.10725426466171603,
+              "n_obs": 1799,
+              "conf_interval_95": 0.04621048106556871,
+              "is_significant": false
+            },
+            {
+              "lag": 2,
+              "correlation": -0.010884169713637315,
+              "p_value": 0.64464629740209,
+              "n_obs": 1798,
+              "conf_interval_95": 0.046223329802384666,
+              "is_significant": false
+            },
+            {
+              "lag": 3,
+              "correlation": 0.0813714786322421,
+              "p_value": 0.000554907288849938,
+              "n_obs": 1797,
+              "conf_interval_95": 0.046236189262865025,
+              "is_significant": true
+            },
+            {
+              "lag": 4,
+              "correlation": 0.044877669083362826,
+              "p_value": 0.05723453416388892,
+              "n_obs": 1796,
+              "conf_interval_95": 0.046249059461934854,
+              "is_significant": false
+            },
+            {
+              "lag": 5,
+              "correlation": 0.01203188001354244,
+              "p_value": 0.6104555498523355,
+              "n_obs": 1795,
+              "conf_interval_95": 0.04626194041454833,
+              "is_significant": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "rank": 3,
+      "ticker": "SPY",
+      "triplet_str": "euro zone finance ministers agree 130 billion euro bailout for Greece",
+      "group_size": 8,
+      "triplet_series_metric": "triplet_count",
+      "ccf_metrics": {
+        "log_return": {
+          "target_metric": "log_return",
+          "peak_lag": 5,
+          "peak_correlation": 0.029942648062745814,
+          "peak_p_value": 0.20480011225043016,
+          "peak_significant": false,
+          "lead_lag_interpretation": "No statistically significant lead/lag relationship at \u03b1 = 0.05 (highest |r| = 0.0299 at lag 5, 95% threshold = \u00b10.0462).",
+          "triplet_stationarity": {
+            "series_name": "Triplet Count",
+            "adf_statistic": -4.204845082322764,
+            "p_value": 0.000646566992111008,
+            "used_lag": 24,
+            "n_obs": 1775,
+            "critical_values": {
+              "1%": -3.4340394547116797,
+              "5%": -2.863169689048283,
+              "10%": -2.5676375957944853
+            },
+            "is_stationary": true,
+            "was_differenced": false,
+            "alpha": 0.05
+          },
+          "metric_stationarity": {
+            "series_name": "log_return",
+            "adf_statistic": -8.98537016345673,
+            "p_value": 7.124905549334595e-15,
+            "used_lag": 21,
+            "n_obs": 1778,
+            "critical_values": {
+              "1%": -3.4340332205127657,
+              "5%": -2.8631669370039785,
+              "10%": -2.567636130407771
+            },
+            "is_stationary": true,
+            "was_differenced": false,
+            "alpha": 0.05
+          },
+          "lag_details": [
+            {
+              "lag": -5,
+              "correlation": 0.005736603861833467,
+              "p_value": 0.8080999751875528,
+              "n_obs": 1795,
+              "conf_interval_95": 0.04626194041454833,
+              "is_significant": false
+            },
+            {
+              "lag": -4,
+              "correlation": -0.0042491969410580945,
+              "p_value": 0.8571893269548106,
+              "n_obs": 1796,
+              "conf_interval_95": 0.046249059461934854,
+              "is_significant": false
+            },
+            {
+              "lag": -3,
+              "correlation": 0.00919947767095138,
+              "p_value": 0.6967493096844095,
+              "n_obs": 1797,
+              "conf_interval_95": 0.046236189262865025,
+              "is_significant": false
+            },
+            {
+              "lag": -2,
+              "correlation": -0.028025400681401146,
+              "p_value": 0.23492673145671916,
+              "n_obs": 1798,
+              "conf_interval_95": 0.046223329802384666,
+              "is_significant": false
+            },
+            {
+              "lag": -1,
+              "correlation": -0.0033712811502821247,
+              "p_value": 0.8863749803223893,
+              "n_obs": 1799,
+              "conf_interval_95": 0.04621048106556871,
+              "is_significant": false
+            },
+            {
+              "lag": 0,
+              "correlation": 0.0003034703341816409,
+              "p_value": 0.9897345311303158,
+              "n_obs": 1800,
+              "conf_interval_95": 0.0461976430375211,
+              "is_significant": false
+            },
+            {
+              "lag": 1,
+              "correlation": 0.014410332221284542,
+              "p_value": 0.5413216260637471,
+              "n_obs": 1799,
+              "conf_interval_95": 0.04621048106556871,
+              "is_significant": false
+            },
+            {
+              "lag": 2,
+              "correlation": 0.006586493353397836,
+              "p_value": 0.7801721049337228,
+              "n_obs": 1798,
+              "conf_interval_95": 0.046223329802384666,
+              "is_significant": false
+            },
+            {
+              "lag": 3,
+              "correlation": 0.008228423099066172,
+              "p_value": 0.7274087183323218,
+              "n_obs": 1797,
+              "conf_interval_95": 0.046236189262865025,
+              "is_significant": false
+            },
+            {
+              "lag": 4,
+              "correlation": -0.02533685742444202,
+              "p_value": 0.2831897001008622,
+              "n_obs": 1796,
+              "conf_interval_95": 0.046249059461934854,
+              "is_significant": false
+            },
+            {
+              "lag": 5,
+              "correlation": 0.029942648062745814,
+              "p_value": 0.20480011225043016,
+              "n_obs": 1795,
+              "conf_interval_95": 0.04626194041454833,
+              "is_significant": false
+            }
+          ]
+        },
+        "abs_return": {
+          "target_metric": "abs_return",
+          "peak_lag": 3,
+          "peak_correlation": 0.02905992794604537,
+          "peak_p_value": 0.2182169166389826,
+          "peak_significant": false,
+          "lead_lag_interpretation": "No statistically significant lead/lag relationship at \u03b1 = 0.05 (highest |r| = 0.0291 at lag 3, 95% threshold = \u00b10.0462).",
+          "triplet_stationarity": {
+            "series_name": "Triplet Count",
+            "adf_statistic": -4.204845082322764,
+            "p_value": 0.000646566992111008,
+            "used_lag": 24,
+            "n_obs": 1775,
+            "critical_values": {
+              "1%": -3.4340394547116797,
+              "5%": -2.863169689048283,
+              "10%": -2.5676375957944853
+            },
+            "is_stationary": true,
+            "was_differenced": false,
+            "alpha": 0.05
+          },
+          "metric_stationarity": {
+            "series_name": "abs_return",
+            "adf_statistic": -4.1979562712166585,
+            "p_value": 0.0006641685918324038,
+            "used_lag": 17,
+            "n_obs": 1782,
+            "critical_values": {
+              "1%": -3.4340249409468155,
+              "5%": -2.8631632820375903,
+              "10%": -2.5676341842417187
+            },
+            "is_stationary": true,
+            "was_differenced": false,
+            "alpha": 0.05
+          },
+          "lag_details": [
+            {
+              "lag": -5,
+              "correlation": -0.0178602430554831,
+              "p_value": 0.4495137166887046,
+              "n_obs": 1795,
+              "conf_interval_95": 0.04626194041454833,
+              "is_significant": false
+            },
+            {
+              "lag": -4,
+              "correlation": -0.009469997017402292,
+              "p_value": 0.688375317778387,
+              "n_obs": 1796,
+              "conf_interval_95": 0.046249059461934854,
+              "is_significant": false
+            },
+            {
+              "lag": -3,
+              "correlation": -0.0062522905248751535,
+              "p_value": 0.7911178962223504,
+              "n_obs": 1797,
+              "conf_interval_95": 0.046236189262865025,
+              "is_significant": false
+            },
+            {
+              "lag": -2,
+              "correlation": 0.009178761390265825,
+              "p_value": 0.6973183243841489,
+              "n_obs": 1798,
+              "conf_interval_95": 0.046223329802384666,
+              "is_significant": false
+            },
+            {
+              "lag": -1,
+              "correlation": -0.007824362518444651,
+              "p_value": 0.7401597714294859,
+              "n_obs": 1799,
+              "conf_interval_95": 0.04621048106556871,
+              "is_significant": false
+            },
+            {
+              "lag": 0,
+              "correlation": 0.024160746854603392,
+              "p_value": 0.30560334978778675,
+              "n_obs": 1800,
+              "conf_interval_95": 0.0461976430375211,
+              "is_significant": false
+            },
+            {
+              "lag": 1,
+              "correlation": 0.014939420212165508,
+              "p_value": 0.526573826896375,
+              "n_obs": 1799,
+              "conf_interval_95": 0.04621048106556871,
+              "is_significant": false
+            },
+            {
+              "lag": 2,
+              "correlation": 0.0039794118383990286,
+              "p_value": 0.8660942545939558,
+              "n_obs": 1798,
+              "conf_interval_95": 0.046223329802384666,
+              "is_significant": false
+            },
+            {
+              "lag": 3,
+              "correlation": 0.02905992794604537,
+              "p_value": 0.2182169166389826,
+              "n_obs": 1797,
+              "conf_interval_95": 0.046236189262865025,
+              "is_significant": false
+            },
+            {
+              "lag": 4,
+              "correlation": -0.006385603295871871,
+              "p_value": 0.7868284125604535,
+              "n_obs": 1796,
+              "conf_interval_95": 0.046249059461934854,
+              "is_significant": false
+            },
+            {
+              "lag": 5,
+              "correlation": 0.010526247510600792,
+              "p_value": 0.65583430449662,
+              "n_obs": 1795,
+              "conf_interval_95": 0.04626194041454833,
+              "is_significant": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "rank": 4,
+      "ticker": "SPY",
+      "triplet_str": "The Federal Reserve cut interest rates",
+      "group_size": 8,
+      "triplet_series_metric": "triplet_count",
+      "ccf_metrics": {
+        "log_return": {
+          "target_metric": "log_return",
+          "peak_lag": -1,
+          "peak_correlation": -0.08679227043719204,
+          "peak_p_value": 0.00022811155333932493,
+          "peak_significant": true,
+          "lead_lag_interpretation": "Market LEADS triplets by 1 trading day(s) (peak r = -0.0868, p = 0.0002281). Reactive coverage: market moves first, and news coverage reacts afterward.",
+          "triplet_stationarity": {
+            "series_name": "Triplet Count",
+            "adf_statistic": -6.3793988362486225,
+            "p_value": 2.2417318655072074e-08,
+            "used_lag": 14,
+            "n_obs": 1785,
+            "critical_values": {
+              "1%": -3.434018755659214,
+              "5%": -2.8631605515716476,
+              "10%": -2.5676327303470408
+            },
+            "is_stationary": true,
+            "was_differenced": false,
+            "alpha": 0.05
+          },
+          "metric_stationarity": {
+            "series_name": "log_return",
+            "adf_statistic": -8.98537016345673,
+            "p_value": 7.124905549334595e-15,
+            "used_lag": 21,
+            "n_obs": 1778,
+            "critical_values": {
+              "1%": -3.4340332205127657,
+              "5%": -2.8631669370039785,
+              "10%": -2.567636130407771
+            },
+            "is_stationary": true,
+            "was_differenced": false,
+            "alpha": 0.05
+          },
+          "lag_details": [
+            {
+              "lag": -5,
+              "correlation": -0.015955355233897114,
+              "p_value": 0.49932025672219116,
+              "n_obs": 1795,
+              "conf_interval_95": 0.04626194041454833,
+              "is_significant": false
+            },
+            {
+              "lag": -4,
+              "correlation": -0.01742181293727621,
+              "p_value": 0.4605963916913233,
+              "n_obs": 1796,
+              "conf_interval_95": 0.046249059461934854,
+              "is_significant": false
+            },
+            {
+              "lag": -3,
+              "correlation": -0.04803929585763898,
+              "p_value": 0.04173086171477967,
+              "n_obs": 1797,
+              "conf_interval_95": 0.046236189262865025,
+              "is_significant": true
+            },
+            {
+              "lag": -2,
+              "correlation": -0.030790813823366393,
+              "p_value": 0.19188634994720535,
+              "n_obs": 1798,
+              "conf_interval_95": 0.046223329802384666,
+              "is_significant": false
+            },
+            {
+              "lag": -1,
+              "correlation": -0.08679227043719204,
+              "p_value": 0.00022811155333932493,
+              "n_obs": 1799,
+              "conf_interval_95": 0.04621048106556871,
+              "is_significant": true
+            },
+            {
+              "lag": 0,
+              "correlation": -0.07917198878579744,
+              "p_value": 0.0007740034260352525,
+              "n_obs": 1800,
+              "conf_interval_95": 0.0461976430375211,
+              "is_significant": true
+            },
+            {
+              "lag": 1,
+              "correlation": 0.017613721514499428,
+              "p_value": 0.4552942018511196,
+              "n_obs": 1799,
+              "conf_interval_95": 0.04621048106556871,
+              "is_significant": false
+            },
+            {
+              "lag": 2,
+              "correlation": -0.07633266956556034,
+              "p_value": 0.0011986676068664848,
+              "n_obs": 1798,
+              "conf_interval_95": 0.046223329802384666,
+              "is_significant": true
+            },
+            {
+              "lag": 3,
+              "correlation": -0.0048956187243752,
+              "p_value": 0.8357074852453723,
+              "n_obs": 1797,
+              "conf_interval_95": 0.046236189262865025,
+              "is_significant": false
+            },
+            {
+              "lag": 4,
+              "correlation": 0.014777440301085102,
+              "p_value": 0.5314101482323947,
+              "n_obs": 1796,
+              "conf_interval_95": 0.046249059461934854,
+              "is_significant": false
+            },
+            {
+              "lag": 5,
+              "correlation": -0.053647132183398165,
+              "p_value": 0.02302948164562518,
+              "n_obs": 1795,
+              "conf_interval_95": 0.04626194041454833,
+              "is_significant": true
+            }
+          ]
+        },
+        "abs_return": {
+          "target_metric": "abs_return",
+          "peak_lag": 0,
+          "peak_correlation": 0.20688413503309266,
+          "peak_p_value": 7.490514259143668e-19,
+          "peak_significant": true,
+          "lead_lag_interpretation": "Contemporaneous correlation at lag 0 (peak r = +0.2069, p = 7.491e-19). Co-movement occurs on the same trading day.",
+          "triplet_stationarity": {
+            "series_name": "Triplet Count",
+            "adf_statistic": -6.3793988362486225,
+            "p_value": 2.2417318655072074e-08,
+            "used_lag": 14,
+            "n_obs": 1785,
+            "critical_values": {
+              "1%": -3.434018755659214,
+              "5%": -2.8631605515716476,
+              "10%": -2.5676327303470408
+            },
+            "is_stationary": true,
+            "was_differenced": false,
+            "alpha": 0.05
+          },
+          "metric_stationarity": {
+            "series_name": "abs_return",
+            "adf_statistic": -4.1979562712166585,
+            "p_value": 0.0006641685918324038,
+            "used_lag": 17,
+            "n_obs": 1782,
+            "critical_values": {
+              "1%": -3.4340249409468155,
+              "5%": -2.8631632820375903,
+              "10%": -2.5676341842417187
+            },
+            "is_stationary": true,
+            "was_differenced": false,
+            "alpha": 0.05
+          },
+          "lag_details": [
+            {
+              "lag": -5,
+              "correlation": 0.143224148275145,
+              "p_value": 1.0925809803907374e-09,
+              "n_obs": 1795,
+              "conf_interval_95": 0.04626194041454833,
+              "is_significant": true
+            },
+            {
+              "lag": -4,
+              "correlation": 0.16488406996184798,
+              "p_value": 2.0510142180681616e-12,
+              "n_obs": 1796,
+              "conf_interval_95": 0.046249059461934854,
+              "is_significant": true
+            },
+            {
+              "lag": -3,
+              "correlation": 0.13872628045203073,
+              "p_value": 3.5214896963975903e-09,
+              "n_obs": 1797,
+              "conf_interval_95": 0.046236189262865025,
+              "is_significant": true
+            },
+            {
+              "lag": -2,
+              "correlation": 0.16514553780524674,
+              "p_value": 1.8386832330271883e-12,
+              "n_obs": 1798,
+              "conf_interval_95": 0.046223329802384666,
+              "is_significant": true
+            },
+            {
+              "lag": -1,
+              "correlation": 0.15193209543207273,
+              "p_value": 9.337896530003809e-11,
+              "n_obs": 1799,
+              "conf_interval_95": 0.04621048106556871,
+              "is_significant": true
+            },
+            {
+              "lag": 0,
+              "correlation": 0.20688413503309266,
+              "p_value": 7.490514259143668e-19,
+              "n_obs": 1800,
+              "conf_interval_95": 0.0461976430375211,
+              "is_significant": true
+            },
+            {
+              "lag": 1,
+              "correlation": 0.20571468245265664,
+              "p_value": 1.2111085918610168e-18,
+              "n_obs": 1799,
+              "conf_interval_95": 0.04621048106556871,
+              "is_significant": true
+            },
+            {
+              "lag": 2,
+              "correlation": 0.1523624365235508,
+              "p_value": 8.355651318613027e-11,
+              "n_obs": 1798,
+              "conf_interval_95": 0.046223329802384666,
+              "is_significant": true
+            },
+            {
+              "lag": 3,
+              "correlation": 0.1760697700473468,
+              "p_value": 5.5882313921660745e-14,
+              "n_obs": 1797,
+              "conf_interval_95": 0.046236189262865025,
+              "is_significant": true
+            },
+            {
+              "lag": 4,
+              "correlation": 0.13972267064656152,
+              "p_value": 2.7408956925495828e-09,
+              "n_obs": 1796,
+              "conf_interval_95": 0.046249059461934854,
+              "is_significant": true
+            },
+            {
+              "lag": 5,
+              "correlation": 0.1285634214446359,
+              "p_value": 4.6081034927832113e-08,
+              "n_obs": 1795,
+              "conf_interval_95": 0.04626194041454833,
+              "is_significant": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "rank": 5,
+      "ticker": "SPY",
+      "triplet_str": "Lehman Brothers face potential bankruptcy",
+      "group_size": 6,
+      "triplet_series_metric": "triplet_count",
+      "ccf_metrics": {
+        "log_return": {
+          "target_metric": "log_return",
+          "peak_lag": 2,
+          "peak_correlation": -0.06696529537697693,
+          "peak_p_value": 0.004501006916963993,
+          "peak_significant": true,
+          "lead_lag_interpretation": "Triplets LEAD log_return by 2 trading day(s) (peak r = -0.0670, p = 0.004501). Predictive power: news coverage precedes market moves.",
+          "triplet_stationarity": {
+            "series_name": "Triplet Count",
+            "adf_statistic": -7.153132703936025,
+            "p_value": 3.1036836898694695e-10,
+            "used_lag": 14,
+            "n_obs": 1785,
+            "critical_values": {
+              "1%": -3.434018755659214,
+              "5%": -2.8631605515716476,
+              "10%": -2.5676327303470408
+            },
+            "is_stationary": true,
+            "was_differenced": false,
+            "alpha": 0.05
+          },
+          "metric_stationarity": {
+            "series_name": "log_return",
+            "adf_statistic": -8.98537016345673,
+            "p_value": 7.124905549334595e-15,
+            "used_lag": 21,
+            "n_obs": 1778,
+            "critical_values": {
+              "1%": -3.4340332205127657,
+              "5%": -2.8631669370039785,
+              "10%": -2.567636130407771
+            },
+            "is_stationary": true,
+            "was_differenced": false,
+            "alpha": 0.05
+          },
+          "lag_details": [
+            {
+              "lag": -5,
+              "correlation": -0.028009534484226082,
+              "p_value": 0.23558347142410557,
+              "n_obs": 1795,
+              "conf_interval_95": 0.04626194041454833,
+              "is_significant": false
+            },
+            {
+              "lag": -4,
+              "correlation": -0.03542176891093814,
+              "p_value": 0.13346593039889537,
+              "n_obs": 1796,
+              "conf_interval_95": 0.046249059461934854,
+              "is_significant": false
+            },
+            {
+              "lag": -3,
+              "correlation": -0.053513559571908106,
+              "p_value": 0.023296171790166027,
+              "n_obs": 1797,
+              "conf_interval_95": 0.046236189262865025,
+              "is_significant": true
+            },
+            {
+              "lag": -2,
+              "correlation": -0.03358951408893279,
+              "p_value": 0.15453284810352372,
+              "n_obs": 1798,
+              "conf_interval_95": 0.046223329802384666,
+              "is_significant": false
+            },
+            {
+              "lag": -1,
+              "correlation": -0.0014003631360130359,
+              "p_value": 0.9526696602473425,
+              "n_obs": 1799,
+              "conf_interval_95": 0.04621048106556871,
+              "is_significant": false
+            },
+            {
+              "lag": 0,
+              "correlation": -0.06672333777569069,
+              "p_value": 0.00462547696413404,
+              "n_obs": 1800,
+              "conf_interval_95": 0.0461976430375211,
+              "is_significant": true
+            },
+            {
+              "lag": 1,
+              "correlation": -0.014856358230857394,
+              "p_value": 0.52887545866979,
+              "n_obs": 1799,
+              "conf_interval_95": 0.04621048106556871,
+              "is_significant": false
+            },
+            {
+              "lag": 2,
+              "correlation": -0.06696529537697693,
+              "p_value": 0.004501006916963993,
+              "n_obs": 1798,
+              "conf_interval_95": 0.046223329802384666,
+              "is_significant": true
+            },
+            {
+              "lag": 3,
+              "correlation": 0.006876715590796734,
+              "p_value": 0.770812934932156,
+              "n_obs": 1797,
+              "conf_interval_95": 0.046236189262865025,
+              "is_significant": false
+            },
+            {
+              "lag": 4,
+              "correlation": -0.041459690030762386,
+              "p_value": 0.07899246950544199,
+              "n_obs": 1796,
+              "conf_interval_95": 0.046249059461934854,
+              "is_significant": false
+            },
+            {
+              "lag": 5,
+              "correlation": -0.04567720220127271,
+              "p_value": 0.053004046125883525,
+              "n_obs": 1795,
+              "conf_interval_95": 0.04626194041454833,
+              "is_significant": false
+            }
+          ]
+        },
+        "abs_return": {
+          "target_metric": "abs_return",
+          "peak_lag": 0,
+          "peak_correlation": 0.21025158554620862,
+          "peak_p_value": 1.9692142599340544e-19,
+          "peak_significant": true,
+          "lead_lag_interpretation": "Contemporaneous correlation at lag 0 (peak r = +0.2103, p = 1.969e-19). Co-movement occurs on the same trading day.",
+          "triplet_stationarity": {
+            "series_name": "Triplet Count",
+            "adf_statistic": -7.153132703936025,
+            "p_value": 3.1036836898694695e-10,
+            "used_lag": 14,
+            "n_obs": 1785,
+            "critical_values": {
+              "1%": -3.434018755659214,
+              "5%": -2.8631605515716476,
+              "10%": -2.5676327303470408
+            },
+            "is_stationary": true,
+            "was_differenced": false,
+            "alpha": 0.05
+          },
+          "metric_stationarity": {
+            "series_name": "abs_return",
+            "adf_statistic": -4.1979562712166585,
+            "p_value": 0.0006641685918324038,
+            "used_lag": 17,
+            "n_obs": 1782,
+            "critical_values": {
+              "1%": -3.4340249409468155,
+              "5%": -2.8631632820375903,
+              "10%": -2.5676341842417187
+            },
+            "is_stationary": true,
+            "was_differenced": false,
+            "alpha": 0.05
+          },
+          "lag_details": [
+            {
+              "lag": -5,
+              "correlation": 0.12924527439475156,
+              "p_value": 3.906248763052633e-08,
+              "n_obs": 1795,
+              "conf_interval_95": 0.04626194041454833,
+              "is_significant": true
+            },
+            {
+              "lag": -4,
+              "correlation": 0.12676792879966528,
+              "p_value": 7.03215780743679e-08,
+              "n_obs": 1796,
+              "conf_interval_95": 0.046249059461934854,
+              "is_significant": true
+            },
+            {
+              "lag": -3,
+              "correlation": 0.1085866548050714,
+              "p_value": 3.958579948868376e-06,
+              "n_obs": 1797,
+              "conf_interval_95": 0.046236189262865025,
+              "is_significant": true
+            },
+            {
+              "lag": -2,
+              "correlation": 0.15214104322591168,
+              "p_value": 8.902256538874373e-11,
+              "n_obs": 1798,
+              "conf_interval_95": 0.046223329802384666,
+              "is_significant": true
+            },
+            {
+              "lag": -1,
+              "correlation": 0.13475944983985236,
+              "p_value": 9.580717073882903e-09,
+              "n_obs": 1799,
+              "conf_interval_95": 0.04621048106556871,
+              "is_significant": true
+            },
+            {
+              "lag": 0,
+              "correlation": 0.21025158554620862,
+              "p_value": 1.9692142599340544e-19,
+              "n_obs": 1800,
+              "conf_interval_95": 0.0461976430375211,
+              "is_significant": true
+            },
+            {
+              "lag": 1,
+              "correlation": 0.16381130214674436,
+              "p_value": 2.7403502422625734e-12,
+              "n_obs": 1799,
+              "conf_interval_95": 0.04621048106556871,
+              "is_significant": true
+            },
+            {
+              "lag": 2,
+              "correlation": 0.1771344373103519,
+              "p_value": 3.858421540282703e-14,
+              "n_obs": 1798,
+              "conf_interval_95": 0.046223329802384666,
+              "is_significant": true
+            },
+            {
+              "lag": 3,
+              "correlation": 0.1638437884316139,
+              "p_value": 2.7893682505350563e-12,
+              "n_obs": 1797,
+              "conf_interval_95": 0.046236189262865025,
+              "is_significant": true
+            },
+            {
+              "lag": 4,
+              "correlation": 0.1486554314182053,
+              "p_value": 2.440155583133617e-10,
+              "n_obs": 1796,
+              "conf_interval_95": 0.046249059461934854,
+              "is_significant": true
+            },
+            {
+              "lag": 5,
+              "correlation": 0.1825007027152095,
+              "p_value": 6.583713076999037e-15,
+              "n_obs": 1795,
+              "conf_interval_95": 0.04626194041454833,
+              "is_significant": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "rank": 6,
+      "ticker": "SPY",
+      "triplet_str": "OPEC not increase supply",
+      "group_size": 6,
+      "triplet_series_metric": "triplet_count",
+      "ccf_metrics": {
+        "log_return": {
+          "target_metric": "log_return",
+          "peak_lag": -1,
+          "peak_correlation": -0.07713690187064703,
+          "peak_p_value": 0.001059099475377653,
+          "peak_significant": true,
+          "lead_lag_interpretation": "Market LEADS triplets by 1 trading day(s) (peak r = -0.0771, p = 0.001059). Reactive coverage: market moves first, and news coverage reacts afterward.",
+          "triplet_stationarity": {
+            "series_name": "Triplet Count",
+            "adf_statistic": -4.10369809058255,
+            "p_value": 0.0009549819868789289,
+            "used_lag": 25,
+            "n_obs": 1774,
+            "critical_values": {
+              "1%": -3.4340415374704047,
+              "5%": -2.863170608466546,
+              "10%": -2.567638085359235
+            },
+            "is_stationary": true,
+            "was_differenced": false,
+            "alpha": 0.05
+          },
+          "metric_stationarity": {
+            "series_name": "log_return",
+            "adf_statistic": -8.98537016345673,
+            "p_value": 7.124905549334595e-15,
+            "used_lag": 21,
+            "n_obs": 1778,
+            "critical_values": {
+              "1%": -3.4340332205127657,
+              "5%": -2.8631669370039785,
+              "10%": -2.567636130407771
+            },
+            "is_stationary": true,
+            "was_differenced": false,
+            "alpha": 0.05
+          },
+          "lag_details": [
+            {
+              "lag": -5,
+              "correlation": -0.001753661086581275,
+              "p_value": 0.9408143001472637,
+              "n_obs": 1795,
+              "conf_interval_95": 0.04626194041454833,
+              "is_significant": false
+            },
+            {
+              "lag": -4,
+              "correlation": 0.041806917101486867,
+              "p_value": 0.07651310939498032,
+              "n_obs": 1796,
+              "conf_interval_95": 0.046249059461934854,
+              "is_significant": false
+            },
+            {
+              "lag": -3,
+              "correlation": -0.02567259425288328,
+              "p_value": 0.27672319886924773,
+              "n_obs": 1797,
+              "conf_interval_95": 0.046236189262865025,
+              "is_significant": false
+            },
+            {
+              "lag": -2,
+              "correlation": -0.032259303054101754,
+              "p_value": 0.17153432734892748,
+              "n_obs": 1798,
+              "conf_interval_95": 0.046223329802384666,
+              "is_significant": false
+            },
+            {
+              "lag": -1,
+              "correlation": -0.07713690187064703,
+              "p_value": 0.001059099475377653,
+              "n_obs": 1799,
+              "conf_interval_95": 0.04621048106556871,
+              "is_significant": true
+            },
+            {
+              "lag": 0,
+              "correlation": -0.051285938973846326,
+              "p_value": 0.02957033151408126,
+              "n_obs": 1800,
+              "conf_interval_95": 0.0461976430375211,
+              "is_significant": true
+            },
+            {
+              "lag": 1,
+              "correlation": 0.010674272407100352,
+              "p_value": 0.6509495756364496,
+              "n_obs": 1799,
+              "conf_interval_95": 0.04621048106556871,
+              "is_significant": false
+            },
+            {
+              "lag": 2,
+              "correlation": -0.05404346779934212,
+              "p_value": 0.02192428017229576,
+              "n_obs": 1798,
+              "conf_interval_95": 0.046223329802384666,
+              "is_significant": true
+            },
+            {
+              "lag": 3,
+              "correlation": -0.03049256561552537,
+              "p_value": 0.1963528295788471,
+              "n_obs": 1797,
+              "conf_interval_95": 0.046236189262865025,
+              "is_significant": false
+            },
+            {
+              "lag": 4,
+              "correlation": 0.030154710059099542,
+              "p_value": 0.20148419679358368,
+              "n_obs": 1796,
+              "conf_interval_95": 0.046249059461934854,
+              "is_significant": false
+            },
+            {
+              "lag": 5,
+              "correlation": -0.012537817948717986,
+              "p_value": 0.5955254410513076,
+              "n_obs": 1795,
+              "conf_interval_95": 0.04626194041454833,
+              "is_significant": false
+            }
+          ]
+        },
+        "abs_return": {
+          "target_metric": "abs_return",
+          "peak_lag": 3,
+          "peak_correlation": 0.17428053500995197,
+          "peak_p_value": 1.0084027009813951e-13,
+          "peak_significant": true,
+          "lead_lag_interpretation": "Triplets LEAD abs_return by 3 trading day(s) (peak r = +0.1743, p = 1.008e-13). Predictive power: news coverage precedes market moves.",
+          "triplet_stationarity": {
+            "series_name": "Triplet Count",
+            "adf_statistic": -4.10369809058255,
+            "p_value": 0.0009549819868789289,
+            "used_lag": 25,
+            "n_obs": 1774,
+            "critical_values": {
+              "1%": -3.4340415374704047,
+              "5%": -2.863170608466546,
+              "10%": -2.567638085359235
+            },
+            "is_stationary": true,
+            "was_differenced": false,
+            "alpha": 0.05
+          },
+          "metric_stationarity": {
+            "series_name": "abs_return",
+            "adf_statistic": -4.1979562712166585,
+            "p_value": 0.0006641685918324038,
+            "used_lag": 17,
+            "n_obs": 1782,
+            "critical_values": {
+              "1%": -3.4340249409468155,
+              "5%": -2.8631632820375903,
+              "10%": -2.5676341842417187
+            },
+            "is_stationary": true,
+            "was_differenced": false,
+            "alpha": 0.05
+          },
+          "lag_details": [
+            {
+              "lag": -5,
+              "correlation": 0.08568379579934134,
+              "p_value": 0.0002786720071831224,
+              "n_obs": 1795,
+              "conf_interval_95": 0.04626194041454833,
+              "is_significant": true
+            },
+            {
+              "lag": -4,
+              "correlation": 0.12410132907458225,
+              "p_value": 1.319867575231186e-07,
+              "n_obs": 1796,
+              "conf_interval_95": 0.046249059461934854,
+              "is_significant": true
+            },
+            {
+              "lag": -3,
+              "correlation": 0.07091741836107017,
+              "p_value": 0.0026300882719189835,
+              "n_obs": 1797,
+              "conf_interval_95": 0.046236189262865025,
+              "is_significant": true
+            },
+            {
+              "lag": -2,
+              "correlation": 0.10947014000638783,
+              "p_value": 3.277690511751881e-06,
+              "n_obs": 1798,
+              "conf_interval_95": 0.046223329802384666,
+              "is_significant": true
+            },
+            {
+              "lag": -1,
+              "correlation": 0.10116006680645345,
+              "p_value": 1.7179147115361576e-05,
+              "n_obs": 1799,
+              "conf_interval_95": 0.04621048106556871,
+              "is_significant": true
+            },
+            {
+              "lag": 0,
+              "correlation": 0.08419748112334023,
+              "p_value": 0.000348803048969355,
+              "n_obs": 1800,
+              "conf_interval_95": 0.0461976430375211,
+              "is_significant": true
+            },
+            {
+              "lag": 1,
+              "correlation": 0.14840967071277963,
+              "p_value": 2.5254026538574134e-10,
+              "n_obs": 1799,
+              "conf_interval_95": 0.04621048106556871,
+              "is_significant": true
+            },
+            {
+              "lag": 2,
+              "correlation": 0.09036741093074613,
+              "p_value": 0.00012453541771130394,
+              "n_obs": 1798,
+              "conf_interval_95": 0.046223329802384666,
+              "is_significant": true
+            },
+            {
+              "lag": 3,
+              "correlation": 0.17428053500995197,
+              "p_value": 1.0084027009813951e-13,
+              "n_obs": 1797,
+              "conf_interval_95": 0.046236189262865025,
+              "is_significant": true
+            },
+            {
+              "lag": 4,
+              "correlation": 0.12370485069964686,
+              "p_value": 1.4477874278564918e-07,
+              "n_obs": 1796,
+              "conf_interval_95": 0.046249059461934854,
+              "is_significant": true
+            },
+            {
+              "lag": 5,
+              "correlation": 0.14132466288710938,
+              "p_value": 1.81449727464597e-09,
+              "n_obs": 1795,
+              "conf_interval_95": 0.04626194041454833,
+              "is_significant": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "rank": 7,
+      "ticker": "SPY",
+      "triplet_str": "same-store sales at U.S. locations rise 4 percent",
+      "group_size": 6,
+      "triplet_series_metric": "triplet_count",
+      "ccf_metrics": {
+        "log_return": {
+          "target_metric": "log_return",
+          "peak_lag": 1,
+          "peak_correlation": -0.05239931232131537,
+          "peak_p_value": 0.02625094985705228,
+          "peak_significant": true,
+          "lead_lag_interpretation": "Triplets LEAD log_return by 1 trading day(s) (peak r = -0.0524, p = 0.02625). Predictive power: news coverage precedes market moves.",
+          "triplet_stationarity": {
+            "series_name": "Triplet Count",
+            "adf_statistic": -6.984254768042918,
+            "p_value": 8.04451870452923e-10,
+            "used_lag": 23,
+            "n_obs": 1776,
+            "critical_values": {
+              "1%": -3.4340373743018104,
+              "5%": -2.8631687706662676,
+              "10%": -2.567637106781613
+            },
+            "is_stationary": true,
+            "was_differenced": false,
+            "alpha": 0.05
+          },
+          "metric_stationarity": {
+            "series_name": "log_return",
+            "adf_statistic": -8.98537016345673,
+            "p_value": 7.124905549334595e-15,
+            "used_lag": 21,
+            "n_obs": 1778,
+            "critical_values": {
+              "1%": -3.4340332205127657,
+              "5%": -2.8631669370039785,
+              "10%": -2.567636130407771
+            },
+            "is_stationary": true,
+            "was_differenced": false,
+            "alpha": 0.05
+          },
+          "lag_details": [
+            {
+              "lag": -5,
+              "correlation": 0.01918414500174063,
+              "p_value": 0.4166242829353298,
+              "n_obs": 1795,
+              "conf_interval_95": 0.04626194041454833,
+              "is_significant": false
+            },
+            {
+              "lag": -4,
+              "correlation": 0.0038194368723756178,
+              "p_value": 0.8715005786994559,
+              "n_obs": 1796,
+              "conf_interval_95": 0.046249059461934854,
+              "is_significant": false
+            },
+            {
+              "lag": -3,
+              "correlation": -0.04082822287193772,
+              "p_value": 0.08358243175885499,
+              "n_obs": 1797,
+              "conf_interval_95": 0.046236189262865025,
+              "is_significant": false
+            },
+            {
+              "lag": -2,
+              "correlation": -0.024299990456188934,
+              "p_value": 0.30309270166983326,
+              "n_obs": 1798,
+              "conf_interval_95": 0.046223329802384666,
+              "is_significant": false
+            },
+            {
+              "lag": -1,
+              "correlation": -0.02711695064361912,
+              "p_value": 0.2503222051302599,
+              "n_obs": 1799,
+              "conf_interval_95": 0.04621048106556871,
+              "is_significant": false
+            },
+            {
+              "lag": 0,
+              "correlation": -0.0056472818130873575,
+              "p_value": 0.8107726759163955,
+              "n_obs": 1800,
+              "conf_interval_95": 0.0461976430375211,
+              "is_significant": false
+            },
+            {
+              "lag": 1,
+              "correlation": -0.05239931232131537,
+              "p_value": 0.02625094985705228,
+              "n_obs": 1799,
+              "conf_interval_95": 0.04621048106556871,
+              "is_significant": true
+            },
+            {
+              "lag": 2,
+              "correlation": 0.0022960492374320377,
+              "p_value": 0.9224949801153719,
+              "n_obs": 1798,
+              "conf_interval_95": 0.046223329802384666,
+              "is_significant": false
+            },
+            {
+              "lag": 3,
+              "correlation": 0.007409942072985597,
+              "p_value": 0.7535963322395204,
+              "n_obs": 1797,
+              "conf_interval_95": 0.046236189262865025,
+              "is_significant": false
+            },
+            {
+              "lag": 4,
+              "correlation": 0.03129525542916892,
+              "p_value": 0.1849488709654117,
+              "n_obs": 1796,
+              "conf_interval_95": 0.046249059461934854,
+              "is_significant": false
+            },
+            {
+              "lag": 5,
+              "correlation": -0.02327775308585156,
+              "p_value": 0.3242973523483731,
+              "n_obs": 1795,
+              "conf_interval_95": 0.04626194041454833,
+              "is_significant": false
+            }
+          ]
+        },
+        "abs_return": {
+          "target_metric": "abs_return",
+          "peak_lag": 0,
+          "peak_correlation": 0.08465329939550909,
+          "peak_p_value": 0.0003237744614329896,
+          "peak_significant": true,
+          "lead_lag_interpretation": "Contemporaneous correlation at lag 0 (peak r = +0.0847, p = 0.0003238). Co-movement occurs on the same trading day.",
+          "triplet_stationarity": {
+            "series_name": "Triplet Count",
+            "adf_statistic": -6.984254768042918,
+            "p_value": 8.04451870452923e-10,
+            "used_lag": 23,
+            "n_obs": 1776,
+            "critical_values": {
+              "1%": -3.4340373743018104,
+              "5%": -2.8631687706662676,
+              "10%": -2.567637106781613
+            },
+            "is_stationary": true,
+            "was_differenced": false,
+            "alpha": 0.05
+          },
+          "metric_stationarity": {
+            "series_name": "abs_return",
+            "adf_statistic": -4.1979562712166585,
+            "p_value": 0.0006641685918324038,
+            "used_lag": 17,
+            "n_obs": 1782,
+            "critical_values": {
+              "1%": -3.4340249409468155,
+              "5%": -2.8631632820375903,
+              "10%": -2.5676341842417187
+            },
+            "is_stationary": true,
+            "was_differenced": false,
+            "alpha": 0.05
+          },
+          "lag_details": [
+            {
+              "lag": -5,
+              "correlation": 0.0798746709275948,
+              "p_value": 0.0007062513445109974,
+              "n_obs": 1795,
+              "conf_interval_95": 0.04626194041454833,
+              "is_significant": true
+            },
+            {
+              "lag": -4,
+              "correlation": 0.04446533190324774,
+              "p_value": 0.05956134099444267,
+              "n_obs": 1796,
+              "conf_interval_95": 0.046249059461934854,
+              "is_significant": false
+            },
+            {
+              "lag": -3,
+              "correlation": 0.054688118411138,
+              "p_value": 0.020427158895326168,
+              "n_obs": 1797,
+              "conf_interval_95": 0.046236189262865025,
+              "is_significant": true
+            },
+            {
+              "lag": -2,
+              "correlation": 0.05324242460455011,
+              "p_value": 0.02396681378122288,
+              "n_obs": 1798,
+              "conf_interval_95": 0.046223329802384666,
+              "is_significant": true
+            },
+            {
+              "lag": -1,
+              "correlation": 0.053857239052650836,
+              "p_value": 0.022347762291078026,
+              "n_obs": 1799,
+              "conf_interval_95": 0.04621048106556871,
+              "is_significant": true
+            },
+            {
+              "lag": 0,
+              "correlation": 0.08465329939550909,
+              "p_value": 0.0003237744614329896,
+              "n_obs": 1800,
+              "conf_interval_95": 0.0461976430375211,
+              "is_significant": true
+            },
+            {
+              "lag": 1,
+              "correlation": 0.05655395921342484,
+              "p_value": 0.01644137256842974,
+              "n_obs": 1799,
+              "conf_interval_95": 0.04621048106556871,
+              "is_significant": true
+            },
+            {
+              "lag": 2,
+              "correlation": 0.041395308711867605,
+              "p_value": 0.07929186191212727,
+              "n_obs": 1798,
+              "conf_interval_95": 0.046223329802384666,
+              "is_significant": false
+            },
+            {
+              "lag": 3,
+              "correlation": 0.071546080815049,
+              "p_value": 0.0024078169362913415,
+              "n_obs": 1797,
+              "conf_interval_95": 0.046236189262865025,
+              "is_significant": true
+            },
+            {
+              "lag": 4,
+              "correlation": 0.07491131657844663,
+              "p_value": 0.0014883836132096458,
+              "n_obs": 1796,
+              "conf_interval_95": 0.046249059461934854,
+              "is_significant": true
+            },
+            {
+              "lag": 5,
+              "correlation": 0.04042378004880196,
+              "p_value": 0.08686739477541197,
+              "n_obs": 1795,
+              "conf_interval_95": 0.04626194041454833,
+              "is_significant": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "rank": 8,
+      "ticker": "SPY",
+      "triplet_str": "RadioShack report net sales of $990 million",
+      "group_size": 6,
+      "triplet_series_metric": "triplet_count",
+      "ccf_metrics": {
+        "log_return": {
+          "target_metric": "log_return",
+          "peak_lag": 4,
+          "peak_correlation": -0.034002641371620616,
+          "peak_p_value": 0.1497487886885286,
+          "peak_significant": false,
+          "lead_lag_interpretation": "No statistically significant lead/lag relationship at \u03b1 = 0.05 (highest |r| = 0.0340 at lag 4, 95% threshold = \u00b10.0462).",
+          "triplet_stationarity": {
+            "series_name": "Triplet Count",
+            "adf_statistic": -8.97849565845163,
+            "p_value": 7.419438303557887e-15,
+            "used_lag": 18,
+            "n_obs": 1781,
+            "critical_values": {
+              "1%": -3.43402700734663,
+              "5%": -2.8631641942387542,
+              "10%": -2.56763466996284
+            },
+            "is_stationary": true,
+            "was_differenced": false,
+            "alpha": 0.05
+          },
+          "metric_stationarity": {
+            "series_name": "log_return",
+            "adf_statistic": -8.98537016345673,
+            "p_value": 7.124905549334595e-15,
+            "used_lag": 21,
+            "n_obs": 1778,
+            "critical_values": {
+              "1%": -3.4340332205127657,
+              "5%": -2.8631669370039785,
+              "10%": -2.567636130407771
+            },
+            "is_stationary": true,
+            "was_differenced": false,
+            "alpha": 0.05
+          },
+          "lag_details": [
+            {
+              "lag": -5,
+              "correlation": 0.01721766864487869,
+              "p_value": 0.4659928322843511,
+              "n_obs": 1795,
+              "conf_interval_95": 0.04626194041454833,
+              "is_significant": false
+            },
+            {
+              "lag": -4,
+              "correlation": -0.005908600139573953,
+              "p_value": 0.8024096137852242,
+              "n_obs": 1796,
+              "conf_interval_95": 0.046249059461934854,
+              "is_significant": false
+            },
+            {
+              "lag": -3,
+              "correlation": -0.019795886555727824,
+              "p_value": 0.40165652898269943,
+              "n_obs": 1797,
+              "conf_interval_95": 0.046236189262865025,
+              "is_significant": false
+            },
+            {
+              "lag": -2,
+              "correlation": 0.015060649183647334,
+              "p_value": 0.5233394454804781,
+              "n_obs": 1798,
+              "conf_interval_95": 0.046223329802384666,
+              "is_significant": false
+            },
+            {
+              "lag": -1,
+              "correlation": -0.02987888347536044,
+              "p_value": 0.20526134618144948,
+              "n_obs": 1799,
+              "conf_interval_95": 0.04621048106556871,
+              "is_significant": false
+            },
+            {
+              "lag": 0,
+              "correlation": -0.006955683804296718,
+              "p_value": 0.7680677975411664,
+              "n_obs": 1800,
+              "conf_interval_95": 0.0461976430375211,
+              "is_significant": false
+            },
+            {
+              "lag": 1,
+              "correlation": 0.018024593016687625,
+              "p_value": 0.44484521839557345,
+              "n_obs": 1799,
+              "conf_interval_95": 0.04621048106556871,
+              "is_significant": false
+            },
+            {
+              "lag": 2,
+              "correlation": -0.028518118101736736,
+              "p_value": 0.2267958889836637,
+              "n_obs": 1798,
+              "conf_interval_95": 0.046223329802384666,
+              "is_significant": false
+            },
+            {
+              "lag": 3,
+              "correlation": -0.004243473800859931,
+              "p_value": 0.8573402852175226,
+              "n_obs": 1797,
+              "conf_interval_95": 0.046236189262865025,
+              "is_significant": false
+            },
+            {
+              "lag": 4,
+              "correlation": -0.034002641371620616,
+              "p_value": 0.1497487886885286,
+              "n_obs": 1796,
+              "conf_interval_95": 0.046249059461934854,
+              "is_significant": false
+            },
+            {
+              "lag": 5,
+              "correlation": 0.019271030667647255,
+              "p_value": 0.41451657331471575,
+              "n_obs": 1795,
+              "conf_interval_95": 0.04626194041454833,
+              "is_significant": false
+            }
+          ]
+        },
+        "abs_return": {
+          "target_metric": "abs_return",
+          "peak_lag": -4,
+          "peak_correlation": -0.0425665022574552,
+          "peak_p_value": 0.07131011603269218,
+          "peak_significant": false,
+          "lead_lag_interpretation": "No statistically significant lead/lag relationship at \u03b1 = 0.05 (highest |r| = 0.0426 at lag -4, 95% threshold = \u00b10.0462).",
+          "triplet_stationarity": {
+            "series_name": "Triplet Count",
+            "adf_statistic": -8.97849565845163,
+            "p_value": 7.419438303557887e-15,
+            "used_lag": 18,
+            "n_obs": 1781,
+            "critical_values": {
+              "1%": -3.43402700734663,
+              "5%": -2.8631641942387542,
+              "10%": -2.56763466996284
+            },
+            "is_stationary": true,
+            "was_differenced": false,
+            "alpha": 0.05
+          },
+          "metric_stationarity": {
+            "series_name": "abs_return",
+            "adf_statistic": -4.1979562712166585,
+            "p_value": 0.0006641685918324038,
+            "used_lag": 17,
+            "n_obs": 1782,
+            "critical_values": {
+              "1%": -3.4340249409468155,
+              "5%": -2.8631632820375903,
+              "10%": -2.5676341842417187
+            },
+            "is_stationary": true,
+            "was_differenced": false,
+            "alpha": 0.05
+          },
+          "lag_details": [
+            {
+              "lag": -5,
+              "correlation": -0.021506935995000424,
+              "p_value": 0.36247221986100536,
+              "n_obs": 1795,
+              "conf_interval_95": 0.04626194041454833,
+              "is_significant": false
+            },
+            {
+              "lag": -4,
+              "correlation": -0.0425665022574552,
+              "p_value": 0.07131011603269218,
+              "n_obs": 1796,
+              "conf_interval_95": 0.046249059461934854,
+              "is_significant": false
+            },
+            {
+              "lag": -3,
+              "correlation": -0.02317551474552151,
+              "p_value": 0.32615780479110534,
+              "n_obs": 1797,
+              "conf_interval_95": 0.046236189262865025,
+              "is_significant": false
+            },
+            {
+              "lag": -2,
+              "correlation": -0.017817416612082103,
+              "p_value": 0.45022293541251224,
+              "n_obs": 1798,
+              "conf_interval_95": 0.046223329802384666,
+              "is_significant": false
+            },
+            {
+              "lag": -1,
+              "correlation": -0.01794087728094535,
+              "p_value": 0.44696306232027094,
+              "n_obs": 1799,
+              "conf_interval_95": 0.04621048106556871,
+              "is_significant": false
+            },
+            {
+              "lag": 0,
+              "correlation": -0.005472838596904748,
+              "p_value": 0.8165121358542117,
+              "n_obs": 1800,
+              "conf_interval_95": 0.0461976430375211,
+              "is_significant": false
+            },
+            {
+              "lag": 1,
+              "correlation": -0.029408992327511926,
+              "p_value": 0.2124804095349708,
+              "n_obs": 1799,
+              "conf_interval_95": 0.04621048106556871,
+              "is_significant": false
+            },
+            {
+              "lag": 2,
+              "correlation": -0.006234380850752319,
+              "p_value": 0.7916457552967509,
+              "n_obs": 1798,
+              "conf_interval_95": 0.046223329802384666,
+              "is_significant": false
+            },
+            {
+              "lag": 3,
+              "correlation": -0.018830977456930395,
+              "p_value": 0.4249982046392137,
+              "n_obs": 1797,
+              "conf_interval_95": 0.046236189262865025,
+              "is_significant": false
+            },
+            {
+              "lag": 4,
+              "correlation": 0.006329078450284271,
+              "p_value": 0.7886704685400546,
+              "n_obs": 1796,
+              "conf_interval_95": 0.046249059461934854,
+              "is_significant": false
+            },
+            {
+              "lag": 5,
+              "correlation": -0.02048287213533667,
+              "p_value": 0.38578131029046525,
+              "n_obs": 1795,
+              "conf_interval_95": 0.04626194041454833,
+              "is_significant": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "rank": "ALL",
+      "ticker": "SPY",
+      "triplet_str": "Aggregate of All Evaluated Triplet Groups",
+      "group_size": 129,
+      "triplet_series_metric": "triplet_count",
+      "ccf_metrics": {
+        "log_return": {
+          "target_metric": "log_return",
+          "peak_lag": 0,
+          "peak_correlation": -0.08966512780630681,
+          "peak_p_value": 0.00013941642527209438,
+          "peak_significant": true,
+          "lead_lag_interpretation": "Contemporaneous correlation at lag 0 (peak r = -0.0897, p = 0.0001394). Co-movement occurs on the same trading day.",
+          "triplet_stationarity": {
+            "series_name": "Triplet Count",
+            "adf_statistic": -4.345067511368636,
+            "p_value": 0.00037081571956209733,
+            "used_lag": 19,
+            "n_obs": 1780,
+            "critical_values": {
+              "1%": -3.434029076071607,
+              "5%": -2.8631651074657185,
+              "10%": -2.567635156230274
+            },
+            "is_stationary": true,
+            "was_differenced": false,
+            "alpha": 0.05
+          },
+          "metric_stationarity": {
+            "series_name": "log_return",
+            "adf_statistic": -8.98537016345673,
+            "p_value": 7.124905549334595e-15,
+            "used_lag": 21,
+            "n_obs": 1778,
+            "critical_values": {
+              "1%": -3.4340332205127657,
+              "5%": -2.8631669370039785,
+              "10%": -2.567636130407771
+            },
+            "is_stationary": true,
+            "was_differenced": false,
+            "alpha": 0.05
+          },
+          "lag_details": [
+            {
+              "lag": -5,
+              "correlation": -0.03312890429518588,
+              "p_value": 0.16061855935542593,
+              "n_obs": 1795,
+              "conf_interval_95": 0.04626194041454833,
+              "is_significant": false
+            },
+            {
+              "lag": -4,
+              "correlation": -0.0187353287040934,
+              "p_value": 0.4274831610971771,
+              "n_obs": 1796,
+              "conf_interval_95": 0.046249059461934854,
+              "is_significant": false
+            },
+            {
+              "lag": -3,
+              "correlation": -0.052214569716117556,
+              "p_value": 0.026870116084664344,
+              "n_obs": 1797,
+              "conf_interval_95": 0.046236189262865025,
+              "is_significant": true
+            },
+            {
+              "lag": -2,
+              "correlation": -0.06737343364860612,
+              "p_value": 0.004262057926718959,
+              "n_obs": 1798,
+              "conf_interval_95": 0.046223329802384666,
+              "is_significant": true
+            },
+            {
+              "lag": -1,
+              "correlation": -0.05678866950786221,
+              "p_value": 0.015998937121655885,
+              "n_obs": 1799,
+              "conf_interval_95": 0.04621048106556871,
+              "is_significant": true
+            },
+            {
+              "lag": 0,
+              "correlation": -0.08966512780630681,
+              "p_value": 0.00013941642527209438,
+              "n_obs": 1800,
+              "conf_interval_95": 0.0461976430375211,
+              "is_significant": true
+            },
+            {
+              "lag": 1,
+              "correlation": -0.04809255024862248,
+              "p_value": 0.04139121360366272,
+              "n_obs": 1799,
+              "conf_interval_95": 0.04621048106556871,
+              "is_significant": true
+            },
+            {
+              "lag": 2,
+              "correlation": -0.0680268517445552,
+              "p_value": 0.0039033534492819966,
+              "n_obs": 1798,
+              "conf_interval_95": 0.046223329802384666,
+              "is_significant": true
+            },
+            {
+              "lag": 3,
+              "correlation": -0.02032341855446484,
+              "p_value": 0.38922690027617574,
+              "n_obs": 1797,
+              "conf_interval_95": 0.046236189262865025,
+              "is_significant": false
+            },
+            {
+              "lag": 4,
+              "correlation": -0.014794110914716411,
+              "p_value": 0.5309470616097167,
+              "n_obs": 1796,
+              "conf_interval_95": 0.046249059461934854,
+              "is_significant": false
+            },
+            {
+              "lag": 5,
+              "correlation": -0.04485368329201076,
+              "p_value": 0.05743729389789382,
+              "n_obs": 1795,
+              "conf_interval_95": 0.04626194041454833,
+              "is_significant": false
+            }
+          ]
+        },
+        "abs_return": {
+          "target_metric": "abs_return",
+          "peak_lag": 0,
+          "peak_correlation": 0.3153355124043475,
+          "peak_p_value": 7.619955731204313e-43,
+          "peak_significant": true,
+          "lead_lag_interpretation": "Contemporaneous correlation at lag 0 (peak r = +0.3153, p = 7.62e-43). Co-movement occurs on the same trading day.",
+          "triplet_stationarity": {
+            "series_name": "Triplet Count",
+            "adf_statistic": -4.345067511368636,
+            "p_value": 0.00037081571956209733,
+            "used_lag": 19,
+            "n_obs": 1780,
+            "critical_values": {
+              "1%": -3.434029076071607,
+              "5%": -2.8631651074657185,
+              "10%": -2.567635156230274
+            },
+            "is_stationary": true,
+            "was_differenced": false,
+            "alpha": 0.05
+          },
+          "metric_stationarity": {
+            "series_name": "abs_return",
+            "adf_statistic": -4.1979562712166585,
+            "p_value": 0.0006641685918324038,
+            "used_lag": 17,
+            "n_obs": 1782,
+            "critical_values": {
+              "1%": -3.4340249409468155,
+              "5%": -2.8631632820375903,
+              "10%": -2.5676341842417187
+            },
+            "is_stationary": true,
+            "was_differenced": false,
+            "alpha": 0.05
+          },
+          "lag_details": [
+            {
+              "lag": -5,
+              "correlation": 0.2004439731070558,
+              "p_value": 1.0035667908910618e-17,
+              "n_obs": 1795,
+              "conf_interval_95": 0.04626194041454833,
+              "is_significant": true
+            },
+            {
+              "lag": -4,
+              "correlation": 0.2466584969700291,
+              "p_value": 2.669649964045892e-26,
+              "n_obs": 1796,
+              "conf_interval_95": 0.046249059461934854,
+              "is_significant": true
+            },
+            {
+              "lag": -3,
+              "correlation": 0.17984990536185758,
+              "p_value": 1.5731733823546614e-14,
+              "n_obs": 1797,
+              "conf_interval_95": 0.046236189262865025,
+              "is_significant": true
+            },
+            {
+              "lag": -2,
+              "correlation": 0.261162758222214,
+              "p_value": 2.013076663984159e-29,
+              "n_obs": 1798,
+              "conf_interval_95": 0.046223329802384666,
+              "is_significant": true
+            },
+            {
+              "lag": -1,
+              "correlation": 0.22521778380317578,
+              "p_value": 4.028555207237428e-22,
+              "n_obs": 1799,
+              "conf_interval_95": 0.04621048106556871,
+              "is_significant": true
+            },
+            {
+              "lag": 0,
+              "correlation": 0.3153355124043475,
+              "p_value": 7.619955731204313e-43,
+              "n_obs": 1800,
+              "conf_interval_95": 0.0461976430375211,
+              "is_significant": true
+            },
+            {
+              "lag": 1,
+              "correlation": 0.27555213529992556,
+              "p_value": 1.0417645209606413e-32,
+              "n_obs": 1799,
+              "conf_interval_95": 0.04621048106556871,
+              "is_significant": true
+            },
+            {
+              "lag": 2,
+              "correlation": 0.25487598592889954,
+              "p_value": 4.674775644959141e-28,
+              "n_obs": 1798,
+              "conf_interval_95": 0.046223329802384666,
+              "is_significant": true
+            },
+            {
+              "lag": 3,
+              "correlation": 0.2900639272640893,
+              "p_value": 3.5695481329233025e-36,
+              "n_obs": 1797,
+              "conf_interval_95": 0.046236189262865025,
+              "is_significant": true
+            },
+            {
+              "lag": 4,
+              "correlation": 0.24106322427309865,
+              "p_value": 3.686023999019402e-25,
+              "n_obs": 1796,
+              "conf_interval_95": 0.046249059461934854,
+              "is_significant": true
+            },
+            {
+              "lag": 5,
+              "correlation": 0.25198869203621127,
+              "p_value": 2.1263906800974022e-27,
+              "n_obs": 1795,
+              "conf_interval_95": 0.04626194041454833,
+              "is_significant": true
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "var_analysis": [
+    {
+      "ticker": "SPY",
+      "target_metric": "log_return",
+      "selected_lag": 2,
+      "n_obs": 1798,
+      "aic": -5.633031723210991,
+      "bic": -5.574970447301314,
+      "hqic": -5.574970447301314,
+      "fpe": 0.00020509374644708198,
+      "variables": [
+        "SPY_log_return",
+        "T01_the_Federal_Reserve",
+        "T02_Mortgage_Bankers_Ass",
+        "T04_The_Federal_Reserve",
+        "T03_euro_zone_finance_mi",
+        "T10_Procter___Gamble_for",
+        "T07_same_store_sales_at",
+        "T13_AIG_have_first_quart",
+        "T14_JPMorgan_set_aside"
+      ],
+      "triplet_names": {
+        "T01_the_Federal_Reserve": "the Federal Reserve keep interest rates near zero",
+        "T02_Mortgage_Bankers_Ass": "Mortgage Bankers Association's seasonally adjusted mortgage applications index fall 12.6 percent to 649.7",
+        "T04_The_Federal_Reserve": "The Federal Reserve cut interest rates",
+        "T03_euro_zone_finance_mi": "euro zone finance ministers agree 130 billion euro bailout for Greece",
+        "T10_Procter___Gamble_for": "Procter & Gamble forecast fourth-quarter earnings of 68 to 74 cents per share",
+        "T07_same_store_sales_at": "same-store sales at U.S. locations rise 4 percent",
+        "T13_AIG_have_first_quart": "AIG have first-quarter loss of $4.35 billion",
+        "T14_JPMorgan_set_aside": "JPMorgan set aside $9.7 billion for credit losses"
+      },
+      "joint_granger_stat": 1.659809195926219,
+      "joint_granger_pvalue": 0.04783672963841379,
+      "joint_granger_df": [
+        16,
+        1779
+      ],
+      "is_joint_significant": true,
+      "reverse_joint_stat": 1.06920580132817,
+      "reverse_joint_pvalue": 0.34349981131946183,
+      "reverse_joint_df": [
+        2,
+        1793
+      ],
+      "is_reverse_joint_significant": false,
+      "individual_granger": [
+        {
+          "triplet_col": "T01_the_Federal_Reserve",
+          "triplet_str": "the Federal Reserve keep interest rates near zero",
+          "statistic": 1.1874016503617746,
+          "p_value": 0.3052543796557059,
+          "df": [
+            2,
+            1779
+          ],
+          "is_significant": false
+        },
+        {
+          "triplet_col": "T02_Mortgage_Bankers_Ass",
+          "triplet_str": "Mortgage Bankers Association's seasonally adjusted mortgage applications index fall 12.6 percent to 649.7",
+          "statistic": 0.6672612645615271,
+          "p_value": 0.5132403035227453,
+          "df": [
+            2,
+            1779
+          ],
+          "is_significant": false
+        },
+        {
+          "triplet_col": "T04_The_Federal_Reserve",
+          "triplet_str": "The Federal Reserve cut interest rates",
+          "statistic": 4.0286276151159495,
+          "p_value": 0.017961367911403903,
+          "df": [
+            2,
+            1779
+          ],
+          "is_significant": true
+        },
+        {
+          "triplet_col": "T03_euro_zone_finance_mi",
+          "triplet_str": "euro zone finance ministers agree 130 billion euro bailout for Greece",
+          "statistic": 0.8451684668515759,
+          "p_value": 0.42965737173642504,
+          "df": [
+            2,
+            1779
+          ],
+          "is_significant": false
+        },
+        {
+          "triplet_col": "T10_Procter___Gamble_for",
+          "triplet_str": "Procter & Gamble forecast fourth-quarter earnings of 68 to 74 cents per share",
+          "statistic": 0.46596486883260607,
+          "p_value": 0.6276058960845508,
+          "df": [
+            2,
+            1779
+          ],
+          "is_significant": false
+        },
+        {
+          "triplet_col": "T07_same_store_sales_at",
+          "triplet_str": "same-store sales at U.S. locations rise 4 percent",
+          "statistic": 2.045769663317826,
+          "p_value": 0.12958467876367175,
+          "df": [
+            2,
+            1779
+          ],
+          "is_significant": false
+        },
+        {
+          "triplet_col": "T13_AIG_have_first_quart",
+          "triplet_str": "AIG have first-quarter loss of $4.35 billion",
+          "statistic": 1.0696067160231206,
+          "p_value": 0.3433640102077542,
+          "df": [
+            2,
+            1779
+          ],
+          "is_significant": false
+        },
+        {
+          "triplet_col": "T14_JPMorgan_set_aside",
+          "triplet_str": "JPMorgan set aside $9.7 billion for credit losses",
+          "statistic": 2.5630850357337325,
+          "p_value": 0.07735118650118711,
+          "df": [
+            2,
+            1779
+          ],
+          "is_significant": false
+        }
+      ],
+      "irf_plot_path": "output/sentiment/plots/cross_correlation/varx_irf_SPY_log_return.png",
+      "alpha": 0.05
+    },
+    {
+      "ticker": "SPY",
+      "target_metric": "abs_return",
+      "selected_lag": 5,
+      "n_obs": 1795,
+      "aic": -6.460588919451971,
+      "bic": -6.319827374135854,
+      "hqic": -6.319827374135854,
+      "fpe": 8.698981912095531e-05,
+      "variables": [
+        "SPY_abs_return",
+        "T01_the_Federal_Reserve",
+        "T02_Mortgage_Bankers_Ass",
+        "T04_The_Federal_Reserve",
+        "T03_euro_zone_finance_mi",
+        "T10_Procter___Gamble_for",
+        "T07_same_store_sales_at",
+        "T13_AIG_have_first_quart",
+        "T14_JPMorgan_set_aside"
+      ],
+      "triplet_names": {
+        "T01_the_Federal_Reserve": "the Federal Reserve keep interest rates near zero",
+        "T02_Mortgage_Bankers_Ass": "Mortgage Bankers Association's seasonally adjusted mortgage applications index fall 12.6 percent to 649.7",
+        "T04_The_Federal_Reserve": "The Federal Reserve cut interest rates",
+        "T03_euro_zone_finance_mi": "euro zone finance ministers agree 130 billion euro bailout for Greece",
+        "T10_Procter___Gamble_for": "Procter & Gamble forecast fourth-quarter earnings of 68 to 74 cents per share",
+        "T07_same_store_sales_at": "same-store sales at U.S. locations rise 4 percent",
+        "T13_AIG_have_first_quart": "AIG have first-quarter loss of $4.35 billion",
+        "T14_JPMorgan_set_aside": "JPMorgan set aside $9.7 billion for credit losses"
+      },
+      "joint_granger_stat": 1.650914423407432,
+      "joint_granger_pvalue": 0.006648071533853828,
+      "joint_granger_df": [
+        40,
+        1749
+      ],
+      "is_joint_significant": true,
+      "reverse_joint_stat": 1.0668666654193966,
+      "reverse_joint_pvalue": 0.3768503442698681,
+      "reverse_joint_df": [
+        5,
+        1784
+      ],
+      "is_reverse_joint_significant": false,
+      "individual_granger": [
+        {
+          "triplet_col": "T01_the_Federal_Reserve",
+          "triplet_str": "the Federal Reserve keep interest rates near zero",
+          "statistic": 0.4048010467796598,
+          "p_value": 0.8457350940256663,
+          "df": [
+            5,
+            1749
+          ],
+          "is_significant": false
+        },
+        {
+          "triplet_col": "T02_Mortgage_Bankers_Ass",
+          "triplet_str": "Mortgage Bankers Association's seasonally adjusted mortgage applications index fall 12.6 percent to 649.7",
+          "statistic": 2.246113892947308,
+          "p_value": 0.047477201451283535,
+          "df": [
+            5,
+            1749
+          ],
+          "is_significant": true
+        },
+        {
+          "triplet_col": "T04_The_Federal_Reserve",
+          "triplet_str": "The Federal Reserve cut interest rates",
+          "statistic": 1.744882535903651,
+          "p_value": 0.12119749297468563,
+          "df": [
+            5,
+            1749
+          ],
+          "is_significant": false
+        },
+        {
+          "triplet_col": "T03_euro_zone_finance_mi",
+          "triplet_str": "euro zone finance ministers agree 130 billion euro bailout for Greece",
+          "statistic": 0.47635232616288453,
+          "p_value": 0.7941246198205292,
+          "df": [
+            5,
+            1749
+          ],
+          "is_significant": false
+        },
+        {
+          "triplet_col": "T10_Procter___Gamble_for",
+          "triplet_str": "Procter & Gamble forecast fourth-quarter earnings of 68 to 74 cents per share",
+          "statistic": 1.7281377279691763,
+          "p_value": 0.12490812020304021,
+          "df": [
+            5,
+            1749
+          ],
+          "is_significant": false
+        },
+        {
+          "triplet_col": "T07_same_store_sales_at",
+          "triplet_str": "same-store sales at U.S. locations rise 4 percent",
+          "statistic": 1.4906859089422784,
+          "p_value": 0.18965950218566419,
+          "df": [
+            5,
+            1749
+          ],
+          "is_significant": false
+        },
+        {
+          "triplet_col": "T13_AIG_have_first_quart",
+          "triplet_str": "AIG have first-quarter loss of $4.35 billion",
+          "statistic": 6.0334842365528685,
+          "p_value": 1.518388692234307e-05,
+          "df": [
+            5,
+            1749
+          ],
+          "is_significant": true
+        },
+        {
+          "triplet_col": "T14_JPMorgan_set_aside",
+          "triplet_str": "JPMorgan set aside $9.7 billion for credit losses",
+          "statistic": 1.1636765547251648,
+          "p_value": 0.3247704036854002,
+          "df": [
+            5,
+            1749
+          ],
+          "is_significant": false
+        }
+      ],
+      "irf_plot_path": "output/sentiment/plots/cross_correlation/varx_irf_SPY_abs_return.png",
+      "alpha": 0.05
+    }
+  ],
+  "sentiment_var_comparison": [
+    {
+      "ticker": "SPY",
+      "target_metric": "log_return",
+      "n_obs": 1798,
+      "model_only_sentiment": {
+        "model_name": "Only Sentiment",
+        "target_metric": "log_return",
+        "selected_lag": 2,
+        "n_obs": 1798,
+        "aic": -5.638626708663186,
+        "bic": -5.59278885926081,
+        "joint_granger_stat": 2.390911582281112,
+        "joint_granger_pvalue": 0.004605120521317341,
+        "is_joint_significant": true,
+        "triplets_granger_stat": null,
+        "triplets_granger_pvalue": null,
+        "sentiment_granger_stat": 2.390911582281112,
+        "sentiment_granger_pvalue": 0.004605120521317341,
+        "irf_plot_path": "output/sentiment/plots/cross_correlation/varx_irf_SPY_log_return_only_sentiment.png",
+        "variables": [
+          "SPY_log_return",
+          "Sent_mean_sentiment",
+          "Sent_num_very_positive",
+          "Sent_num_positive",
+          "Sent_num_negative",
+          "Sent_num_very_negative",
+          "Sent_sentiment_spread"
+        ]
+      },
+      "model_only_triplets": {
+        "model_name": "Only Triplets",
+        "target_metric": "log_return",
+        "selected_lag": 2,
+        "n_obs": 1798,
+        "aic": -5.633031723210991,
+        "bic": -5.574970447301314,
+        "joint_granger_stat": 1.659809195926219,
+        "joint_granger_pvalue": 0.04783672963841379,
+        "is_joint_significant": true,
+        "triplets_granger_stat": 1.659809195926219,
+        "triplets_granger_pvalue": 0.04783672963841379,
+        "sentiment_granger_stat": null,
+        "sentiment_granger_pvalue": null,
+        "irf_plot_path": "output/sentiment/plots/cross_correlation/varx_irf_SPY_log_return_only_triplets.png",
+        "variables": [
+          "SPY_log_return",
+          "T01_the_Federal_Reserve",
+          "T02_Mortgage_Bankers_Ass",
+          "T04_The_Federal_Reserve",
+          "T03_euro_zone_finance_mi",
+          "T10_Procter___Gamble_for",
+          "T07_same_store_sales_at",
+          "T13_AIG_have_first_quart",
+          "T14_JPMorgan_set_aside"
+        ]
+      },
+      "model_both": {
+        "model_name": "Both (Triplets + Sentiment)",
+        "target_metric": "log_return",
+        "selected_lag": 2,
+        "n_obs": 1798,
+        "aic": -5.635840523168575,
+        "bic": -5.541108967736996,
+        "joint_granger_stat": 1.98531060182882,
+        "joint_granger_pvalue": 0.0016383427358389602,
+        "is_joint_significant": true,
+        "triplets_granger_stat": 1.6703234342109952,
+        "triplets_granger_pvalue": 0.04578402848912122,
+        "sentiment_granger_stat": 2.3984365873705698,
+        "sentiment_granger_pvalue": 0.004469788638131855,
+        "irf_plot_path": "output/sentiment/plots/cross_correlation/varx_irf_SPY_log_return_both.png",
+        "variables": [
+          "SPY_log_return",
+          "T01_the_Federal_Reserve",
+          "T02_Mortgage_Bankers_Ass",
+          "T04_The_Federal_Reserve",
+          "T03_euro_zone_finance_mi",
+          "T10_Procter___Gamble_for",
+          "T07_same_store_sales_at",
+          "T13_AIG_have_first_quart",
+          "T14_JPMorgan_set_aside",
+          "Sent_mean_sentiment",
+          "Sent_num_very_positive",
+          "Sent_num_positive",
+          "Sent_num_negative",
+          "Sent_num_very_negative",
+          "Sent_sentiment_spread"
+        ]
+      },
+      "alpha": 0.05
+    },
+    {
+      "ticker": "SPY",
+      "target_metric": "abs_return",
+      "n_obs": 1795,
+      "model_only_sentiment": {
+        "model_name": "Only Sentiment",
+        "target_metric": "abs_return",
+        "selected_lag": 5,
+        "n_obs": 1795,
+        "aic": -6.477175585337905,
+        "bic": -6.367014375960075,
+        "joint_granger_stat": 2.545996933882834,
+        "joint_granger_pvalue": 8.975895272822498e-06,
+        "is_joint_significant": true,
+        "triplets_granger_stat": null,
+        "triplets_granger_pvalue": null,
+        "sentiment_granger_stat": 2.545996933882834,
+        "sentiment_granger_pvalue": 8.975895272822498e-06,
+        "irf_plot_path": "output/sentiment/plots/cross_correlation/varx_irf_SPY_abs_return_only_sentiment.png",
+        "variables": [
+          "SPY_abs_return",
+          "Sent_mean_sentiment",
+          "Sent_num_very_positive",
+          "Sent_num_positive",
+          "Sent_num_negative",
+          "Sent_num_very_negative",
+          "Sent_sentiment_spread"
+        ]
+      },
+      "model_only_triplets": {
+        "model_name": "Only Triplets",
+        "target_metric": "abs_return",
+        "selected_lag": 5,
+        "n_obs": 1795,
+        "aic": -6.460588919451971,
+        "bic": -6.319827374135854,
+        "joint_granger_stat": 1.650914423407432,
+        "joint_granger_pvalue": 0.006648071533853828,
+        "is_joint_significant": true,
+        "triplets_granger_stat": 1.650914423407432,
+        "triplets_granger_pvalue": 0.006648071533853828,
+        "sentiment_granger_stat": null,
+        "sentiment_granger_pvalue": null,
+        "irf_plot_path": "output/sentiment/plots/cross_correlation/varx_irf_SPY_abs_return_only_triplets.png",
+        "variables": [
+          "SPY_abs_return",
+          "T01_the_Federal_Reserve",
+          "T02_Mortgage_Bankers_Ass",
+          "T04_The_Federal_Reserve",
+          "T03_euro_zone_finance_mi",
+          "T10_Procter___Gamble_for",
+          "T07_same_store_sales_at",
+          "T13_AIG_have_first_quart",
+          "T14_JPMorgan_set_aside"
+        ]
+      },
+      "model_both": {
+        "model_name": "Both (Triplets + Sentiment)",
+        "target_metric": "abs_return",
+        "selected_lag": 5,
+        "n_obs": 1795,
+        "aic": -6.475634106106883,
+        "bic": -6.243071552975907,
+        "joint_granger_stat": 2.192886154576521,
+        "joint_granger_pvalue": 9.44407227976285e-08,
+        "is_joint_significant": true,
+        "triplets_granger_stat": 1.889431851776371,
+        "triplets_granger_pvalue": 0.000703996242514271,
+        "sentiment_granger_stat": 2.845822835755577,
+        "sentiment_granger_pvalue": 5.17886877049456e-07,
+        "irf_plot_path": "output/sentiment/plots/cross_correlation/varx_irf_SPY_abs_return_both.png",
+        "variables": [
+          "SPY_abs_return",
+          "T01_the_Federal_Reserve",
+          "T02_Mortgage_Bankers_Ass",
+          "T04_The_Federal_Reserve",
+          "T03_euro_zone_finance_mi",
+          "T10_Procter___Gamble_for",
+          "T07_same_store_sales_at",
+          "T13_AIG_have_first_quart",
+          "T14_JPMorgan_set_aside",
+          "Sent_mean_sentiment",
+          "Sent_num_very_positive",
+          "Sent_num_positive",
+          "Sent_num_negative",
+          "Sent_num_very_negative",
+          "Sent_sentiment_spread"
+        ]
+      },
+      "alpha": 0.05
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+ "indices": [
+  54683,
+  102993,
+  81075
+ ],
+ "roles": [
+  {
+   "ARG0": "they",
+   "B-V": "taken",
+   "ARG1": "a write - off"
+  },
+  {
+   "ARG0": "they",
+   "B-V": "generated",
+   "ARG1": "$ 1.3 billion in cash flow",
+   "ARG2": "from operations"
+  },
+  {
+   "ARG0": "this quarter they",
+   "B-V": "reported",
+   "ARG1": "$ 913 million"
+  },
+  {
+   "ARG0": "I",
+   "B-V": "see",
+   "ARG1": "what they say on the call"
+  },
+  {
+   "ARG0": "they",
+   "B-V": "say",
+   "ARG1": "what"
+  },
+  {
+   "ARG0": "RODMAN AND",
+   "B-V": "CRENSHAW",
+   "ARG1": "The positive",
+   "ARG2": "\""
+  },
+  {
+   "ARG0": "people",
+   "B-V": "gage",
+   "ARG1": "the sustainability of what was a very strong gross margin number"
+  },
+  {
+   "ARG0": "It",
+   "B-V": "looks",
+   "ARG1": "like their corporate sales were really strong"
+  },
+  {
+   "ARG0": "you",
+   "B-V": "guessed",
+   "B-ARGM-MOD": "could",
+   "ARG1": "from the NPD numbers we 've seen over the last few months . Dell also had a \" lower tax rate than expected"
+  },
+  {
+   "ARG0": "we",
+   "B-V": "seen",
+   "ARG1": "the NPD numbers"
+  },
+  {
+   "ARG0": "Dell",
+   "B-V": "had",
+   "ARG1": "a \" lower tax rate than expected"
+  },
+  {
+   "ARG0": "The revenues",
+   "B-V": "look",
+   "ARG1": "a little bit light"
+  },
+  {
+   "ARG0": "the earnings",
+   "B-V": "look",
+   "ARG1": "pretty strong"
+  },
+  {
+   "ARG0": "I",
+   "B-V": "think",
+   "ARG1": "there 's any major surprise there",
+   "B-ARGM-NEG": true
+  },
+  {
+   "ARG0": "by Jennifer Saba in New York and Alex Dobuzinskis in Los Angeles )",
+   "B-V": "Reporting",
+   "ARG1": "("
+  },
+  {
+   "ARG0": "One trader",
+   "B-V": "said",
+   "ARG1": "there was talk of a bid of 4,500 pence per share . Xstrata declined to comment . In January , Vale said it was in talks with Xstrata about a takeover , a deal that analysts said could top $ 100 billion . At 3:35 a.m. EST shares in Xstrata were up 1.5 percent at 3,848 pence while other miners dipped broadly and Britain 's FTSE 100 .FTSE was down 0.4 percent . ("
+  },
+  {
+   "ARG0": "Xstrata",
+   "B-V": "declined",
+   "ARG1": "to comment"
+  },
+  {
+   "ARG0": "Vale",
+   "B-V": "said",
+   "ARG1": "it was in talks with Xstrata about a takeover , a"
+  },
+  {
+   "ARG0": "analysts",
+   "B-V": "said",
+   "ARG1": "could top $ 100 billion . At 3:35 a.m. EST shares in Xstrata were up 1.5 percent at 3,848 pence while other miners dipped broadly"
+  },
+  {
+   "ARG0": "that",
+   "B-V": "could",
+   "ARG1": "top $ 100 billion"
+  },
+  {
+   "ARG0": "a deal that",
+   "B-V": "top",
+   "B-ARGM-MOD": "could",
+   "ARG1": "$ 100 billion"
+  },
+  {
+   "ARG0": "by Michael Taylor and Dominic Lau )",
+   "B-V": "Reporting",
+   "ARG1": "("
+  },
+  {
+   "ARG0": "The second - biggest U.S. drugmaker",
+   "B-V": "said",
+   "ARG1": "it earned $ 906 million , or 30 cents per share , in the second quarter . That compared with $ 1.79 billion , or 58 cents per share , in the year - earlier period . Excluding special items , Merck earned 84 cents per share . Analysts , on average , expected 83 cents per share . Global company revenue fell 11 percent to $ 11.01 billion , hurt by generic competition for its Singulair asthma drug , which lost U.S. patent protection a year ago . Wall Street expected company revenue of $ 11.22 billion . Revenue would have fallen 8 percent if not for the stronger dollar , which lowers the value of sales in overseas markets . Sales of Januvia , which has been one of Merck 's fastest - growing drugs , rose 1 percent to $ 1.07 billion , but would have risen 7 percent if not for the stronger U.S. greenback . ( Reporting by Ransdell Pierson ; Editing by Gerald E. McCormick and Jeffrey Benkoe )"
+  },
+  {
+   "ARG0": "it",
+   "B-V": "earned",
+   "ARG1": "$ 906 million , or 30 cents per share"
+  },
+  {
+   "ARG0": "Merck",
+   "B-V": "earned",
+   "ARG1": "84 cents per share . Analysts , on average , expected 83 cents per share"
+  },
+  {
+   "ARG0": "its Singulair asthma drug which",
+   "B-V": "lost",
+   "ARG1": "U.S. patent protection"
+  },
+  {
+   "ARG0": "Wall Street",
+   "B-V": "expected",
+   "ARG1": "company revenue of $ 11.22 billion"
+  },
+  {
+   "ARG0": "the stronger dollar which",
+   "B-V": "lowers",
+   "ARG1": "the value of sales in overseas markets"
+  }
+ ],
+ "sentence_index": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2
+ ]
+}

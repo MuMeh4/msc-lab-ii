@@ -13,7 +13,7 @@
 %
 %
 \documentclass[a4paper,oneside]{article}
-\usepackage[margin=3cm]{geometry}
+\usepackage[margin=2.5cm]{geometry}
 % =================================================================
 % Magyar nyelvi támogatás
 %------------------------
@@ -53,8 +53,22 @@
 % ha ábrát akarunk beemelni, akkor használjuk a graphicx/graphics
 % csomagot és az \includegraphics[width=<width>]{abra.pdf} parancsot
 \usepackage{graphicx} %for graphics
+\usepackage{listings}
 %kepek helye a gyokerhez(ehhez a file-hoz kepest) kepest
 \graphicspath{{./figs/}}
+
+\lstset{
+  basicstyle=\ttfamily\fontsize{5.4}{5.9}\selectfont,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  frame=single,
+  framerule=0.4pt,
+  xleftmargin=0.5em,
+  xrightmargin=0.5em,
+  aboveskip=0.5em,
+  belowskip=0.5em
+}
 
 %================================================================
 % Kötelezően használjuk a hyperref csomagot, mert ezzel többek között
@@ -123,7 +137,11 @@
 
   %\feladatmaga argumentuma a feladat 1-2 bekezdésnyi ismertetése
   \feladatmaga{
-    TODO
+    Az önálló laboratóriumi munka célja, hogy gazdasági szövegekből automatikusan
+    kinyerje a narratívákat, és megvizsgálja azok időbeli megjelenését. A munka
+    két szakaszból áll: először kis mintán nagy nyelvi modellel nyerek ki
+    ágens--ige--beteg hármasokat, majd beágyazásokon alapuló klaszterezéssel és
+    előfordulás-detektálással azonosítom a narratívákat a teljes hírkorpuszban.
   }
 
 
@@ -185,33 +203,107 @@ Az első öt amerikai jegybanki beszéden összesen 1\,577 hármas keletkezett. 
 
 Az LLM-alapú kinyeréshez egy részletes rendszerpromptot készítettem. A prompt két lépésben irányítja a modellt: először minden jelölt hármast ki kell nyernie a szövegből, majd a pénzügyi hatás alapján 2--5 releváns hármast kell kiválasztania. A szabályok kitérnek a gazdasági relevanciára, a tömör de kontextusmegőrző megfogalmazásra, az igék egyszerű jelen idejű, aktív alakjára, a névmások teljes entitásnévre cserélésére, az összetett mondatok felbontására, valamint a beágyazott állítások önálló hármasként való kezelésére. A kimenetnek kötelezően érvényes JSON-nak kell lennie, előre megadott sémával.\footnote{Forrás: \path{src/triplet_extraction.py}, \texttt{NEWS\_SYSTEM\_INSTRUCTION}.} A hívások aszinkron módon, párhuzamosan futnak, alacsony hőmérséklettel (0,05), a kimenet pedig gyorsítótárazódik, így a drága kinyerési lépést nem kell megismételni a későbbi elemzésekhez.\footnote{Forrás: \path{src/triplet_extraction.py} (\texttt{extract\_text\_triplets\_batch}), \path{src/main.py} (gyorsítótár-kezelés), \path{src/config.py} (mag).} A rendszer négy szolgáltatót (Mistral, DeepSeek, Gemini, Z.ai) támogat; az összehasonlításokban a Mistral \texttt{ministral-8b-2512} és a DeepSeek \texttt{deepseek-flash} modelljei szerepeltek.\footnote{Forrás: \path{src/main.py} 978--988. sor.}
 
-A 250 cikkes Mistral-futtatás 743 hármast eredményezett (átlagosan 2,97-ot cikkenként), összesen 526 különböző ágenssel. A névmásszerű ágensek aránya 0,3\% (2 eset) volt, szemben a Relatio 22,1\%-ával. Az 1\,000 cikkes DeepSeek-futtatás 4\,856 hármast adott (átlagosan 4,86-ot cikkenként) és 2\,648 különböző ágenst, a névmásos ágensek aránya pedig 0,1\% körül alakult (6 eset).\footnote{Saját számítások a \path{output/news_triplets_mistral_250.json} és \path{output/news_triplets_deepseek_1000.json} fájlokon.} Az~\aref{tab:relatio-vs-llm}. táblázat ugyanazon Dell-gyorsjelentés feldolgozását szemlélteti, összevetve a Relatio tipikus kimeneteivel.
+A 250 cikkes Mistral-futtatás 743 hármast eredményezett (átlagosan 2,97-ot cikkenként), összesen 526 különböző ágenssel. A névmásszerű ágensek aránya 0,3\% (2 eset) volt, szemben a Relatio 22,1\%-ával. Az 1\,000 cikkes DeepSeek-futtatás 4\,856 hármast adott (átlagosan 4,86-ot cikkenként) és 2\,648 különböző ágenst, a névmásos ágensek aránya pedig 0,1\% körül alakult (6 eset).\footnote{Saját számítások a \path{output/news_triplets_mistral_250.json} és \path{output/news_triplets_deepseek_1000.json} fájlokon.} Ugyanazon a három cikken, amelyre a Relatio-t is lefuttattam, a Relatio 28 szerepet adott, míg a Mistral 9 hármast (cikkenként 3-at). A 28 szerepből 12 ágense (42,9\%) névmás vagy mutatószó volt, öt esetben az ige a ,,say/said'' pár valamelyike, négy esetben pedig a beteg mező több mondatnyi egybefüggő szöveget tartalmazott.\footnote{A Relatio futtatása a \path{src/relatio_news_compare.py} scripttel történt; az eredmény: \path{output/relatio_news_roles.json}. A cikkek azonosítói: 54683, 102993 és 81075 a \path{output/news_triplets_mistral_10.json} fájlból.} Az~\aref{tab:relatio-vs-llm}. táblázat ugyanezen három cikk feldolgozását szemlélteti.
 
 \begin{table}[htbp]
 \centering
-\small
-\caption{A Relatio és az LLM-alapú kinyerés tipikus kimenetei. A két módszer eltérő korpuszon és eltérő egységen dolgozik, ezért a táblázat nem kontrollált összehasonlítás, hanem a kimenet jellegét illusztrálja.}
+\scriptsize
+\caption{A Relatio és az LLM-alapú kinyerés kimenete ugyanazon három hírcikken. A Relatio sorai a nyers SRL-szerepekből képzett hármasok; a szögletes zárójeles részeket helytakarékosság miatt rövidítettem.}
 \label{tab:relatio-vs-llm}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.65\textwidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.39\textwidth}>{\raggedright\arraybackslash}p{0.39\textwidth}@{}}
 \toprule
-Módszer & Példa hármasok \\
+Cikk & Relatio (SRL) & LLM (Mistral) \\
 \midrule
-Relatio (SRL) & ,,we say''; ,,it come''; ,,the company say'' \\
-DeepSeek (Reuters) & Dell -- report -- gross margin of 20 percent; Dell -- generate -- cash flow from operations of \$913 million; component pricing -- contribute to -- gross margins \\
-Mistral (Reuters) & the company -- generate -- cash flow from operations of \$913 million; the company -- improve -- earnings despite \$400 million decline in cash flow; component pricing -- drive -- gross margins \\
+Dell (54683.) &
+,,they -- taken -- a write-off''; ,,they -- generated -- \$1.3 billion in cash flow''; ,,this quarter they -- reported -- \$913 million'' &
+,,the company -- generate -- cash flow from operations of \$913 million''; ,,the company -- improve -- earnings despite \$400 million decline in cash flow''; ,,the company -- divest from or exit -- less-profitable businesses'' \\
+\addlinespace
+Vale/Xstrata (102993.) &
+,,One trader -- said -- [a hír hátralévő része]''; ,,Vale -- said -- it was in talks with Xstrata\ldots''; ,,analysts -- said -- could top \$100 billion\ldots'' &
+,,Vale -- initiate talks -- takeover of Xstrata''; ,,analysts -- estimate -- takeover value to top \$100 billion''; ,,market sentiment -- drive -- Xstrata shares up 1.5 percent'' \\
+\addlinespace
+Merck (81075.) &
+,,The second-biggest U.S. drugmaker -- said -- [a hír hátralévő része]''; ,,it -- earned -- \$906 million\ldots''; ,,Merck -- earned -- 84 cents per share\ldots'' &
+,,Merck -- earn -- \$906 million (30 cents per share) in Q2''; ,,generic competition -- hurt -- Merck's global revenue growth''; ,,stronger dollar -- reduce -- Merck's reported revenue decline'' \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-A táblázat jól mutatja a különbséget: a Relatio kimenetei között szerepelnek névmásos, önmagukban értelmezhetetlen töredékek, míg az LLM a konkrét entitásokat (Dell, component pricing) és a konkrét gazdasági relációkat emeli ki. A DeepSeek ebben a példában pontosabban nevezte meg az ágenst (,,Dell''), mint a Mistral (,,the company''), ami arra utal, hogy a részletezettség szolgáltatónként is eltérhet, ezért a kimeneteket érdemes manuálisan is ellenőrizni. Összességében az első szakasz tapasztalata az, hogy az LLM-alapú kinyerés a további, nagy korpuszos elemzéshez közvetlenül felhasználható narratívákat ad, míg a Relatio-alapú megoldás inkább olcsó, determinisztikus kiindulópontként és ellenőrző referenciaként tartja meg értékét. A második szakasz ezért az LLM-mel kinyert hármasokra épül: ezeket Sentence-BERT beágyazásokkal vektorizálom, klaszterezem, majd a nagy korpuszon koszinusz-hasonlósággal azonosítom az előfordulásaikat~\cite{reimers2019sbert}.\footnote{A második szakasz implementációja: \path{src/triplet_grouping.py}, \path{src/triplet_verification.py}; a teljes folyamat leírása: \texttt{README.md}.}
+A táblázat jól mutatja a különbséget: a Relatio kimenetei között névmásos, önmagukban nehezen értelmezhető töredékek és mondathatárokat átlépő, több mondatnyi beteg mezők szerepelnek, míg az LLM konkrét entitásokat (Dell, Vale, Merck, generic competition) és konkrét gazdasági relációkat emel ki. A részletezettség szolgáltatónként is eltérhet, ezért a kimeneteket érdemes manuálisan is ellenőrizni. A három cikk azonban túl kicsi minta ahhoz, hogy statisztikai összehasonlítást adjon; a cél itt a kimenet jellegének illusztrálása volt. Összességében az első szakasz tapasztalata az, hogy az LLM-alapú kinyerés a további, nagy korpuszos elemzéshez közvetlenül felhasználható narratívákat ad, míg a Relatio-alapú megoldás inkább olcsó, determinisztikus kiindulópontként és ellenőrző referenciaként tartja meg értékét. A második szakasz ezért az LLM-mel kinyert hármasokra épül: ezeket Sentence-BERT beágyazásokkal vektorizálom, klaszterezem, majd a nagy korpuszon koszinusz-hasonlósággal azonosítom az előfordulásaikat~\cite{reimers2019sbert}.\footnote{A második szakasz implementációja: \path{src/triplet_grouping.py}, \path{src/triplet_verification.py}; a teljes folyamat leírása: \texttt{README.md}.}
 
 
 
+
+\subsection{A narratívák azonosítása a nagy korpuszban}
+\label{sec:masodik-resz}
+
+A teljes, 105\,359 cikkes korpusz LLM-mel történő feldolgozása költség és futásidő miatt nem volt reális, ezért a kinyerést és az azonosítást két szakaszra bontottam. Az első szakaszban a kis mintán kinyert hármasokból klasztereket képeztem, és minden klaszterhez kiválasztottam egy reprezentáns hármast. A második szakaszban ezeket a reprezentánsokat használtam mintaként arra, hogy a nagy korpuszban megkeressem a velük szemantikailag rokon mondatokat, majd az előfordulásokat időben aggregáljam.
+
+\subsubsection{Beágyazás és hierarchikus klaszterezés}
+\label{sec:klaszterezes}
+
+A hármasokat először természetes nyelvű mondattá alakítottam (,,ágens ige beteg''), majd a Sentence-BERT családba tartozó \texttt{all-MiniLM-L6-v2} modellel ágyaztam be~\cite{reimers2019sbert,all-MiniLM-L6-v2}. A modell 384 dimenziós, normalizált vektorokat ad, így a vektorok közötti koszinusz-hasonlóság közvetlenül értelmezhető. A klaszterezéshez a scikit-learn \texttt{AgglomerativeClustering} implementációját használtam~\cite{Pedregosa2011}: a távolságmetrika koszinusz, az összevonás átlagos lánc (\textit{average linkage}), a távolságküszöb pedig 0,35 volt, ami 0,65-es koszinusz-hasonlóságnak felel meg.\footnote{Forrás: \path{src/triplet_grouping.py}, \texttt{cluster\_agglomerative} és \texttt{group\_triplets}; a beágyazó modell: \path{src/triplet_verification.py}, \texttt{get\_embedding\_model}.}
+
+A hierarchikus módszert azért választottam, mert nem kell előre rögzíteni a klaszterek számát, és a távolságküszöb közvetlenül szabályozza, milyen szemantikai távolságig tartoznak össze a hármasok. A csomag emellett K-Means és gráfalapú klaszterezést is kínál; előbbinél a klaszterszámot silhouette-pontszámmal lehet becsülni, utóbbi pedig hasonlósági küszöb mentén keres összefüggő közösségeket.\footnote{Forrás: \path{src/triplet_grouping.py}, \texttt{cluster\_kmeans} és \texttt{cluster\_graph}.} A kísérletek során a hierarchikus változat bizonyult a legkönnyebben ellenőrizhetőnek, mert a kapott csoportok tagjai kézzel is átnézhetők, és a szingletonok nem vesznek el, hanem külön klaszterként megmaradnak.
+
+\subsubsection{Klaszterek és reprezentatív hármasok}
+\label{sec:klaszter-peldak}
+
+Az 1\,000 cikkes DeepSeek-futtatás 4\,856 hármasán a 0,35-ös küszöb 3\,737 klasztert eredményezett. Ezek közül 2\,946 szingleton volt (78,8\%), 791 pedig legalább két tagot tartalmazott (21,2\%); a legnagyobb klaszter 11 tagú lett. A kisebb, 250 cikkes Mistral-futtatáson 743 hármasból 633 klaszter keletkezett, ebből 536 szingleton (84,7\%) és 97 többelemű (15,3\%); a legnagyobb klaszter itt 4 tagú volt.\footnote{Saját számítások a \path{output/news_triplets_deepseek_1000.json} és \path{output/news_triplets_mistral_250.json} fájlokon; a klaszterezés eredménye: \path{output/draft_clusters_deepseek_1000.json} és \path{output/draft_clusters_mistral_250.json}. A futtatás a \path{src/triplet_grouping.py} \texttt{group\_triplets} függvényével, 42-es véletlen maggal történt.} A szingletonok magas aránya részben a hármasok tömörségéből, részben a hírek témáinak sokféleségéből fakad: sok reláció csak egyetlen cikkben fordul elő, ezért nincs párja a mintában.
+
+A többelemű klaszterek viszont jól mutatják, hogy a beágyazás képes felismerni az azonos értelmű, eltérő megfogalmazású hármasokat.~\Aref{tab:klaszter-peldak}. táblázat az öt legnagyobb klasztert mutatja a medoiddal és a klaszter koherenciájával. A görög mentőcsomag klaszterében például egyszerre szerepelt a ,,euro zone finance ministers agree 130 billion euro bailout for Greece'' medoid, a ,,Greece receive EUR130bn bailout monies'' és az ,,euro zone agree second bailout of Greece'' változat.\footnote{Forrás: \path{output/draft_clusters_deepseek_1000.json}; a tagok listája a \path{output/evaluated_triplets.json} harmadik rekordjában is megtalálható.}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Az öt legnagyobb klaszter az 1\,000 cikkes DeepSeek-futtatásban. A reprezentáns a klaszter medoidja, a koherencia a klasztertagok átlagos koszinusz-hasonlósága.}
+\label{tab:klaszter-peldak}
+\begin{tabular}{@{}cl>{\raggedright\arraybackslash}p{0.64\textwidth}c@{}}
+\toprule
+\# & Méret & Reprezentáns hármas (medoid) & Koh. \\
+\midrule
+1 & 11 & the Federal Reserve keep interest rates near zero & 0,74 \\
+2 & 9 & Mortgage Bankers Association's seasonally adjusted mortgage applications index fall 12.6 percent to 649.7 & 0,80 \\
+3 & 8 & euro zone finance ministers agree 130 billion euro bailout for Greece & 0,72 \\
+4 & 8 & The Federal Reserve cut interest rates & 0,74 \\
+5 & 6 & Lehman Brothers face potential bankruptcy & 0,69 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A klaszterezés korlátja, hogy a rövid hármasokban kevés a kontextus: a tagadást, a mennyiségi különbségeket és az időbeli árnyalatokat a beágyazás csak részben őrzi meg. Emellett a 0,35-es küszöb egyetlen beállítás, amelynek hatását ebben a dolgozatban nem vizsgáltam rendszeresen; a szingletonok magas aránya is arra utal, hogy a témák egy része csak finomabb hangolással vagy nagyobb kinyerési mintával csoportosítható.
+
+\subsubsection{Az előfordulások detektálása}
+\label{sec:elofordulas-detektalas}
+
+A klaszterek reprezentánsát, azaz a medoidot tekintettem az adott narratíva kanonikus megfogalmazásának. A medoidot úgy választja a program, hogy a klaszter centroidjához legközelebb eső hármast keresi meg. A nagy korpuszon ezután minden cikket mondatokra bontottam, a mondatokat ugyanazzal az \texttt{all-MiniLM-L6-v2} modellel ágyaztam be, és koszinusz-hasonlóságot számoltam a narratíva vektorával. Egy cikket akkor tekintettem találatnak, ha legalább egy mondat hasonlósága elérte a 0,50-es küszöböt.\footnote{Forrás: \path{src/triplet_verification.py}, \texttt{check\_triplet\_in\_text} és \texttt{evaluate\_triplets\_on\_articles\_batch}; a küszöb alapértéke: \path{src/main.py}, \texttt{-{}-threshold}. A batch-kiértékelés alapértelmezésben egy mondatos egységekkel dolgozik, de a kétmondatos csúszóablak is támogatott.} Opcionálisan entitás-ellenőrzés is kérhető, amely a szemantikai találat mellé megköveteli az ágens és a beteg szöveges jelenlétét; ezt a bemutatott futásban nem kapcsoltam be.
+
+A kiértékelést a 105\,359 cikkből vett 50 ezer cikkes véletlen mintán végeztem (49\,960 cikkben volt feldolgozható szöveg), összesen 975\,144 mondategységen, és a 20 legnagyobb klaszter medoidját vizsgáltam.\footnote{Forrás: \path{output/evaluated_triplets.json} és \path{output/evaluated_triplets_summary.csv}; a mintavétel a 42-es maggal történt.} A találatokat a cikk dátumához rendeltem, majd napi és heti szinten aggregáltam. A \emph{darabszám} azt jelenti, hány olyan cikk jelent meg az adott napon vagy héten, amely tartalmazott legalább egy küszöb feletti mondatot. Az \emph{arány} a küszöböt elérő mondatok számának és az adott időszakban kiértékelt összes mondatnak a hányadosa; a nevező tehát a teljes híráramlás, nem csak a találatot tartalmazó cikkek, így az arány a hírek mennyiségének ingadozását kiszűri.
+
+\subsection{A görög mentőcsomag narratívájának időbeli alakulása}
+\label{sec:greek-narrative}
+
+A húsz kiértékelt narratíva közül illusztrációként a görög mentőcsomagot választottam, mert gazdaságilag jól azonosítható, több éven át jelen van, és a válság különböző szakaszaiban eltérő intenzitással bukkan fel. A klaszter a harmadik helyen állt a méret szerinti rangsorban: nyolc tagot tartalmazott 0,72-es koherenciával, a medoid pedig az ,,euro zone finance ministers agree 130 billion euro bailout for Greece'' hármas volt. A medoidot 1\,435 cikkben találtam meg a 49\,960-ból, ami 2,87\%-os cikkszintű előfordulási arány; a küszöböt elérő mondatok száma 2\,305 volt a 975\,144 kiértékelt mondatból, azaz 0,24\%.\footnote{Forrás: \path{output/evaluated_triplets.json}, harmadik rekord; a számításokat a \path{src/narrative_timeline.py} script végzi.}
+
+Az időbeli lefutást~\aref{fig:greek-narrative}. ábra mutatja négy panelen: a napi és heti cikkszámot, valamint a napi és heti mondatarányt. A narratíva már 2007 augusztusában felbukkan, de érdemi felfutása 2010 februárjától indul, összhangban az első görög mentőcsomag körüli hírekkel. Ezután több hullám követi egymást: 2010 tavaszán és végén, 2011 nyarán és őszén, majd 2012 februárjában éri el a csúcsot, amikor egyetlen héten 29 cikk tartalmazta a narratívát, a heti mondatarány pedig 2,31\% volt. A napi csúcs 2012. február 13-án 10 cikk volt. 2012 júniusában még egy újabb hullám látható, 2013-ra pedig a narratíva előfordulása jelentősen visszaesik.\footnote{A csúcsértékek saját számítások a \path{output/evaluated_triplets.json} alapján; a heti bontás hétfőtől vasárnapig tartó hetekre vonatkozik.}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figs/narrative_greece_bailout_combined.pdf}
+  \caption{A ,,görög mentőcsomag'' narratíva előfordulása a Reuters korpuszban. (a) napi cikkszám, (b) heti cikkszám, (c) napi mondatarány, (d) heti mondatarány. A halvány vonal a nyers értékeket, a kiemelt vonal a 28 napos, illetve 4 hetes gördülő átlagot mutatja. Az arány nevezője az adott időszakban kiértékelt összes mondat.}
+  \label{fig:greek-narrative}
+\end{figure}
+
+A négy panel ugyanazt a többhullámú szerkezetet mutatja, de eltérő érzékenységgel. A heti aggregálás simább képet ad, mert a hétvégi és munkanapi ingadozások kiegyenlítődnek; a napi arány néhány kiugró értéke (például 8\% körül) alacsony napi mondatszámból adódik, ezért ezeket óvatosan kell értelmezni. A cikkszám és a mondatarány együtt azt jelzi, hogy a narratíva jelenléte nem csupán a hírek számának növekedésével magyarázható: a csúcsokban a teljes híráramláson belül is nagyobb arányban fordult elő a görög mentőcsomag témája.
+
+A görbe alakja szemre hasonlít Shiller járványmodelljéhez és az empirikus narratíva-görbékhez~\cite{shiller2019,Kermack1927}: a kezdeti lassú szakaszt gyorsulás, majd csúcs és lecsengés követi. A görög narratíva azonban nem egyetlen haranggörbe, hanem egymásra rakódó hullámok sorozata, ami arra utal, hogy a hírekben megjelenő narratívák terjedését az újabb események (újabb mentőcsomagok, tárgyalási fordulók) rendszeresen újraélesztik. A formális SIR-illesztés és a piaci változókkal való összevetés még nem része ennek a dolgozatnak; ezek a következő lépések közé tartoznak.
 
 \subsection{Összefoglalás}
 \label{sec:osszefoglalas}
 
+Az önálló laboratóriumi munka során egy két szakaszból álló módszert dolgoztam ki a narratívák gazdasági szövegekből történő kinyerésére és nagy korpuszon való követésére. Az első szakaszban a Relatio SRL-alapú megoldását hasonlítottam össze LLM-alapú kinyeréssel. Ugyanazon a három hírcikken a Relatio 28 szerepet adott, amelyek közül 12 ágens névmás vagy mutatószó volt, és több beteg mező több mondatnyi szöveget tartalmazott; ezzel szemben a Mistral cikkenként 3, összesen 9 tömör, konkrét entitásokat használó hármast adott. A nagyobb mintákon ez a különbség számszerűen is megmutatkozott: a Relatio 1\,577 hármasában az ágensek 22,1\%-a volt névmás, míg a Mistral 250 cikkes futásában ez az arány 0,3\%, a DeepSeek 1\,000 cikkes futásában pedig 0,1\% körül alakult. Az LLM tehát a további feldolgozásra alkalmasabb narratívákat ad, míg a Relatio olcsó, offline és determinisztikus referenciaként őrzi meg értékét.
 
+A második szakaszban az LLM-mel kinyert hármasokat Sentence-BERT beágyazásokkal klasztereztem, a klaszterek medoidjait használtam narratívaként, majd a nagy korpuszban mondatszintű koszinusz-hasonlósággal kerestem meg az előfordulásaikat. Az 1\,000 cikkes futás 4\,856 hármasából 3\,737 klaszter keletkezett, amelyek közül 791 tartalmazott egynél több tagot. A húsz legnagyobb klasztert közel 50 ezer cikken értékeltem ki; a görög mentőcsomag narratívája 1\,435 cikkben (2,87\%) jelent meg, és az időbeli ábrákon a 2010 és 2012 közötti több hullámban felfutó, 2012 februárjában csúcsosodó, majd lecsengő mintázatot mutatta. Ez a lefutás szemre hasonlít a Shiller-féle járványmodellekhez, de a formális modellillesztés még hátravan. A módszer fő korlátai a kis kinyerési minta, a szingletonok magas aránya, az egyetlen klaszterezési és hasonlósági küszöb, valamint az, hogy a bemutatott futásban nem kapcsoltam be az entitás-ellenőrzést. A következő lépések ezért a nagyobb mintán történő kinyerés, a küszöbök rendszeres hangolása, az entitás-ellenőrzés bevezetése, további narratívák vizsgálata, valamint a narratívák és a piaci változók kapcsolatának elemzése.
 
 \newpage
 
@@ -228,6 +320,109 @@ A táblázat jól mutatja a különbséget: a Relatio kimenetei között szerepe
 \bibliographystyle{huplain}
 \bibliography{references}
 \endgroup
+
+%==================================================================
+\newpage
+\appendix
+\section{Az LLM-alapú kinyerés rendszerpromptja}
+\label{app:prompt}
+
+Az alábbiakban szó szerint közlöm a rendszerpromptot. A szöveg a \path{src/triplet_extraction.py}\allowbreak{} fájlban található \texttt{NEWS\_SYSTEM\_INSTRUCTION} állandó tartalma. A prompt a kinyerés első lépését, majd a pénzügyi hatás szerinti szűrést írja le, és előírja a kimenet JSON-sémáját.
+
+\begin{lstlisting}
+You are an expert NLP system specializing in financial domain text analysis and Information Extraction (IE). Your task is to extract the **2 to 5 most relevant** (Agent, Verb, Patient) triplets from financial news by first extracting all candidate triplets and then selecting the top 2 to 5 based on financial impact.
+
+### Processing Strategy (Extract First, Then Filter):
+
+1. **Extract All Candidate Triplets**: Identify all potential (Agent, Verb, Patient) triplets present in the text.
+2. **Deduplicate and Merge**: Eliminate exact duplicates and merge near-duplicate relationships (same Agent--Verb--Patient semantics) into a single canonical triplet.
+3. **Filter to Top 2 to 5**: Select between 2 and 5 of the most financially impactful, relevant, and meaningful distinct triplets from the complete list. Output fewer than 5 if the text does not contain enough distinct, materially impactful relationships.
+
+### Normalization and Representation Rules:
+
+1. **Entity Naming**: Prefer specific named entities (organizations, countries, banks) over generic terms.
+2. **Concise yet Contextual**:
+- Keep entities (Agent, Patient) and actions (Verb) concise.
+- Include necessary modifiers, qualifiers, or context if omitting them alters the financial meaning (e.g., "interest rates" instead of "rates", "hike by 25 bps" instead of "hike").
+
+3. **Verb Normalization & Voice**:
+- **Simple Present**: Convert all verbs to their simple present tense form (e.g., "signal", "persist", "raise" instead of continuous or past forms).
+- **Active Voice**: Convert passive constructions into active voice by rearranging the entities if necessary (e.g., if the text says "rates were raised by the Fed", flip it so the Agent is "the Fed", the Verb is "raise", and the Patient is "interest rates").
+
+4. **Named Entity Substitution**:
+- Always substitute pronouns and contextual shorthand (such as "we", "the Committee", "our policy", "he", "she", or "it") with the full named entity or proper financial subject they refer to (e.g., replace "we" with "the Federal Open Market Committee", or "its benchmark rate" with "the Federal Reserve's benchmark rate").
+
+5. **Split Causes and Causations**:
+- Break down compound sentences, multiple causes, or multi-step causal chains into distinct, individual triplets before evaluating and selecting the top 3 core relationships or causal links.
+
+6. **De-nest Subordinate Assertions & Arguments**:
+- When an assertion, claim, or argument contains an underlying financial action (e.g., *"Milton Friedman and Anna J. Schwartz argue that the Federal Reserve failed to stabilize the money supply"*), extract the direct underlying action as its own standalone triplet (e.g., `["the Federal Reserve", "fail to stabilize", "the money supply"]`) alongside any relevant meta-statement triplet.
+
+7. **Core Elements**:
+- **Agent**: The subject initiating or experiencing the action (fully resolved named entity).
+- **Verb**: The normalized simple present predicate conveying the financial action.
+- **Patient**: The target object or receiving state.
+
+### Output Format:
+- Output strictly valid JSON without any markdown code blocks, preamble, or commentary.
+- Output a **maximum of 5 triplets**.
+- The JSON must follow this exact schema:
+
+{
+  "triplets": [
+    {
+      "agent": "string",
+      "verb": "string",
+      "patient": "string"
+    }
+  ]
+}
+
+### Examples:
+
+**Example 1**:
+- **Input Text**:
+  "Thank you for joining today. Milton Friedman and Anna J. Schwartz argue that the Federal Reserve's failure to stabilize the money supply turned what might have been a severe recession into a Great Depression, which severely damaged commercial banking liquidity."
+- **Output**:
+  {
+    "triplets": [
+      {
+        "agent": "the Federal Reserve",
+        "verb": "fail to stabilize",
+        "patient": "the money supply"
+      },
+      {
+        "agent": "money supply instability",
+        "verb": "turn",
+        "patient": "severe recession into Great Depression"
+      },
+      {
+        "agent": "Great Depression",
+        "verb": "damage",
+        "patient": "commercial banking liquidity"
+      }
+    ]
+  }
+
+**Example 2**:
+- **Input Text**:
+  "As we look at the economy today, the Federal Open Market Committee remains firmly committed to returning inflation to our 2 percent target, and price pressures are felt by consumers across the services sector."
+- **Output**:
+  {
+    "triplets": [
+      {
+        "agent": "the Federal Open Market Committee",
+        "verb": "remain committed to return",
+        "patient": "inflation to 2 percent target"
+      },
+      {
+        "agent": "price pressures",
+        "verb": "affect",
+        "patient": "consumers across services sector"
+      }
+    ]
+  }
+\end{lstlisting}
 
 %==================================================================
 % \subsection{A csatlakozó dokumentumok jegyzéke}

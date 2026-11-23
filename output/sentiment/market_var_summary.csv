@@ -1,0 +1,3 @@
+ticker,target_metric,selected_lag,n_obs,aic,bic,joint_granger_stat,joint_granger_pvalue,is_joint_significant,reverse_joint_stat,reverse_joint_pvalue,is_reverse_joint_significant,num_triplets_in_system,irf_plot_path
+SPY,log_return,2,1798,-5.633,-5.575,1.6598,0.047837,True,1.0692,0.3435,False,8,output/sentiment/plots/cross_correlation/varx_irf_SPY_log_return.png
+SPY,abs_return,5,1795,-6.4606,-6.3198,1.6509,0.006648,True,1.0669,0.37685,False,8,output/sentiment/plots/cross_correlation/varx_irf_SPY_abs_return.png
