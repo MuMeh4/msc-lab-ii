@@ -135,7 +135,7 @@ def plot_daily_count(axis: plt.Axes, series: dict[str, pd.Series]) -> None:
     axis.set_title("(a) Napi cikkszám", loc="left", fontsize=10, fontweight="bold")
 
 
-def plot_weekly_count(axis: plt.Axes, series: dict[str, pd.Series]) -> None:
+def plot_weekly_count(axis: plt.Axes, series: dict[str, pd.Series], panel: str = "(b)") -> None:
     counts = series["weekly_count"]
     dates = counts.index.to_timestamp()
     axis.bar(dates, counts.values, width=5.5, color=BAR_COLOR, alpha=0.75, label="Heti érték")
@@ -143,7 +143,7 @@ def plot_weekly_count(axis: plt.Axes, series: dict[str, pd.Series]) -> None:
               label="4 hetes átlag")
     _style_axis(axis, "Találatot tartalmazó cikkek (db)")
     axis.legend(loc="upper left", fontsize=8, frameon=True)
-    axis.set_title("(b) Heti cikkszám", loc="left", fontsize=10, fontweight="bold")
+    axis.set_title(f"{panel} Heti cikkszám", loc="left", fontsize=10, fontweight="bold")
 
 
 def plot_daily_rate(axis: plt.Axes, series: dict[str, pd.Series]) -> None:
@@ -158,7 +158,7 @@ def plot_daily_rate(axis: plt.Axes, series: dict[str, pd.Series]) -> None:
     axis.set_title("(c) Napi arány", loc="left", fontsize=10, fontweight="bold")
 
 
-def plot_weekly_rate(axis: plt.Axes, series: dict[str, pd.Series]) -> None:
+def plot_weekly_rate(axis: plt.Axes, series: dict[str, pd.Series], panel: str = "(d)") -> None:
     rate = series["weekly_rate"]
     dates = rate.index.to_timestamp()
     axis.bar(dates, rate.values, width=5.5, color=BAR_COLOR, alpha=0.75, label="Heti arány")
@@ -167,11 +167,16 @@ def plot_weekly_rate(axis: plt.Axes, series: dict[str, pd.Series]) -> None:
               label="4 hetes arány")
     _style_axis(axis, "Találatok / kiértékelt mondatok", percent=True)
     axis.legend(loc="upper left", fontsize=8, frameon=True)
-    axis.set_title("(d) Heti arány", loc="left", fontsize=10, fontweight="bold")
+    axis.set_title(f"{panel} Heti arány", loc="left", fontsize=10, fontweight="bold")
 
 
-def make_plots(result: dict[str, Any], output_dir: Path, stem: str) -> list[Path]:
-    """Save the four individual plots and one combined 2x2 figure."""
+def make_plots(result: dict[str, Any], output_dir: Path, stem: str,
+               combined_panels: str = "all") -> list[Path]:
+    """Save the four individual plots and one combined figure.
+
+    ``combined_panels="weekly"`` writes a two-panel combined figure with only
+    the weekly count and weekly rate, which is less noisy for the paper.
+    """
     series = build_series(result)
     output_dir.mkdir(parents=True, exist_ok=True)
     plt.style.use(PLOT_STYLE if PLOT_STYLE in plt.style.available else "default")
@@ -193,11 +198,18 @@ def make_plots(result: dict[str, Any], output_dir: Path, stem: str) -> list[Path
         plt.close(figure)
         saved.append(path)
 
-    figure, axes = plt.subplots(2, 2, figsize=(11.2, 6.6), dpi=200)
-    for axis, (_, plotter) in zip(axes.flat, panels):
-        plotter(axis, series)
-    figure.tight_layout(pad=1.0)
-    combined = output_dir / f"{stem}_combined.pdf"
+    if combined_panels == "weekly":
+        figure, axes = plt.subplots(1, 2, figsize=(9.6, 3.6), dpi=200)
+        plot_weekly_count(axes[0], series, panel="(a)")
+        plot_weekly_rate(axes[1], series, panel="(b)")
+        figure.tight_layout(pad=1.0)
+        combined = output_dir / f"{stem}_combined_weekly.pdf"
+    else:
+        figure, axes = plt.subplots(2, 2, figsize=(11.2, 6.6), dpi=200)
+        for axis, (_, plotter) in zip(axes.flat, panels):
+            plotter(axis, series)
+        figure.tight_layout(pad=1.0)
+        combined = output_dir / f"{stem}_combined.pdf"
     figure.savefig(combined, bbox_inches="tight")
     plt.close(figure)
     saved.append(combined)
@@ -212,10 +224,12 @@ def main() -> None:
     parser.add_argument("--rank", type=int, default=3)
     parser.add_argument("--output-dir", type=Path, default=Path("doc/figs"))
     parser.add_argument("--stem", type=str, default="narrative_greece_bailout")
+    parser.add_argument("--combined", choices=("all", "weekly"), default="all",
+                        help="Panel layout of the combined figure (default: all).")
     args = parser.parse_args()
 
     result = load_narrative(args.evaluated_triplets_path, args.rank)
-    saved = make_plots(result, args.output_dir, args.stem)
+    saved = make_plots(result, args.output_dir, args.stem, args.combined)
     print(f"Narrative: {result['triplet_str']}")
     for path in saved:
         print(f"Saved {path}")

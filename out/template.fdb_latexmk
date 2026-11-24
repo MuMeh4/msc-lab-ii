@@ -1,16 +1,16 @@
 # Fdb version 4
-["bibtex /home/zeleim/Documents/9felev/onlab/out/template"] 1795463793.82284 "/home/zeleim/Documents/9felev/onlab/out/template.aux" "/home/zeleim/Documents/9felev/onlab/out/template.bbl" "/home/zeleim/Documents/9felev/onlab/out/template" 1795463794.74691 0
+["bibtex /home/zeleim/Documents/9felev/onlab/out/template"] 1795550900.59962 "/home/zeleim/Documents/9felev/onlab/out/template.aux" "/home/zeleim/Documents/9felev/onlab/out/template.bbl" "/home/zeleim/Documents/9felev/onlab/out/template" 1795550901.53772 0
   "./huplain.bst" 1746433642 55007 19b732f16ed2ff430a69c7e60f4f48e4 ""
   "./references.bib" 1795462262.08699 10410 84900ad2ec7c4b905e2682989892cf61 ""
-  "/home/zeleim/Documents/9felev/onlab/out/template.aux" 1795463794.55588 7896 ca3edc9d27c072210841754a9e538c37 "pdflatex"
+  "/home/zeleim/Documents/9felev/onlab/out/template.aux" 1795550901.32887 8127 815c87db4709a0d48fcef5f7a91fbede "pdflatex"
   (generated)
   "/home/zeleim/Documents/9felev/onlab/out/template.bbl"
   "/home/zeleim/Documents/9felev/onlab/out/template.blg"
   (rewritten before read)
-["pdflatex"] 1795463793.8885 "template.tex" "/home/zeleim/Documents/9felev/onlab/out/template.pdf" "template" 1795463794.74732 0
-  "/home/zeleim/Documents/9felev/onlab/out/template.aux" 1795463794.55588 7896 ca3edc9d27c072210841754a9e538c37 "pdflatex"
-  "/home/zeleim/Documents/9felev/onlab/out/template.bbl" 1795463793.8792 8330 e19532932d7b2ea229331e76e0d0d827 "bibtex /home/zeleim/Documents/9felev/onlab/out/template"
-  "/home/zeleim/Documents/9felev/onlab/out/template.out" 1795463794.55588 2757 7f97e4fa34158100815a045a8aebbc4f "pdflatex"
+["pdflatex"] 1795550900.66684 "template.tex" "/home/zeleim/Documents/9felev/onlab/out/template.pdf" "template" 1795550901.5379 0
+  "/home/zeleim/Documents/9felev/onlab/out/template.aux" 1795550901.32887 8127 815c87db4709a0d48fcef5f7a91fbede "pdflatex"
+  "/home/zeleim/Documents/9felev/onlab/out/template.bbl" 1795550900.6568 8330 e19532932d7b2ea229331e76e0d0d827 "bibtex /home/zeleim/Documents/9felev/onlab/out/template"
+  "/home/zeleim/Documents/9felev/onlab/out/template.out" 1795550901.32887 2837 d5b785a55dfc703c44a5208e97bb1914 "pdflatex"
   "/usr/share/texmf-dist/fonts/enc/dvips/base/8r.enc" 1775415801 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/share/texmf-dist/fonts/map/fontname/texfonts.map" 1775415801 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texmf-dist/fonts/tfm/adobe/courier/pcrb8r.tfm" 1775415801 1292 3059476c50a24578715759f22652f3d0 ""
@@ -111,10 +111,10 @@
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1793039431 5384274 5effa2b1878f8dfb38061af8dbb161bb ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1793039420 2968239 04fb517bda1025c0447446c52994d09c ""
   "figs/bme_logo.pdf" 1746433642 204651 7b6329ce4ae22d227f43ffc0242aaded ""
-  "figs/narrative_greece_bailout_combined.pdf" 1795462453.57823 80622 10950ae931de36595f05cc87120909f2 ""
+  "figs/narrative_greece_bailout_combined_weekly.pdf" 1795547595.89751 47810 359542877d5c8d0a069e0df95099632e ""
   "magyar.ldf" 1746433642 246098 e34376e859c098ea23248dce3c966258 ""
   "onlabmacros.tex" 1777212934.9916 2087 ff938d0b10902fc62a54df570092d9a3 ""
-  "template.tex" 1795463780.41228 43940 c927993ad2165b83de588a17f09e6e33 ""
+  "template.tex" 1795550789.61724 49140 5594192acc833597463e10b2081be04f ""
   (generated)
   "/home/zeleim/Documents/9felev/onlab/out/template.aux"
   "/home/zeleim/Documents/9felev/onlab/out/template.log"
