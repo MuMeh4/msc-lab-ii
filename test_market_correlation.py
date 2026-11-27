@@ -537,6 +537,45 @@ def test_sentiment_computation_and_trading_day_rollover(tmp_path):
     assert abs(mon_row["mean_abs_sentiment"] - round(expected_abs, 5)) < 1e-9
 
 
+def test_alignment_drops_news_outside_market_window(tmp_path):
+    """Pre-window news must not be dumped onto the first trading day."""
+    from src.sentiment_analysis import compute_daily_sentiment, align_sentiment_to_trading_days
+
+    articles = pd.DataFrame({
+        "Date": [
+            "2006-06-05 10:00:00+00:00",  # long before the ticker's market data
+            "2006-06-06 10:00:00+00:00",
+            "2021-01-08 10:00:00+00:00",  # Friday, in-window
+            "2021-01-09 12:00:00+00:00",  # Saturday, rolls to Monday
+        ],
+        "Headline": [
+            "Ancient market turmoil and crash panic spreads",
+            "Old crisis bankruptcy liquidation disaster",
+            "Company reports phenomenal record profit and soaring dividend growth",
+            "Huge rally as economic growth beats all market expectations",
+        ],
+    })
+
+    daily = compute_daily_sentiment(articles, output_csv_path=tmp_path / "daily.csv")
+
+    # Market data starts in 2021: everything before is out of window.
+    trading_days = [
+        pd.Timestamp("2021-01-08"),
+        pd.Timestamp("2021-01-11"),
+        pd.Timestamp("2021-01-12"),
+    ]
+    aligned = align_sentiment_to_trading_days(daily, trading_days)
+
+    assert len(aligned) == 3
+    fri_row = aligned[aligned["date"] == pd.Timestamp("2021-01-08")].iloc[0]
+    mon_row = aligned[aligned["date"] == pd.Timestamp("2021-01-11")].iloc[0]
+    # Only the in-window Friday article lands on Friday...
+    assert fri_row["total_articles"] == 1
+    # ...and Saturday rolls to Monday; the 2006 backlog is dropped entirely.
+    assert mon_row["total_articles"] == 1
+    assert int(aligned["total_articles"].sum()) == 2
+
+
 def test_3_way_var_comparison_sentiment_triplets_both(tmp_path):
     from src.market_correlation import run_sentiment_triplet_var_comparison
 

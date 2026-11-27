@@ -449,6 +449,17 @@ def parse_arguments() -> argparse.Namespace:
         help="Count only entity-confirmed triplet matches",
     )
     compare_parser.add_argument(
+        "--triplet",
+        type=int,
+        default=None,
+        metavar="RANK",
+        help=(
+            "Restrict the triplet count/rate/rate-change signals to this triplet "
+            "rank (1-based position in the evaluated triplets JSON) and add the "
+            "mean absolute sentiment of the articles containing it"
+        ),
+    )
+    compare_parser.add_argument(
         "--text-source",
         type=str,
         default="Headline",
@@ -1202,6 +1213,7 @@ def main():
             text_source=args.text_source,
             force_sentiment_recompute=args.force_sentiment_recompute,
             aggregation=args.aggregation,
+            triplet_rank=args.triplet,
         )
     else:
         print(f"Unknown command: {args.command}. Use --help for usage.")

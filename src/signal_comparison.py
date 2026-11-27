@@ -1,14 +1,21 @@
 """
 News-signal vs. market correlation comparison.
 
-Builds five aggregate news signals and correlates them with market metrics
+Builds aggregate news signals and correlates them with market metrics
 (default: SPY log return, absolute return, and log volume change):
 
 - aggregate triplet count (matched articles per period)
 - aggregate triplet occurrence rate (matched sentences / evaluated sentences)
+- change in the triplet occurrence rate (period-over-period difference)
 - mean sentiment
 - mean absolute sentiment
 - news volume (number of articles)
+
+When a single triplet is selected (``triplet_rank`` / ``--triplet``), the count,
+rate, and rate-change signals are restricted to that triplet's matches and an
+extra signal is added: the mean absolute sentiment of the articles containing
+that triplet. ``mean_sentiment``, ``mean_abs_sentiment``, and ``news_volume``
+stay aggregate.
 
 Signals start on the daily trading calendar and can be aggregated to weekly or
 monthly periods with ``aggregation``. Correlations are reported
@@ -32,16 +39,22 @@ from src.market_correlation import (
     benjamini_hochberg_correction,
     compute_financial_metrics,
     load_market_data,
+    parse_news_day,
 )
 from src.sentiment_analysis import align_sentiment_to_trading_days
 
 SIGNAL_LABELS: dict[str, str] = {
     "triplet_count": "Aggregate triplet count",
     "triplet_rate": "Aggregate triplet occurrence rate",
+    "triplet_rate_change": "Change in triplet occurrence rate",
     "mean_sentiment": "Mean sentiment",
     "mean_abs_sentiment": "Mean absolute sentiment",
     "news_volume": "News volume",
 }
+
+# Added to the signal set only when a specific triplet is selected with
+# ``triplet_rank`` (see ``signal_label_map``).
+TRIPLET_SENTIMENT_SIGNAL = "triplet_sentiment"
 
 AGGREGATIONS: dict[str, str | None] = {
     "daily": None,
@@ -66,11 +79,72 @@ def _finite(value: Any, default: float = np.nan) -> float:
     return result if np.isfinite(result) else default
 
 
-def signal_label_map(aggregation: str = "daily") -> dict[str, str]:
-    """Signal labels with the aggregation period applied to news volume."""
-    labels = dict(SIGNAL_LABELS)
+def signal_label_map(
+    aggregation: str = "daily",
+    triplet_rank: int | None = None,
+) -> dict[str, str]:
+    """
+    Signal keys -> display labels, ordered for the correlation table/heatmap.
+
+    ``news_volume`` picks up the aggregation period. With ``triplet_rank`` the
+    triplet-derived signals are relabelled for that triplet and the
+    matched-article sentiment signal is inserted before ``news_volume``.
+    """
+    if triplet_rank is None:
+        triplet_labels = {
+            "triplet_count": SIGNAL_LABELS["triplet_count"],
+            "triplet_rate": SIGNAL_LABELS["triplet_rate"],
+            "triplet_rate_change": SIGNAL_LABELS["triplet_rate_change"],
+        }
+    else:
+        triplet_labels = {
+            "triplet_count": f"Triplet #{triplet_rank} matched articles",
+            "triplet_rate": f"Triplet #{triplet_rank} occurrence rate",
+            "triplet_rate_change": f"Change in Triplet #{triplet_rank} occurrence rate",
+        }
+
+    labels: dict[str, str] = {}
+    for key, label in SIGNAL_LABELS.items():
+        if key == "news_volume":
+            continue
+        labels[key] = triplet_labels.get(key, label)
+        if key == "mean_abs_sentiment" and triplet_rank is not None:
+            labels[TRIPLET_SENTIMENT_SIGNAL] = (
+                f"Mean abs sentiment of Triplet #{triplet_rank} articles"
+            )
     labels["news_volume"] = f"{aggregation.capitalize()} news volume"
     return labels
+
+
+def resolve_triplet(
+    evaluated_data: Sequence[dict[str, Any]],
+    triplet_rank: int,
+) -> dict[str, Any]:
+    """
+    Select one evaluated triplet group by its 1-based rank/position.
+
+    ``rank`` is the field stored in the evaluated triplets JSON (``--rank 1``
+    in the analysis output); when it is absent, the position in the list is
+    used, so ranks and positions agree for the standard outputs.
+    """
+    if not evaluated_data:
+        raise ValueError("No evaluated triplets available.")
+    if not isinstance(triplet_rank, (int, np.integer)) or isinstance(triplet_rank, bool):
+        raise TypeError(f"triplet_rank must be an integer, got {triplet_rank!r}.")
+    if triplet_rank < 1 or triplet_rank > len(evaluated_data):
+        ranks = ", ".join(
+            str(item.get("rank", position + 1))
+            for position, item in enumerate(evaluated_data)
+        )
+        raise ValueError(
+            f"triplet_rank {triplet_rank} is out of range; "
+            f"available ranks: {ranks}."
+        )
+
+    for item in evaluated_data:
+        if item.get("rank") == triplet_rank:
+            return item
+    return evaluated_data[triplet_rank - 1]
 
 
 def validate_aggregation(aggregation: str) -> str:
@@ -102,6 +176,9 @@ def _align_sentence_totals_to_trading_days(
     last_day = trading_index[-1]
     trading_values = trading_index.values
 
+    # Accumulate per target day in a dict, then apply once: label-based
+    # ``.loc`` updates cost ~100 µs each and there are thousands of keys.
+    targets: dict[pd.Timestamp, float] = {}
     for date_value, raw_total in daily_sentence_totals.items():
         try:
             amount = float(raw_total)
@@ -109,13 +186,9 @@ def _align_sentence_totals_to_trading_days(
             continue
         if not np.isfinite(amount) or amount <= 0:
             continue
-        try:
-            news_day = pd.to_datetime(str(date_value), utc=True)
-        except (TypeError, ValueError):
+        news_day = parse_news_day(date_value)
+        if news_day is None:
             continue
-        if pd.isna(news_day):
-            continue
-        news_day = pd.Timestamp(news_day).tz_localize(None).normalize()
 
         if news_day > last_day:
             continue
@@ -129,9 +202,66 @@ def _align_sentence_totals_to_trading_days(
                 continue
             target = pd.Timestamp(trading_values[position])
 
-        totals.loc[target] += amount
+        targets[target] = targets.get(target, 0.0) + amount
+
+    if targets:
+        totals = totals.add(pd.Series(targets, dtype=float), fill_value=0.0)
+        if totals.index.equals(trading_index):
+            # ``.add()`` rebuilds the index and drops its frequency; restore the
+            # original trading-calendar index (values are identical).
+            totals.index = trading_index
 
     return totals
+
+
+def _matched_article_abs_sentiment(
+    matches: Sequence[dict[str, Any]],
+    trading_index: pd.DatetimeIndex,
+    article_abs_sentiment: pd.Series,
+    use_confirmed_only: bool = False,
+) -> tuple[pd.Series, pd.Series]:
+    """
+    Sum of ``|compound|`` and article count for matched articles, per trading day.
+
+    Each matched article is counted once (``article_idx`` de-duplicated) and its
+    publication date is rolled forward to the next trading session with the same
+    rule as the triplet counts and sentence totals.
+    """
+    sums_by_day: dict[str, float] = {}
+    counts_by_day: dict[str, float] = {}
+    seen: set[int] = set()
+
+    for match in matches:
+        if use_confirmed_only and not match.get("entity_match"):
+            continue
+        article_idx = match.get("article_idx")
+        if article_idx is None:
+            continue
+        try:
+            article_idx = int(article_idx)
+        except (TypeError, ValueError):
+            continue
+        if article_idx in seen:
+            continue
+
+        value = article_abs_sentiment.get(article_idx, np.nan)
+        if value is None or not np.isfinite(float(value)):
+            continue
+        date_value = match.get("date")
+        if not date_value:
+            continue
+        news_day = parse_news_day(date_value)
+        if news_day is None:
+            continue
+
+        key = news_day.isoformat()
+        seen.add(article_idx)
+        sums_by_day[key] = sums_by_day.get(key, 0.0) + float(value)
+        counts_by_day[key] = counts_by_day.get(key, 0.0) + 1.0
+
+    sums = _align_sentence_totals_to_trading_days(sums_by_day, trading_index)
+    counts = _align_sentence_totals_to_trading_days(counts_by_day, trading_index)
+    return sums, counts
 
 
 def build_daily_signal_frame(
@@ -139,9 +269,11 @@ def build_daily_signal_frame(
     daily_sentiment_df: pd.DataFrame,
     trading_days: pd.Series | np.ndarray | list[Any],
     use_confirmed_only: bool = False,
+    triplet_rank: int | None = None,
+    article_abs_sentiment: pd.Series | None = None,
 ) -> pd.DataFrame:
     """
-    Build the five aggregate daily news signals on the market trading calendar.
+    Build the aggregate daily news signals on the market trading calendar.
 
     Triplet count uses every evaluated match (or only entity-confirmed matches
     when ``use_confirmed_only``). The occurrence rate is matched sentences summed
@@ -149,15 +281,39 @@ def build_daily_signal_frame(
     exceed 1 because each sentence is counted once per triplet group. It requires
     ``daily_sentence_totals`` on the evaluated records.
 
+    ``triplet_rate_change`` is the first difference of the daily occurrence rate
+    (``rate_t - rate_{t-1}``); the first trading day is NaN.
+
+    With ``triplet_rank`` only that triplet's matches feed the count, rate, and
+    rate-change signals, and ``triplet_sentiment`` is added: the mean absolute
+    compound score of the distinct articles matched by that triplet on the day,
+    computed from ``article_abs_sentiment`` (index = ``article_idx``). Days
+    without a match are NaN. The sentiment means and news volume stay aggregate.
+
     Sentiment means are set to NaN on trading days with zero news articles, so
     no-news days do not enter sentiment correlations as artificial zeros.
     """
     trading_index = pd.DatetimeIndex(pd.to_datetime(pd.Series(trading_days))).tz_localize(None).normalize()
     trading_index = trading_index.drop_duplicates().sort_values()
+    # Several Series binops below share this calendar index object and can clear
+    # its frequency; remember it so the finished frame keeps the same metadata
+    # as the caller's trading calendar.
+    calendar_freq = trading_index.freq
+
+    if triplet_rank is not None:
+        selected_items: Sequence[dict[str, Any]] = [
+            resolve_triplet(evaluated_data, triplet_rank)
+        ]
+        if article_abs_sentiment is None:
+            raise ValueError(
+                "article_abs_sentiment is required when triplet_rank is set."
+            )
+    else:
+        selected_items = evaluated_data
 
     all_matches: list[dict[str, Any]] = []
     rate_records: list[dict[str, Any]] = []
-    for item in evaluated_data:
+    for item in selected_items:
         all_matches.extend(item.get("matches", []))
         if item.get("daily_sentence_totals"):
             rate_records.append(item)
@@ -216,18 +372,39 @@ def build_daily_signal_frame(
             "recompute sentiment to include it."
         )
 
-    frame = pd.DataFrame(
-        {
-            "triplet_count": count_series.astype(float),
-            "triplet_rate": rate_series.astype(float),
-            "mean_sentiment": mean_sentiment,
-            "mean_abs_sentiment": mean_abs_sentiment,
-            "news_volume": news_volume,
-            # Internal rate denominator, used to build weighted period rates.
-            "_sentence_total": sentence_totals.astype(float),
-        },
-        index=trading_index,
-    )
+    triplet_sentiment: pd.Series | None = None
+    triplet_sentiment_sum: pd.Series | None = None
+    triplet_sentiment_n: pd.Series | None = None
+    if triplet_rank is not None:
+        triplet_sentiment_sum, triplet_sentiment_n = _matched_article_abs_sentiment(
+            all_matches,
+            trading_index,
+            article_abs_sentiment,  # type: ignore[arg-type]
+            use_confirmed_only=use_confirmed_only,
+        )
+        triplet_sentiment = triplet_sentiment_sum.div(
+            triplet_sentiment_n.where(triplet_sentiment_n > 0)
+        ).where(triplet_sentiment_n > 0)
+
+    columns: dict[str, Any] = {
+        "triplet_count": count_series.astype(float),
+        "triplet_rate": rate_series.astype(float),
+        "triplet_rate_change": rate_series.astype(float).diff(),
+        "mean_sentiment": mean_sentiment,
+        "mean_abs_sentiment": mean_abs_sentiment,
+    }
+    if triplet_sentiment is not None:
+        columns[TRIPLET_SENTIMENT_SIGNAL] = triplet_sentiment.astype(float)
+    columns["news_volume"] = news_volume
+    # Internal denominators, used to build weighted period aggregates.
+    columns["_sentence_total"] = sentence_totals.astype(float)
+    if triplet_sentiment_sum is not None and triplet_sentiment_n is not None:
+        columns["_triplet_sentiment_sum"] = triplet_sentiment_sum.astype(float)
+        columns["_triplet_sentiment_n"] = triplet_sentiment_n.astype(float)
+
+    if calendar_freq is not None and trading_index.freq is None:
+        trading_index.freq = calendar_freq
+    frame = pd.DataFrame(columns, index=trading_index)
     frame.index.name = "date"
     return frame
 
@@ -242,13 +419,25 @@ def aggregate_signal_frame(
     - ``triplet_count`` and ``news_volume``: period sums.
     - ``triplet_rate``: matched sentences are summed and divided by the summed
       evaluated-sentence denominator, so the period rate is properly weighted.
+    - ``triplet_rate_change``: period-over-period difference of the aggregated
+      rate (``rate_t - rate_{t-1}``), not the mean of the daily differences.
     - ``mean_sentiment`` / ``mean_abs_sentiment``: article-weighted period
       means; periods without news stay NaN.
+    - ``triplet_sentiment``: article-weighted period mean over the matched
+      articles of the selected triplet; periods without a match stay NaN.
+
+    Internal denominator columns (``_sentence_total``, ``_triplet_sentiment_*``)
+    are consumed here and dropped from the output.
     """
     aggregation = validate_aggregation(aggregation)
     rule = AGGREGATIONS[aggregation]
     if rule is None:
-        return daily_frame.drop(columns=["_sentence_total"], errors="ignore").copy()
+        internal = [
+            column
+            for column in ("_sentence_total", "_triplet_sentiment_sum", "_triplet_sentiment_n")
+            if column in daily_frame.columns
+        ]
+        return daily_frame.drop(columns=internal, errors="ignore").copy()
 
     volume = daily_frame["news_volume"].astype(float)
     grouped = daily_frame.resample(rule)
@@ -267,6 +456,7 @@ def aggregate_signal_frame(
     result["triplet_rate"] = period_numerator.div(
         period_denominator.where(period_denominator > 0)
     )
+    result["triplet_rate_change"] = result["triplet_rate"].diff()
 
     total_articles = volume.resample(rule).sum()
     for column in ("mean_sentiment", "mean_abs_sentiment"):
@@ -275,15 +465,29 @@ def aggregate_signal_frame(
         )
         result[column] = weighted.div(total_articles.where(total_articles > 0))
 
-    result = result[
-        [
-            "triplet_count",
-            "triplet_rate",
-            "mean_sentiment",
-            "mean_abs_sentiment",
-            "news_volume",
-        ]
+    if {"_triplet_sentiment_sum", "_triplet_sentiment_n"}.issubset(daily_frame.columns):
+        matched_sum = (
+            daily_frame["_triplet_sentiment_sum"].astype(float).resample(rule).sum()
+        )
+        matched_n = (
+            daily_frame["_triplet_sentiment_n"].astype(float).resample(rule).sum()
+        )
+        result[TRIPLET_SENTIMENT_SIGNAL] = matched_sum.div(
+            matched_n.where(matched_n > 0)
+        ).where(matched_n > 0)
+
+    columns = [
+        "triplet_count",
+        "triplet_rate",
+        "triplet_rate_change",
+        "mean_sentiment",
+        "mean_abs_sentiment",
     ]
+    if TRIPLET_SENTIMENT_SIGNAL in result.columns:
+        columns.append(TRIPLET_SENTIMENT_SIGNAL)
+    columns.append("news_volume")
+
+    result = result[columns]
     result.index.name = "date"
     return result
 
@@ -427,8 +631,10 @@ def _load_daily_sentiment(
 def _plot_correlation_heatmap(
     summary_df: pd.DataFrame,
     output_path: Path,
+    labels: dict[str, str] | None = None,
 ) -> None:
-    signals = [s for s in SIGNAL_LABELS if s in set(summary_df["signal"])]
+    label_source = labels or SIGNAL_LABELS
+    signals = [s for s in label_source if s in set(summary_df["signal"])]
     metrics = list(dict.fromkeys(summary_df["target_metric"]))
     aggregation = (
         str(summary_df["aggregation"].iloc[0])
@@ -530,6 +736,7 @@ def _run_single_ticker_signal_correlation_comparison(
     min_obs: int | None = None,
     aggregation: str = "daily",
     cache_dir: str | Path | None = None,
+    triplet_rank: int | None = None,
 ) -> dict[str, Any]:
     """
     Compare aggregate news signals with market metrics.
@@ -538,6 +745,11 @@ def _run_single_ticker_signal_correlation_comparison(
     Daily signals are built on the trading calendar first and then aggregated,
     so weekly/monthly rates and sentiment stay weighted by their daily
     denominators/article counts.
+
+    ``triplet_rank`` (1-based) restricts the count/rate/rate-change signals to
+    that evaluated triplet and adds the mean absolute sentiment of its matched
+    articles. The news-load cost for article-level scoring is paid only in that
+    mode.
 
     For every signal × metric pair, reports the same-period Pearson/Spearman
     correlations and the strongest Pearson correlation over lags
@@ -598,13 +810,48 @@ def _run_single_ticker_signal_correlation_comparison(
     daily_market = compute_financial_metrics(raw_market).set_index("date")
     trading_days = pd.DatetimeIndex(daily_market.index).tz_localize(None).normalize()
 
+    article_abs_sentiment: pd.Series | None = None
+    if triplet_rank is not None:
+        selected_triplet = resolve_triplet(evaluated_data, triplet_rank)
+        article_indices = [
+            int(match["article_idx"])
+            for match in selected_triplet.get("matches", [])
+            if match.get("article_idx") is not None
+            and not (use_confirmed_only and not match.get("entity_match"))
+        ]
+        if article_indices:
+            from src.sentiment_analysis import compute_article_abs_sentiment
+
+            print(
+                f"Triplet #{triplet_rank}: {selected_triplet.get('triplet_str', '')!r} — "
+                f"scoring {len(set(article_indices)):,} matched articles..."
+            )
+            article_abs_sentiment = compute_article_abs_sentiment(
+                article_indices, text_source=text_source
+            )
+        else:
+            print(
+                f"Warning: triplet #{triplet_rank} has no usable matches; "
+                "its sentiment signal will be empty."
+            )
+            article_abs_sentiment = pd.Series(dtype=float)
+
     daily_signal_df = build_daily_signal_frame(
         evaluated_data,
         sentiment_df,
         trading_days,
         use_confirmed_only=use_confirmed_only,
+        triplet_rank=triplet_rank,
+        article_abs_sentiment=article_abs_sentiment,
     )
     signal_df = aggregate_signal_frame(daily_signal_df, aggregation)
+
+    if triplet_rank is not None and TRIPLET_SENTIMENT_SIGNAL in signal_df.columns:
+        covered = int(signal_df[TRIPLET_SENTIMENT_SIGNAL].notna().sum())
+        print(
+            f"Triplet #{triplet_rank}: sentiment signal available for "
+            f"{covered} of {len(signal_df)} {aggregation} periods with matches."
+        )
 
     requested_metrics = metrics or ["log_return", "abs_return", "log_volume_change"]
     market_df = aggregate_market_metrics(
@@ -623,15 +870,15 @@ def _run_single_ticker_signal_correlation_comparison(
             f"observations (>= {minimum_obs}): {requested_metrics}"
         )
 
+    label_map = signal_label_map(aggregation, triplet_rank)
     print(
-        f"Comparing {len(SIGNAL_LABELS)} news signals with "
+        f"Comparing {len(label_map)} news signals with "
         f"{len(available_metrics)} market metrics over {len(signal_df)} "
         f"{aggregation} periods..."
     )
 
     summary_rows: list[dict[str, Any]] = []
     lag_rows: list[dict[str, Any]] = []
-    label_map = signal_label_map(aggregation)
 
     for signal_name, signal_label in label_map.items():
         signal_series = signal_df[signal_name]
@@ -718,10 +965,11 @@ def _run_single_ticker_signal_correlation_comparison(
     summary_df.to_csv(summary_path, index=False)
     pd.DataFrame(lag_rows).to_csv(lag_path, index=False)
     signal_df.reset_index().to_csv(signal_path, index=False)
-    _plot_correlation_heatmap(summary_df, plot_path)
+    _plot_correlation_heatmap(summary_df, plot_path, labels=label_map)
 
+    scope = f", triplet #{triplet_rank}" if triplet_rank is not None else ""
     print("\n" + "=" * 100)
-    print(f"{aggregation.upper()} NEWS SIGNAL CORRELATIONS ({ticker})")
+    print(f"{aggregation.upper()} NEWS SIGNAL CORRELATIONS ({ticker}{scope})")
     print("=" * 100)
     display = summary_df.copy()
     display["same_day_r"] = display["same_day_r"].map(lambda v: f"{v:+.3f}")
@@ -763,6 +1011,8 @@ def _run_single_ticker_signal_correlation_comparison(
 
     return {
         "aggregation": aggregation,
+        "triplet_rank": triplet_rank,
+        "label_map": label_map,
         "summary_df": summary_df,
         "lag_df": pd.DataFrame(lag_rows),
         "signal_df": signal_df,
@@ -812,6 +1062,7 @@ def _run_multi_ticker_signal_correlation_comparison(
     force_sentiment_recompute: bool = False,
     min_obs: int | None = None,
     aggregation: str = "daily",
+    triplet_rank: int | None = None,
 ) -> dict[str, Any]:
     """Run the signal comparison independently for several tickers and merge the outputs."""
     if len(tickers) < 2:
@@ -832,6 +1083,7 @@ def _run_multi_ticker_signal_correlation_comparison(
     signal_frames: list[pd.DataFrame] = []
     plot_paths: list[Path] = []
     failed: list[tuple[str, str]] = []
+    label_map: dict[str, str] | None = None
 
     try:
         for ticker in tickers:
@@ -852,6 +1104,7 @@ def _run_multi_ticker_signal_correlation_comparison(
                     min_obs=min_obs,
                     aggregation=aggregation,
                     cache_dir=shared_cache_dir,
+                    triplet_rank=triplet_rank,
                 )
             except Exception as exc:
                 failed.append((ticker, str(exc)))
@@ -876,7 +1129,8 @@ def _run_multi_ticker_signal_correlation_comparison(
                 else f"signal_correlation_heatmap_{aggregation}"
             )
             plot_path = plots_dir / f"{heatmap_stem}_{_ticker_slug(ticker)}.png"
-            _plot_correlation_heatmap(summary, plot_path)
+            label_map = result.get("label_map") or signal_label_map(aggregation, triplet_rank)
+            _plot_correlation_heatmap(summary, plot_path, labels=label_map)
             plot_paths.append(plot_path)
     finally:
         shutil.rmtree(tmp_root, ignore_errors=True)
@@ -905,8 +1159,11 @@ def _run_multi_ticker_signal_correlation_comparison(
     lag_df.to_csv(lag_path, index=False)
     signal_df.to_csv(signal_path, index=False)
 
+    scope = f" — TRIPLET #{triplet_rank}" if triplet_rank is not None else ""
     print("\n" + "=" * 110)
-    print(f"{aggregation.upper()} NEWS SIGNAL CORRELATIONS — {len(tickers)} TICKERS")
+    print(
+        f"{aggregation.upper()} NEWS SIGNAL CORRELATIONS — {len(tickers)} TICKERS{scope}"
+    )
     print("=" * 110)
     display = summary_df[
         [
@@ -935,7 +1192,12 @@ def _run_multi_ticker_signal_correlation_comparison(
     )
     print(display.to_string(index=False))
     print("=" * 110)
-    print("FDR flags are computed per ticker (15 signal × metric tests each).")
+    n_signals = len(label_map) if label_map else len(SIGNAL_LABELS)
+    n_metrics = summary_df["target_metric"].nunique()
+    print(
+        f"FDR flags are computed per ticker over its "
+        f"{n_signals} × {n_metrics} signal × metric tests."
+    )
     print(
         "Positive peak lag = news leads the market; negative = market leads news "
         f"(lag unit: {aggregation} period)."
@@ -951,6 +1213,8 @@ def _run_multi_ticker_signal_correlation_comparison(
     return {
         "aggregation": aggregation,
         "tickers": tickers,
+        "triplet_rank": triplet_rank,
+        "label_map": label_map,
         "summary_df": summary_df,
         "lag_df": lag_df,
         "signal_df": signal_df,
@@ -979,6 +1243,7 @@ def run_signal_correlation_comparison(
     force_sentiment_recompute: bool = False,
     min_obs: int | None = None,
     aggregation: str = "daily",
+    triplet_rank: int | None = None,
 ) -> dict[str, Any]:
     """
     Compare aggregate news signals with market metrics for one or more tickers.
@@ -987,12 +1252,16 @@ def run_signal_correlation_comparison(
     sequence. With one ticker the historical single-ticker outputs are written
     unchanged. With multiple tickers every output gains a ``ticker`` column and
     one heatmap per ticker is written; FDR correction is applied within each
-    ticker's 15 signal × metric tests.
+    ticker's available signal × metric tests.
 
     ``aggregation`` is one of ``daily`` (default), ``weekly``, or ``monthly``.
     Daily signals are built on the trading calendar first and then aggregated,
     so weekly/monthly rates and sentiment stay weighted by their daily
     denominators/article counts.
+
+    ``triplet_rank`` (1-based) restricts the count/rate/rate-change signals to
+    one evaluated triplet and adds the mean absolute sentiment of the articles
+    containing it (``triplet_sentiment``).
     """
     tickers = _normalize_tickers(ticker)
     if len(tickers) == 1:
@@ -1012,6 +1281,7 @@ def run_signal_correlation_comparison(
             force_sentiment_recompute=force_sentiment_recompute,
             min_obs=min_obs,
             aggregation=aggregation,
+            triplet_rank=triplet_rank,
         )
 
     if market_files:
@@ -1035,4 +1305,5 @@ def run_signal_correlation_comparison(
         force_sentiment_recompute=force_sentiment_recompute,
         min_obs=min_obs,
         aggregation=aggregation,
+        triplet_rank=triplet_rank,
     )

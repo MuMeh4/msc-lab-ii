@@ -17,6 +17,7 @@ Provides functions to:
 - Roll forward / aggregate weekend and holiday news to market trading days.
 """
 
+from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
@@ -35,6 +36,25 @@ def _get_vader_analyzer():
         nltk.download("vader_lexicon", quiet=True)
         from nltk.sentiment.vader import SentimentIntensityAnalyzer
         return SentimentIntensityAnalyzer()
+
+
+_NEWS_DATASET_CACHE: pd.DataFrame | None = None
+
+
+def _load_news_dataset() -> pd.DataFrame:
+    """
+    Load the preprocessed Reuters frame once per process.
+
+    Article-level scoring runs several times in multi-ticker/multi-aggregation
+    jobs, and each load takes tens of seconds.
+    """
+    global _NEWS_DATASET_CACHE
+    if _NEWS_DATASET_CACHE is None:
+        from src.data import load_all_preprocessed_data
+
+        print("Loading Reuters news dataset for article-level sentiment...")
+        _NEWS_DATASET_CACHE, _ = load_all_preprocessed_data()
+    return _NEWS_DATASET_CACHE
 
 
 def compute_daily_sentiment(
@@ -71,15 +91,7 @@ def compute_daily_sentiment(
     df["cal_date"] = df["date"].dt.date
 
     # Prepare text to score
-    if text_source == "Headline+Summary" and "Headline" in df.columns and "Summary" in df.columns:
-        texts = (df["Headline"].fillna("") + ". " + df["Summary"].fillna("")).astype(str).tolist()
-    elif text_source in df.columns:
-        texts = df[text_source].fillna("").astype(str).tolist()
-    elif "Headline" in df.columns:
-        print(f"Warning: '{text_source}' not found. Falling back to 'Headline'.")
-        texts = df["Headline"].fillna("").astype(str).tolist()
-    else:
-        raise ValueError(f"No suitable text column found for sentiment (checked '{text_source}', 'Headline').")
+    texts = _select_article_texts(df, text_source)
 
     print(f"Scoring {len(texts):,} articles for sentiment...")
     compounds: list[float] = []
@@ -156,6 +168,75 @@ def compute_daily_sentiment(
     return daily_df
 
 
+def _select_article_texts(df: pd.DataFrame, text_source: str) -> list[str]:
+    """Column selection used by every VADER scoring routine."""
+    if (
+        text_source == "Headline+Summary"
+        and "Headline" in df.columns
+        and "Summary" in df.columns
+    ):
+        return (df["Headline"].fillna("") + ". " + df["Summary"].fillna("")).astype(str).tolist()
+    if text_source in df.columns:
+        return df[text_source].fillna("").astype(str).tolist()
+    if "Headline" in df.columns:
+        print(f"Warning: '{text_source}' not found. Falling back to 'Headline'.")
+        return df["Headline"].fillna("").astype(str).tolist()
+    raise ValueError(f"No suitable text column found for sentiment (checked '{text_source}', 'Headline').")
+
+
+def compute_article_abs_sentiment(
+    article_indices: Sequence[Any],
+    text_source: str = "Headline",
+    news_df: pd.DataFrame | None = None,
+    batch_size: int = 10000,
+) -> pd.Series:
+    """
+    Absolute VADER compound score for specific news articles.
+
+    Args:
+        article_indices: row labels of the news frame, i.e. the ``article_idx``
+            values stored in the evaluated triplets JSON.
+        text_source: Column used for scoring ('Headline', 'Summary', or
+            'Headline+Summary').
+        news_df: Optional preloaded news frame; loaded from disk when omitted.
+        batch_size: Batch size for progress logging.
+
+    Returns:
+        pd.Series indexed by ``article_idx`` with ``|compound|`` values. Indices
+        that are not present in the news frame are omitted.
+    """
+    wanted = sorted({int(idx) for idx in article_indices})
+    if not wanted:
+        return pd.Series(dtype=float)
+
+    if news_df is None:
+        news_df = _load_news_dataset()
+
+    present = [idx for idx in wanted if idx in news_df.index]
+    if len(present) < len(wanted):
+        print(
+            f"Warning: {len(wanted) - len(present)} of {len(wanted)} article "
+            "indices are missing from the news dataset."
+        )
+    if not present:
+        return pd.Series(dtype=float)
+
+    rows = news_df.loc[present]
+    texts = _select_article_texts(rows, text_source)
+
+    print(f"Scoring {len(texts):,} matched articles for sentiment...")
+    sia = _get_vader_analyzer()
+    values: list[float] = []
+    for i in tqdm(range(0, len(texts), batch_size), desc="Matched-article scoring"):
+        for text in texts[i : i + batch_size]:
+            if not text.strip():
+                values.append(0.0)
+            else:
+                values.append(abs(float(sia.polarity_scores(text)["compound"])))
+
+    return pd.Series(values, index=pd.Index(present, name="article_idx"), dtype=float)
+
+
 def load_or_compute_daily_sentiment(
     news_df: pd.DataFrame | None = None,
     cache_path: str | Path = "output/daily_news_sentiment.csv",
@@ -191,6 +272,11 @@ def align_sentiment_to_trading_days(
     """
     Rolls forward weekend and holiday news sentiment to the next trading day.
 
+    News dated before the first trading day or after the last trading day is
+    dropped: it falls outside the ticker's market-data window and must not be
+    dumped onto the boundary sessions (a pre-window backlog would otherwise be
+    summed into the first trading day).
+
     For count metrics (num_very_positive, num_positive, etc.): sums counts into the next trading day.
     For mean_sentiment / mean_abs_sentiment: weighted average by total_articles across the days rolled into that session.
     For sentiment_spread / ratios: recalculated from rolled counts.
@@ -207,87 +293,92 @@ def align_sentiment_to_trading_days(
 
     t_days = pd.to_datetime(pd.Series(trading_days)).dt.normalize().dt.tz_localize(None).drop_duplicates().sort_values().values
     trading_day_set = set(pd.Timestamp(d) for d in t_days)
+    if len(t_days) == 0:
+        return pd.DataFrame(columns=sent_df.columns.drop("trading_day", errors="ignore"))
 
-    # Map each calendar date to the next available trading day
-    day_to_trading: dict[pd.Timestamp, pd.Timestamp | None] = {}
-    for d in sent_df["date"]:
-        ts = pd.Timestamp(d)
-        if ts in trading_day_set:
-            day_to_trading[ts] = ts
-        else:
-            # Find next trading day >= ts
-            future = t_days[t_days >= ts.to_datetime64()]
-            day_to_trading[ts] = pd.Timestamp(future[0]) if len(future) > 0 else None
+    # Map each calendar date to the next available trading day. Vectorized with
+    # one binary search over the sorted trading calendar instead of scanning it
+    # per date (the daily frame spans a few thousand calendar days).
+    sent_values = sent_df["date"].to_numpy(dtype="datetime64[ns]")
+    positions = np.searchsorted(t_days, sent_values, side="left")
+    # Dates outside the market-data window map to NaT: they are dropped rather
+    # than piled onto the first/last trading day.
+    in_window = (
+        (sent_values >= t_days[0])
+        & (sent_values <= t_days[-1])
+        & (positions < len(t_days))
+    )
+    mapped = np.full(sent_values.shape, np.datetime64("NaT", "ns"), dtype="datetime64[ns]")
+    mapped[in_window] = t_days[positions[in_window]]
+    sent_df["trading_day"] = pd.Series(mapped, index=sent_df.index)
+    grouped = sent_df.dropna(subset=["trading_day"]).copy()
+    has_abs = "mean_abs_sentiment" in grouped.columns
 
-    sent_df["trading_day"] = sent_df["date"].map(day_to_trading)
-    aligned_grp = sent_df.dropna(subset=["trading_day"]).groupby("trading_day")
+    # Article-weighted means: precompute weight * value and do one groupby sum
+    # instead of a per-session Python loop over a few thousand sessions.
+    weights = grouped["total_articles"].astype(float)
+    grouped["_w_mean"] = grouped["mean_sentiment"].astype(float) * weights
+    if has_abs:
+        grouped["_w_abs"] = grouped["mean_abs_sentiment"].astype(float) * weights
 
-    aligned_records = []
-    # Initialize all trading days with zeros if not in news
-    trading_days_sorted = sorted(trading_day_set)
-    grouped_days = set()
+    count_cols = [
+        "total_articles",
+        "num_very_positive",
+        "num_positive",
+        "num_neutral",
+        "num_negative",
+        "num_very_negative",
+    ]
+    sum_cols = count_cols + ["_w_mean"] + (["_w_abs"] if has_abs else [])
+    sums = grouped.groupby("trading_day")[sum_cols].sum()
 
-    for t_day, grp in aligned_grp:
-        t_ts = pd.Timestamp(t_day)
-        grouped_days.add(t_ts)
-        tot_arts = int(grp["total_articles"].sum())
-        num_vpos = int(grp["num_very_positive"].sum())
-        num_pos = int(grp["num_positive"].sum())
-        num_neu = int(grp["num_neutral"].sum())
-        num_neg = int(grp["num_negative"].sum())
-        num_vneg = int(grp["num_very_negative"].sum())
+    total = sums["total_articles"].astype(float)
+    safe = total.where(total > 0)
+    weighted_mean = (sums["_w_mean"] / safe).fillna(0.0)
+    if has_abs:
+        weighted_abs = (sums["_w_abs"] / safe).fillna(0.0)
+    else:
+        weighted_abs = pd.Series(0.0, index=sums.index)
+    pos_ratio = ((sums["num_positive"] + sums["num_very_positive"]) / safe).fillna(0.0)
+    neg_ratio = ((sums["num_negative"] + sums["num_very_negative"]) / safe).fillna(0.0)
 
-        # Weighted average mean_sentiment
-        if tot_arts > 0:
-            weighted_mean = float((grp["mean_sentiment"] * grp["total_articles"]).sum() / tot_arts)
-            if "mean_abs_sentiment" in grp.columns:
-                weighted_abs = float(
-                    (grp["mean_abs_sentiment"] * grp["total_articles"]).sum() / tot_arts
-                )
-            else:
-                weighted_abs = 0.0
-            pos_ratio = (num_pos + num_vpos) / tot_arts
-            neg_ratio = (num_neg + num_vneg) / tot_arts
-            sentiment_spread = pos_ratio - neg_ratio
-        else:
-            weighted_mean = 0.0
-            weighted_abs = 0.0
-            pos_ratio = 0.0
-            neg_ratio = 0.0
-            sentiment_spread = 0.0
+    out = pd.DataFrame(index=sums.index)
 
-        aligned_records.append({
-            "date": t_ts,
-            "total_articles": tot_arts,
-            "mean_sentiment": round(weighted_mean, 5),
-            "mean_abs_sentiment": round(weighted_abs, 5),
-            "num_very_positive": num_vpos,
-            "num_positive": num_pos,
-            "num_neutral": num_neu,
-            "num_negative": num_neg,
-            "num_very_negative": num_vneg,
-            "pos_ratio": round(pos_ratio, 5),
-            "neg_ratio": round(neg_ratio, 5),
-            "sentiment_spread": round(sentiment_spread, 5),
-        })
+    def _round5(series: pd.Series) -> pd.Series:
+        # Python's round() to match the previous per-session implementation
+        # exactly: numpy's vectorized rounding can differ by 1 ULP on ties.
+        return series.map(lambda v: round(float(v), 5))
 
-    # Fill any trading days with 0 news
-    for t_ts in trading_days_sorted:
-        if t_ts not in grouped_days:
-            aligned_records.append({
-                "date": t_ts,
-                "total_articles": 0,
-                "mean_sentiment": 0.0,
-                "mean_abs_sentiment": 0.0,
-                "num_very_positive": 0,
-                "num_positive": 0,
-                "num_neutral": 0,
-                "num_negative": 0,
-                "num_very_negative": 0,
-                "pos_ratio": 0.0,
-                "neg_ratio": 0.0,
-                "sentiment_spread": 0.0,
-            })
+    out["total_articles"] = sums["total_articles"].astype(int)
+    out["mean_sentiment"] = _round5(weighted_mean)
+    out["mean_abs_sentiment"] = _round5(weighted_abs)
+    for col in count_cols[1:]:
+        out[col] = sums[col].astype(int)
+    out["pos_ratio"] = _round5(pos_ratio)
+    out["neg_ratio"] = _round5(neg_ratio)
+    # Spread uses the unrounded ratios, matching the per-session implementation.
+    out["sentiment_spread"] = _round5(pos_ratio - neg_ratio)
 
-    result_df = pd.DataFrame(aligned_records).sort_values("date").reset_index(drop=True)
-    return result_df
+    # Every trading day appears in the output; sessions without news get zeros.
+    full_index = pd.DatetimeIndex(sorted(trading_day_set), name="date")
+    out = out.reindex(full_index)
+    out[count_cols] = out[count_cols].fillna(0).astype(int)
+    for col in ["mean_sentiment", "mean_abs_sentiment", "pos_ratio", "neg_ratio", "sentiment_spread"]:
+        out[col] = out[col].fillna(0.0)
+
+    column_order = [
+        "date",
+        "total_articles",
+        "mean_sentiment",
+        "mean_abs_sentiment",
+        "num_very_positive",
+        "num_positive",
+        "num_neutral",
+        "num_negative",
+        "num_very_negative",
+        "pos_ratio",
+        "neg_ratio",
+        "sentiment_spread",
+    ]
+    result_df = out.reset_index()
+    return result_df[column_order]

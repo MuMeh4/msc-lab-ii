@@ -98,6 +98,13 @@ Elliott Ash\bibAnd 0Germain Gauthier\bibAnd 2Philine Widmer:
 \bibNewBlock Relatio: Text semantics capture political and economic narratives.
 \bibNewBlock {\em Political Analysis}, 32. \'evf. (2024) 1. sz., 115--132.~p.
 
+\bibitem{benjamini1995fdr}
+Yoav Benjamini\bibAnd 1Yosef Hochberg:
+\bibNewBlock Controlling the false discovery rate: A practical and powerful
+  approach to multiple testing.
+\bibNewBlock {\em Journal of the Royal Statistical Society: Series B
+  (Methodological)}, 57. \'evf. (1995) 1. sz., 289--300.~p.
+
 \bibitem{Campello2013}
 Ricardo Campello\bibAnd 0Davoud Moulavi\bibAnd 2Joerg Sander:
 \bibNewBlock Density-based clustering based on hierarchical density estimates.
@@ -142,6 +149,14 @@ Maarten Grootendorst:
   procedure, 2022.
 \bibNewBlock
 \bibUrll{URL} >https://arxiv.org/abs/2203.05794>.
+
+\bibitem{hutto2014vader}
+Clayton~J. Hutto\bibAnd 1Eric Gilbert:
+\bibNewBlock {VADER}: A parsimonious rule-based model for sentiment analysis of
+  social media text.
+\bibNewBlock In {\em Proceedings of the Eighth International {AAAI} Conference
+  on Weblogs and Social Media ({ICWSM})} (kon\-fe\-ren\-cia\-anyag).
+\bibNewBlock 2014, 216--225.~p.
 
 \bibitem{Kermack1927}
 William~Ogilvy Kermack\bibAnd 1A.~G. McKendrick:

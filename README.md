@@ -200,6 +200,11 @@ Market data can come from:
 Supported metrics: `log_return`, `abs_return`, `sq_return`,
 `garman_klass_vol` (needs OHLC), `log_volume_change`.
 
+Triplet series in the CCF and VAR stages use the **sentence match rate**
+(`matches_above_threshold` / evaluated sentences per day) when the evaluated
+JSON contains `daily_sentence_totals`; older files fall back to matched-article
+counts. The summary records which series was used in `triplet_series_metric`.
+
 Interpretation of `peak_lag`:
 
 - `> 0` — news leads the market by that many days/periods (potential signal),
@@ -231,15 +236,18 @@ comparison: sentiment only, triplets only, and both.
 
 ```bash
 python src/main.py compare
-python src/main.py compare --aggregation weekly --confirmed-only
+python src/main.py compare --ticker "SPY,^VIX,^TNX,XLF,KRE"
+python src/main.py compare --ticker "SPY,^VIX" --aggregation weekly --confirmed-only
+python src/main.py compare --triplet 1 --ticker SPY
 ```
 
-Correlates five aggregate signals against market metrics:
+Correlates six aggregate signals against market metrics:
 
 | Signal | Definition |
 | --- | --- |
 | `triplet_count` | Matched articles per period |
 | `triplet_rate` | Matched sentences / evaluated sentences per period |
+| `triplet_rate_change` | Period-over-period difference of `triplet_rate` (`rate_t − rate_{t−1}`) |
 | `mean_sentiment` | Article-weighted mean compound score |
 | `mean_abs_sentiment` | Article-weighted mean absolute compound score |
 | `news_volume` | Articles published per period |
@@ -247,7 +255,37 @@ Correlates five aggregate signals against market metrics:
 `--aggregation {daily,weekly,monthly}` resamples both news signals and market
 metrics before correlating. Non-daily runs write suffixed files such as
 `signal_correlation_summary_weekly.csv` and
-`plots/signal_correlation_heatmap_weekly.png`.
+`plots/signal_correlation_heatmap_weekly.png`. The rate change is taken between
+the aggregated periods (weekly rate minus previous weekly rate), not as the mean
+of the daily differences.
+
+`--ticker` also accepts a comma-separated list. Multi-ticker runs add a
+`ticker` column to the summary, lag, and series CSVs and write one heatmap per
+ticker, e.g. `plots/signal_correlation_heatmap_weekly_SPY.png`. FDR flags are
+computed within each ticker's available signal × metric tests.
+`--market-files` remains single-ticker only.
+
+**Per-triplet comparison (`--triplet RANK`)**
+
+```bash
+# Triplet #1 (1-based position in output/evaluated_triplets.json)
+python src/main.py compare --triplet 1 --ticker SPY,^VIX
+```
+
+`--triplet` takes the 1-based rank/position of a group in
+`output/evaluated_triplets.json`. It then
+
+- restricts `triplet_count`, `triplet_rate`, and `triplet_rate_change` to that
+  triplet's matches (labels become `Triplet #N ...`), and
+- adds `triplet_sentiment`: the daily mean absolute compound score of the
+  distinct articles matched by that triplet, rolled forward to the next trading
+  session like the other news signals. Days without a match stay NaN, so the
+  correlation only sees days with coverage.
+
+`mean_sentiment`, `mean_abs_sentiment`, and `news_volume` remain aggregate and
+act as context. Article-level scores are computed with VADER for the matched
+articles only (the news dataset is loaded just for these runs), so a triplet run
+costs a one-off dataset load.
 
 ---
 

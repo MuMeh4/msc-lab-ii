@@ -65,6 +65,39 @@ SPY,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,2,179
 SPY,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,3,1797,-0.0081048311973367,0.7313436175758338
 SPY,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,4,1796,-0.0044342609061954474,0.8510407277621733
 SPY,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,5,1795,0.013725257208392353,0.561155327570064
+SPY,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,-5,1795,-0.022090008639625756,0.349603162738097
+SPY,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,-4,1796,0.01082071211131406,0.6467601210988562
+SPY,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,-3,1797,0.037166321659307125,0.11526411849483624
+SPY,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,-2,1798,-0.001429365132530381,0.9517040492104115
+SPY,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,-1,1799,-0.02334397808486165,0.3223830605975885
+SPY,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,0,1799,0.039737994414431335,0.09199513743423775
+SPY,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,1,1798,-0.02378488591733667,0.31346037505661367
+SPY,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,2,1797,-0.01953776177209146,0.40782417307293223
+SPY,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,3,1796,-0.014816952714516562,0.5303128803171617
+SPY,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,4,1795,0.03815816836554578,0.10606700563633316
+SPY,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,5,1794,-0.039987953613302936,0.09041512594429929
+SPY,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,-5,1795,-0.024138878975736088,0.3067151042971122
+SPY,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,-4,1796,0.028854328292387092,0.22162155658108884
+SPY,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,-3,1797,-0.0029685217657953707,0.8999286892977173
+SPY,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,-2,1798,-0.030778338507068598,0.1920665376266542
+SPY,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,-1,1799,-0.003610711738488391,0.8783659267146279
+SPY,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,0,1799,-0.01518745448119372,0.5197313956821444
+SPY,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,1,1798,0.037566477848276845,0.11129951355331581
+SPY,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,2,1797,-0.0523598496673915,0.02644821390415758
+SPY,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,3,1796,0.021497645528320692,0.3625458017149372
+SPY,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,4,1795,0.009337200832450099,0.6926020589887937
+SPY,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,5,1794,0.006452054332133243,0.7847815426529469
+SPY,daily,triplet_rate_change,Change in triplet occurrence rate,log_volume_change,-5,1795,0.041174809325647405,0.08115984794513485
+SPY,daily,triplet_rate_change,Change in triplet occurrence rate,log_volume_change,-4,1796,0.052861959384050416,0.025074284178264218
+SPY,daily,triplet_rate_change,Change in triplet occurrence rate,log_volume_change,-3,1797,-0.029142973235610353,0.2169036494190619
+SPY,daily,triplet_rate_change,Change in triplet occurrence rate,log_volume_change,-2,1798,-0.09099325795731403,0.0001116797105221108
+SPY,daily,triplet_rate_change,Change in triplet occurrence rate,log_volume_change,-1,1799,0.023263919038654025,0.32404581297755825
+SPY,daily,triplet_rate_change,Change in triplet occurrence rate,log_volume_change,0,1799,0.06202215359522524,0.008504611403504845
+SPY,daily,triplet_rate_change,Change in triplet occurrence rate,log_volume_change,1,1798,0.02423742808371598,0.3043396196319072
+SPY,daily,triplet_rate_change,Change in triplet occurrence rate,log_volume_change,2,1797,-0.032155376532195204,0.1730390127173987
+SPY,daily,triplet_rate_change,Change in triplet occurrence rate,log_volume_change,3,1796,-0.0035170092593227098,0.8815971338611055
+SPY,daily,triplet_rate_change,Change in triplet occurrence rate,log_volume_change,4,1795,-0.016902560744692503,0.4741948259860923
+SPY,daily,triplet_rate_change,Change in triplet occurrence rate,log_volume_change,5,1794,-0.013809819214291872,0.5588544532451574
 SPY,daily,mean_sentiment,Mean sentiment,log_return,-5,1784,0.027964428733687,0.23778215724536836
 SPY,daily,mean_sentiment,Mean sentiment,log_return,-4,1784,0.05036058242537588,0.0334234024017108
 SPY,daily,mean_sentiment,Mean sentiment,log_return,-3,1784,0.005555903723213257,0.8145934222675492
@@ -208,6 +241,28 @@ SPY,daily,news_volume,Daily news volume,log_volume_change,5,1795,-0.104906340974
 ^VIX,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,3,1797,0.034954949884622506,0.13855378187808953
 ^VIX,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,4,1796,0.029604795538385457,0.2098310629576476
 ^VIX,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,5,1795,0.023576959646743775,0.31811531016118666
+^VIX,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,-5,1795,-0.0039511341195623976,0.8671470011102089
+^VIX,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,-4,1796,0.005754300298866663,0.807466959930213
+^VIX,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,-3,1797,-0.043043039710970454,0.06811959347081849
+^VIX,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,-2,1798,-0.013563118285547614,0.5654664218131483
+^VIX,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,-1,1799,0.06156600021999302,0.00900244033510773
+^VIX,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,0,1799,-0.05533593404699243,0.018914092206918837
+^VIX,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,1,1798,0.005336465154555733,0.8211038351095769
+^VIX,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,2,1797,0.009736281231463636,0.6800069525762323
+^VIX,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,3,1796,0.03242104021054643,0.16963315848057306
+^VIX,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,4,1795,-0.02084244597237447,0.37749468648831125
+^VIX,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,5,1794,0.0076318067392054986,0.7466729471477381
+^VIX,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,-5,1795,-0.020882160135576193,0.3765862169064051
+^VIX,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,-4,1796,0.021104596366179,0.3713895144683234
+^VIX,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,-3,1797,-0.022869754466674972,0.3325827423944474
+^VIX,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,-2,1798,-0.016457571714307145,0.4855465354233923
+^VIX,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,-1,1799,0.00559558760459572,0.8125236529333569
+^VIX,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,0,1799,0.0066932369808502395,0.7766426229363684
+^VIX,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,1,1798,0.01751714056062284,0.4578954566976713
+^VIX,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,2,1797,-0.02492778138277058,0.2909027434890061
+^VIX,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,3,1796,0.004564152117289564,0.8467305730521123
+^VIX,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,4,1795,0.005169067459275655,0.8267676262824863
+^VIX,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,5,1794,-0.0090639627006881,0.70123771717026
 ^VIX,daily,mean_sentiment,Mean sentiment,log_return,-5,1784,-0.010436368922098347,0.659568946579971
 ^VIX,daily,mean_sentiment,Mean sentiment,log_return,-4,1784,-0.01993962208562153,0.39996057027970533
 ^VIX,daily,mean_sentiment,Mean sentiment,log_return,-3,1784,0.02453906055293448,0.30025055615277646
@@ -318,6 +373,28 @@ SPY,daily,news_volume,Daily news volume,log_volume_change,5,1795,-0.104906340974
 ^TNX,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,3,1795,-0.03577612647361765,0.12972883503779578
 ^TNX,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,4,1794,-0.04082412515928301,0.08387224340222435
 ^TNX,daily,triplet_rate,Aggregate triplet occurrence rate,abs_return,5,1793,-0.048544398534288734,0.03984674966282021
+^TNX,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,-5,1793,-0.0023149430451376188,0.9219677657421815
+^TNX,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,-4,1794,-0.021252314903724194,0.3683174317781233
+^TNX,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,-3,1795,0.06999645556359661,0.0030057956687415156
+^TNX,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,-2,1796,-0.0035861054212433744,0.8792886001806423
+^TNX,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,-1,1797,-0.04268651861557857,0.0704368289149143
+^TNX,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,0,1797,0.0301789743190208,0.2009960007297059
+^TNX,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,1,1796,-0.018593527400006873,0.43098979318815306
+^TNX,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,2,1795,-0.007662260631384494,0.7456284116053771
+^TNX,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,3,1794,-0.014601244763962955,0.5365444101233156
+^TNX,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,4,1793,-0.0015781537048147193,0.9467580297717537
+^TNX,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,5,1792,0.015507106508251801,0.511805752693583
+^TNX,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,-5,1793,0.006165713417741775,0.7941693678621349
+^TNX,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,-4,1794,0.026219624869597155,0.26701381171754784
+^TNX,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,-3,1795,-0.00667727920590331,0.7774027442919212
+^TNX,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,-2,1796,-0.0026911030668218816,0.9092633914497894
+^TNX,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,-1,1797,-0.053784504119450904,0.02260503128691025
+^TNX,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,0,1797,0.005585581044945351,0.8129549699312419
+^TNX,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,1,1796,0.015933854887021946,0.49977909298788137
+^TNX,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,2,1795,0.024335203576364126,0.3027966221607161
+^TNX,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,3,1794,0.003928367516475956,0.8679419718736826
+^TNX,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,4,1793,0.006251259870192722,0.7913790428929405
+^TNX,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,5,1792,-0.019301720376560555,0.41416462021476297
 ^TNX,daily,mean_sentiment,Mean sentiment,log_return,-5,1783,0.0018314992417195614,0.9383992450735439
 ^TNX,daily,mean_sentiment,Mean sentiment,log_return,-4,1783,0.046306967213879925,0.05058115119660881
 ^TNX,daily,mean_sentiment,Mean sentiment,log_return,-3,1783,0.026340004802688433,0.26629513024275087
@@ -450,6 +527,39 @@ XLF,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,2,179
 XLF,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,3,1797,-0.006000191681173726,0.799356773163221
 XLF,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,4,1796,-0.013109666509660408,0.5787477725789596
 XLF,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,5,1795,0.0007835609641605065,0.9735355509539989
+XLF,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,-5,1795,-0.02589397271500442,0.27286834670654025
+XLF,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,-4,1796,0.03218480006736049,0.17276563212670962
+XLF,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,-3,1797,0.031317881945111696,0.18450894735127601
+XLF,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,-2,1798,0.004160920347094112,0.8600481579178861
+XLF,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,-1,1799,-0.019375670615349113,0.41146538383559134
+XLF,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,0,1799,0.03347275854797943,0.15585668618263063
+XLF,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,1,1798,-0.03258959302032573,0.1671877071308429
+XLF,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,2,1797,-0.01760008762631256,0.45589423921964034
+XLF,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,3,1796,-0.006678140175749466,0.7773143458447348
+XLF,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,4,1795,0.03546304551234666,0.13312184161725335
+XLF,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,5,1794,-0.04300430720956039,0.06859960267057216
+XLF,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,-5,1795,-0.04023717452538943,0.08833462947409762
+XLF,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,-4,1796,0.06578974462979995,0.005283836859411088
+XLF,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,-3,1797,-0.017964935946902155,0.44660703450561706
+XLF,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,-2,1798,-0.04070403564362951,0.08444080990266513
+XLF,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,-1,1799,0.01615786159564174,0.4934083326018988
+XLF,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,0,1799,-0.01638687422547935,0.48730188114005774
+XLF,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,1,1798,0.01775431862825727,0.45182912109231693
+XLF,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,2,1797,-0.0425692217748935,0.0712131886205544
+XLF,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,3,1796,0.02498729890859206,0.2898864574882328
+XLF,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,4,1795,0.018450157509333556,0.4346802190099801
+XLF,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,5,1794,0.008926516686776288,0.7055551734433935
+XLF,daily,triplet_rate_change,Change in triplet occurrence rate,log_volume_change,-5,1795,-0.022129790834342994,0.34873581388691854
+XLF,daily,triplet_rate_change,Change in triplet occurrence rate,log_volume_change,-4,1796,0.05282260952011107,0.025182839198102415
+XLF,daily,triplet_rate_change,Change in triplet occurrence rate,log_volume_change,-3,1797,-0.02195528062290024,0.3522822372733536
+XLF,daily,triplet_rate_change,Change in triplet occurrence rate,log_volume_change,-2,1798,-0.07462550758145642,0.0015425982990952443
+XLF,daily,triplet_rate_change,Change in triplet occurrence rate,log_volume_change,-1,1799,0.052532847635125314,0.02587047036387891
+XLF,daily,triplet_rate_change,Change in triplet occurrence rate,log_volume_change,0,1799,0.025510114455735904,0.2795077742971564
+XLF,daily,triplet_rate_change,Change in triplet occurrence rate,log_volume_change,1,1798,0.01577278979066056,0.503886346766141
+XLF,daily,triplet_rate_change,Change in triplet occurrence rate,log_volume_change,2,1797,-0.023898151735040177,0.31129565022343625
+XLF,daily,triplet_rate_change,Change in triplet occurrence rate,log_volume_change,3,1796,0.0059221292029308726,0.8019665746766138
+XLF,daily,triplet_rate_change,Change in triplet occurrence rate,log_volume_change,4,1795,-0.012089176991068509,0.6087564158119446
+XLF,daily,triplet_rate_change,Change in triplet occurrence rate,log_volume_change,5,1794,-0.034240810848265794,0.14714063141835385
 XLF,daily,mean_sentiment,Mean sentiment,log_return,-5,1784,0.017573730729726775,0.4582047965817512
 XLF,daily,mean_sentiment,Mean sentiment,log_return,-4,1784,0.03950423347751985,0.09530804815915864
 XLF,daily,mean_sentiment,Mean sentiment,log_return,-3,1784,-0.006329869939521629,0.7893362042472143
@@ -615,6 +725,39 @@ KRE,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,2,179
 KRE,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,3,1797,0.015689466936693,0.5062610169512061
 KRE,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,4,1796,0.005383232422083352,0.8196616961206628
 KRE,daily,triplet_rate,Aggregate triplet occurrence rate,log_volume_change,5,1795,-0.016709876429468185,0.479249026534189
+KRE,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,-5,1795,-0.019456243349890295,0.410044690421793
+KRE,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,-4,1796,0.027534762260530997,0.24348872225945342
+KRE,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,-3,1797,0.01908255194535778,0.4188373931659136
+KRE,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,-2,1798,0.0062934975392934245,0.7897161999351637
+KRE,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,-1,1799,-0.01741887788534674,0.4602971800132886
+KRE,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,0,1799,0.034671653251206816,0.1415604472239596
+KRE,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,1,1798,-0.00401334372208189,0.8649633682823279
+KRE,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,2,1797,-0.035514344698954786,0.13234540272652603
+KRE,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,3,1796,-0.008107134913605605,0.7313421965872932
+KRE,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,4,1795,0.04891430080332043,0.03824954368331033
+KRE,daily,triplet_rate_change,Change in triplet occurrence rate,log_return,5,1794,-0.06332181175506943,0.007299577213847711
+KRE,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,-5,1795,-0.024559033512068507,0.2983699083022772
+KRE,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,-4,1796,0.0498445735112792,0.03466780311010776
+KRE,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,-3,1797,-0.01351979846154774,0.5668169181199375
+KRE,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,-2,1798,-0.015254118126732575,0.5180167382184567
+KRE,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,-1,1799,-3.3688723257612255e-05,0.9988607000311175
+KRE,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,0,1799,-0.02904498490550434,0.2181974053813531
+KRE,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,1,1798,0.023972934521367797,0.30964874883524246
+KRE,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,2,1797,-0.03776399106970911,0.10952946582622186
+KRE,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,3,1796,0.021178168033064194,0.3697240375545905
+KRE,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,4,1795,0.006710038896622838,0.7763396204677794
+KRE,daily,triplet_rate_change,Change in triplet occurrence rate,abs_return,5,1794,-0.014274467488015585,0.5457016771606653
+KRE,daily,triplet_rate_change,Change in triplet occurrence rate,log_volume_change,-5,1795,0.0007014346066953336,0.9763084725307403
+KRE,daily,triplet_rate_change,Change in triplet occurrence rate,log_volume_change,-4,1796,0.03230959777757901,0.17110550905453703
+KRE,daily,triplet_rate_change,Change in triplet occurrence rate,log_volume_change,-3,1797,-0.015613577583163169,0.5083202379673203
+KRE,daily,triplet_rate_change,Change in triplet occurrence rate,log_volume_change,-2,1798,-0.014009204136492183,0.552748960387227
+KRE,daily,triplet_rate_change,Change in triplet occurrence rate,log_volume_change,-1,1799,0.006126719278563212,0.7951073119775163
+KRE,daily,triplet_rate_change,Change in triplet occurrence rate,log_volume_change,0,1799,0.014465093517817978,0.539785699923897
+KRE,daily,triplet_rate_change,Change in triplet occurrence rate,log_volume_change,1,1798,0.022560981712740322,0.33901874929550396
+KRE,daily,triplet_rate_change,Change in triplet occurrence rate,log_volume_change,2,1797,-0.0482754045285661,0.04073536688895773
+KRE,daily,triplet_rate_change,Change in triplet occurrence rate,log_volume_change,3,1796,0.009475593993910382,0.6882008060039627
+KRE,daily,triplet_rate_change,Change in triplet occurrence rate,log_volume_change,4,1795,0.019971915622042962,0.39774587587117927
+KRE,daily,triplet_rate_change,Change in triplet occurrence rate,log_volume_change,5,1794,-0.01772356299648317,0.4531170953138966
 KRE,daily,mean_sentiment,Mean sentiment,log_return,-5,1784,0.026670826785829344,0.2602003426005984
 KRE,daily,mean_sentiment,Mean sentiment,log_return,-4,1784,0.040400637991381556,0.08802310094082305
 KRE,daily,mean_sentiment,Mean sentiment,log_return,-3,1784,0.0033576199735256213,0.8873025835503104

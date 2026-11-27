@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.10.26)  24 NOV 2026 21:08
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.10.26)  27 NOV 2026 14:53
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -450,7 +450,7 @@ LaTeX Info: Redefining \mit on input line 498.
 Package babel Info: 'magyar' activates 'magyar' shorthands.
 (babel)             Reported on input line 112.
  (./onlabmacros.tex)
-<./figs/bme_logo.pdf, id=80, 705.63625pt x 188.705pt>
+<./figs/bme_logo.pdf, id=100, 705.63625pt x 188.705pt>
 File: ./figs/bme_logo.pdf Graphic file (type pdf)
 <use ./figs/bme_logo.pdf>
 Package pdftex.def Info: ./figs/bme_logo.pdf  used on input line 122.
@@ -465,7 +465,7 @@ LaTeX Font Info:    Trying to load font information for T1+pcr on input line 13
 (/usr/share/texmf-dist/tex/latex/psnfss/t1pcr.fd
 File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
 )
-Underfull \hbox (badness 10000) in paragraph at lines 151--152
+Underfull \hbox (badness 10000) in paragraph at lines 152--153
 
  []
 
@@ -477,58 +477,80 @@ File: se-pdfdoc.def 2019/11/29 v1.12 stringenc: PDFDocEncoding
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf-dist/fonts
 /enc/dvips/base/8r.enc} <./figs/bme_logo.pdf>]
 LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <8> on input line 180.
+(Font)              <8> on input line 179.
 LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <6> on input line 180.
+(Font)              <6> on input line 179.
 
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.181 
-       [1] [2] [3] [4]
-<figs/narrative_greece_bailout_combined_weekly.pdf, id=193, 687.51741pt x 254.1
+l.183 \section
+              {Az elvÃ©gzett munka Ã©s az eredmÃ©nyek ismertetÃ©se} [1]
+[2] [3] [4]
+<figs/narrative_greece_bailout_combined_weekly.pdf, id=213, 687.51741pt x 254.1
 1687pt>
 File: figs/narrative_greece_bailout_combined_weekly.pdf Graphic file (type pdf)
 
 <use figs/narrative_greece_bailout_combined_weekly.pdf>
 Package pdftex.def Info: figs/narrative_greece_bailout_combined_weekly.pdf  use
-d on input line 298.
+d on input line 297.
 (pdftex.def)             Requested size: 455.24411pt x 168.26825pt.
- [5] [6 <./figs/narrative_greece_bailout_combined_weekly.pdf>] [7] (/home/zelei
-m/Documents/9felev/onlab/out/template.bbl
-Underfull \hbox (badness 2547) in paragraph at lines 125--130
+ [5 <./figs/narrative_greece_bailout_combined_weekly.pdf>]
+Underfull \hbox (badness 10000) in paragraph at lines 318--318
+[][][]\T1/ptm/m/n/8 Forrás: $\T1/pcr/m/n/8 s r c / s i g n a l _ c o m p a r i 
+s o n . py$\T1/ptm/m/n/8 , \T1/pcr/m/n/8 aggregate_signal_frame\T1/ptm/m/n/8 ; 
+a sú-lyo-zott he-ti agg-re-gá-ci-ót a
+ []
+
+[6]
+Underfull \hbox (badness 2285) in paragraph at lines 356--356
+[][][]\T1/ptm/m/n/8 A ,,Ba-se-line $\OML/cmm/m/it/8 r$\T1/ptm/m/n/8 '' a job-bi
+k össze-sí-tett szen-ti-ment-je-lölt (több-nyi-re \T1/pcr/m/n/8 mean_abs_sentim
+ent\T1/ptm/m/n/8 , a FN-MA és az FMCC ese-té-ben
+ []
+
+[7] [8] [9] (/home/zeleim/Documents/9felev/onlab/out/template.bbl
+Underfull \hbox (badness 2547) in paragraph at lines 132--137
 []\T1/ptm/m/n/8 Matt Gard-ner[]Joel Grus[]Mark Neu-mann[]Oyvind Taf-jord[]Prade
 ep Da-si-gi[]Nelson F. Liu[]Matthew Pe-ters[]Michael Sch-
  []
 
-) [8] [9] (/home/zeleim/Documents/9felev/onlab/out/template.aux)
+) [10] [11] (/home/zeleim/Documents/9felev/onlab/out/template.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `template.out' has not changed.
-(rerunfilecheck)             Checksum: D5B785A55DFC703C44A5208E97BB1914;2837.
+(rerunfilecheck)             Checksum: 258B2165481AAF79195BBF83D0EB9681;3347.
  ) 
 Here is how much of TeX's memory you used:
- 13583 strings out of 468904
- 212517 string characters out of 5454205
- 1723524 words of memory out of 5000000
- 41939 multiletter control sequences out of 15000+600000
+ 13618 strings out of 468904
+ 213008 string characters out of 5454205
+ 1724219 words of memory out of 5000000
+ 41952 multiletter control sequences out of 15000+600000
  672106 words of font info for 83 fonts, out of 8000000 for 9000
  350 hyphenation exceptions out of 8191
- 75i,10n,79p,1816b,1065s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/t
-exmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texmf-dist/font
-s/type1/urw/courier/ucrb8a.pfb></usr/share/texmf-dist/fonts/type1/urw/courier/u
-crr8a.pfb></usr/share/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/t
-exmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texmf-dist/fonts/type1/u
-rw/times/utmr8a.pfb></usr/share/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on /home/zeleim/Documents/9felev/onlab/out/template.pdf (10 page
-s, 397459 bytes).
+ 75i,11n,79p,1920b,1065s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/
+texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texmf-dist/font
+s/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texmf-dist/fonts/type1/public/
+amsfonts/cm/cmr10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr
+6.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/shar
+e/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texmf-dist/fon
+ts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texmf-dist/fonts/type1/publi
+c/amsfonts/cm/cmsy6.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/c
+msy7.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/
+share/texmf-dist/fonts/type1/urw/courier/ucrb8a.pfb></usr/share/texmf-dist/font
+s/type1/urw/courier/ucrr8a.pfb></usr/share/texmf-dist/fonts/type1/urw/times/utm
+b8a.pfb></usr/share/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/tex
+mf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texmf-dist/fonts/type1/urw
+/times/utmri8a.pfb>
+Output written on /home/zeleim/Documents/9felev/onlab/out/template.pdf (12 page
+s, 497981 bytes).
 PDF statistics:
- 478 PDF objects out of 1000 (max. 8388607)
- 382 compressed objects within 4 object streams
- 164 named destinations out of 1000 (max. 500000)
- 163 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 586 PDF objects out of 1000 (max. 8388607)
+ 469 compressed objects within 5 object streams
+ 186 named destinations out of 1000 (max. 500000)
+ 203 words of extra memory for PDF output out of 10000 (max. 10000000)
 

@@ -332,6 +332,35 @@ def compute_financial_metrics(df: pd.DataFrame) -> pd.DataFrame:
 # Step 1b: Timestamp Alignment & Non-Trading Day Rollover
 # -----------------------------------------------------------------------------
 
+_NEWS_DAY_CACHE: dict[str, pd.Timestamp | None] = {}
+
+
+def parse_news_day(value: Any) -> pd.Timestamp | None:
+    """
+    Parse a news date (a match ``date`` or a sentence-total key) into a
+    normalized, tz-naive ``Timestamp``.
+
+    Parsing a scalar with pandas format-guessing costs ~1 ms, and the same few
+    thousand calendar dates recur across matches and across signal-frame builds,
+    so results are memoized per process. Returns ``None`` for unparseable input.
+    """
+    if value is None:
+        return None
+    key = value if isinstance(value, str) else str(value)
+    if key in _NEWS_DAY_CACHE:
+        return _NEWS_DAY_CACHE[key]
+    parsed: pd.Timestamp | None
+    try:
+        ts = pd.to_datetime(key, utc=True)
+    except (TypeError, ValueError):
+        parsed = None
+    else:
+        parsed = None if pd.isna(ts) else pd.Timestamp(ts).tz_localize(None).normalize()
+    if len(_NEWS_DAY_CACHE) < 100_000:
+        _NEWS_DAY_CACHE[key] = parsed
+    return parsed
+
+
 def align_triplet_counts_to_trading_days(
     matches: list[dict[str, Any]],
     trading_days: pd.Series | np.ndarray | list[pd.Timestamp],
@@ -380,16 +409,10 @@ def align_triplet_counts_to_trading_days(
     first_trading_day = trading_days_sorted[0]
     last_trading_day = trading_days_sorted[-1]
 
-    def _parse_news_day(value: Any) -> pd.Timestamp | None:
-        if value is None:
-            return None
-        try:
-            parsed = pd.to_datetime(str(value), utc=True)
-        except (TypeError, ValueError):
-            return None
-        if pd.isna(parsed):
-            return None
-        return pd.Timestamp(parsed).tz_localize(None).normalize()
+    # Shared, memoized parser (see ``parse_news_day``): the same calendar dates
+    # recur across matches and builds, so parsing them once per process instead
+    # of once per match keeps repeated signal-frame builds cheap.
+    _parse_news_day = parse_news_day
 
     def _target_trading_day(news_dt: pd.Timestamp) -> pd.Timestamp | None:
         # If news date is after the last trading day, we cannot roll to future market session
@@ -410,6 +433,7 @@ def align_triplet_counts_to_trading_days(
 
     if daily_sentence_totals:
         totals_by_day: dict[str, float] = {}
+        parsed_totals: dict[pd.Timestamp, float] = {}
         for date_val, total in daily_sentence_totals.items():
             if total is None:
                 continue
@@ -422,18 +446,27 @@ def align_triplet_counts_to_trading_days(
             news_dt = _parse_news_day(date_val)
             if news_dt is not None:
                 totals_by_day[news_dt.strftime("%Y-%m-%d")] = total_value
+                parsed_totals[news_dt] = total_value
 
         if totals_by_day:
             index = pd.DatetimeIndex(trading_days_sorted, name="date")
             numerator = pd.Series(0.0, index=index)
             denominator = pd.Series(0.0, index=index)
 
-            for day_key, total_value in totals_by_day.items():
-                target = _target_trading_day(pd.to_datetime(day_key))
+            # Accumulate per target day in dicts, then apply once: label-based
+            # ``.loc`` updates cost ~100 µs each and there are thousands of keys.
+            denom_by_day: dict[pd.Timestamp, float] = {}
+            for news_dt, total_value in parsed_totals.items():
+                target = _target_trading_day(news_dt)
                 if target is not None:
-                    denominator.loc[target] += total_value
+                    denom_by_day[target] = denom_by_day.get(target, 0.0) + total_value
+            if denom_by_day:
+                denominator = denominator.add(
+                    pd.Series(denom_by_day, dtype=float), fill_value=0.0
+                )
 
             missing_total_dates = 0
+            numer_by_day: dict[pd.Timestamp, float] = {}
             for m in matches:
                 if use_confirmed_only and not m.get("entity_match", True):
                     continue
@@ -451,7 +484,12 @@ def align_triplet_counts_to_trading_days(
                     amount = float(m.get("matches_above_threshold", 1))
                 except (TypeError, ValueError):
                     amount = 1.0
-                numerator.loc[target] += amount
+                numer_by_day[target] = numer_by_day.get(target, 0.0) + amount
+
+            if numer_by_day:
+                numerator = numerator.add(
+                    pd.Series(numer_by_day, dtype=float), fill_value=0.0
+                )
 
             if missing_total_dates:
                 print(
