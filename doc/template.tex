@@ -135,15 +135,24 @@
   \feladatcim{Narratívák kinyerése gazdasági szövegekből természetes nyelvfeldolgozási módszerekkel}
 
 
-  %\feladatmaga argumentuma a feladat 1-2 bekezdésnyi ismertetése
-  \feladatmaga{
-    Az önálló laboratóriumi munka célja, hogy gazdasági szövegekből automatikusan
-    kinyerje a narratívákat, és megvizsgálja azok időbeli megjelenését. A munka
-    három szakaszból áll: először kis mintán nagy nyelvi modellel nyerek ki
-    ágens--ige--beteg hármasokat, majd beágyazásokon alapuló klaszterezéssel és
-    előfordulás-detektálással azonosítom a narratívákat a teljes hírkorpuszban,
-    végül a narratívák előfordulását piaci árfolyamadatokkal vetem össze.
-  }
+ %\feladatmaga argumentuma a feladat 1-2 bekezdésnyi ismertetése
+ \feladatmaga{
+  Az önálló laboratóriumi munka célja, hogy gazdasági hírekből automatikusan
+  kinyerje a bennük megjelenő narratívákat, és megvizsgálja azok időbeli
+  alakulását. Az elemzéshez a nyilvánosan elérhető gazdasági híreket tartalmazó
+  adathalmazt használtam, amely 2006 és 2013 közötti időszakból tartalmaz cikkeket.
+
+  A munka három szakaszból áll. Először kis mintán nagy nyelvi modellel nyerek
+  ki alany--ige--tárgy hármasokat, és az így kapott kimenetet egy nyelvi
+  szerepek címkézésén alapuló, szabálykövető megoldással hasonlítom össze.
+  Ezután beágyazásokon alapuló klaszterezéssel alakítom ki a narratívákat, és
+  szemantikai hasonlóság alapján azonosítom az előfordulásaikat a teljes
+  hírkorpuszban. Végül a narratívák heti gyakoriságát piaci árfolyamadatokkal
+  vetem össze, viszonyítási alapként az összesített szentimentet használva.
+  A dolgozat azt vizsgálja, hogy a narratíva-alapú jel mérhető-e, és képes-e
+  olyan információt hordozni, amelyet a hagyományos szentimentmutatók nem
+  ragadnak meg.
+ }
 
 
   %\tanevfelev argumentumok:
@@ -179,9 +188,9 @@ Az önálló laboratóriumi munkám célja, hogy gazdasági szövegekből automa
 A narratívák azonosításához a szövegek statisztikai feldolgozásának klasszikus eszközei önmagukban nem elegendőek.
 A topikmodellezés (például a látens Dirichlet-allokáció) és a bag-of-words reprezentáció a dokumentumot szógyakorisági vektorként ábrázolja, így elveszik a szavak sorrendje és a mondat szerkezete.
 Egy ilyen modell nem tudja megkülönböztetni egymástól azt a két állítást, hogy ,,a bankok hiteleznek a vállalatoknak'', illetve hogy ,,a vállalatok hiteleznek a bankoknak'', miközben a gazdasági tartalom szempontjából éppen az irány a lényeg.
-A nyelvi szerepek címkézése (semantic role labeling, SRL) ezt a hiányt pótolja: a mondatot cselekvésre, cselekvőre és elszenvedőre bontja, azaz megválaszolja a ,,ki mit tesz kivel'' kérdést.
-Az így kapott (ágens, ige, beteg) hármas (\emph{Agent-Verb-Patient, AVP}) alkalmasabb a narratívák reprezentálására, mert megőrzi a reláció irányát, és robusztus a szórend megváltoztatására, például a szenvedő szerkezetre is.
-Ash, Gauthier és Widmer ezt a gondolatmenetet valósították meg a Relatio eszközzel, amely az SRL-lel kinyert hármasokat utólag névvel ellátott entitásokká és klaszterekké alakítja~\cite{ash2024relatio}.
+A nyelvi szerepek címkézése (semantic role labeling, SRL) ezt a hiányt pótolja: a mondatot igére, alanyra és tárgyra bontja, azaz megválaszolja a ,,ki mit tesz kivel'' kérdést.
+Az így kapott (alany, ige, tárgy) hármas (\emph{Agent-Verb-Patient, AVP}) alkalmasabb a narratívák reprezentálására, mert megőrzi a reláció irányát, és robusztus a szórend megváltoztatására, például a szenvedő szerkezetre is.
+Ash, Gauthier és Widmer ezt a gondolatmenetet valósították meg a Relatio eszközzel, amely az SRL-lel kinyert hármasokat utólag névvel ellátott entitásokká és klaszterekké alakítja~\cite{ash2024relatio}. A módszert az amerikai kongresszusi jegyzőkönyv 1994 és 2015 közötti beszédein alkalmazták: a hármasokból entitás- és narratívaklasztereket képeztek, és a politikai diskurzus dinamikáját, szentimentjét és polarizáltságát vizsgálták. A jelen munka ehhez képest pénzügyi hírkorpuszon dolgozik, a kinyerést nagy nyelvi modellel végzi, és a narratívákat piaci változókkal veti össze.
 A mögöttes SRL-modellt az AllenNLP keretrendszer biztosítja~\cite{gardner2018allennlp}.
 
 A nagy nyelvi modellek (LLM) megjelenése újabb lehetőséget kínál.
@@ -194,11 +203,11 @@ A félévi munka egyik központi kérdése éppen az, hogy ez a többletköltsé
 \label{sec:munka-allap-kesz}
 
 Az előző félévben a 2007--2009-es válság híreit vizsgáltam, mert ebben az időszakban a hírek még többnyire a hagyományos csatornákon terjedtek, így kevesebb közösségi médiás zajjal kellett számolni.
-Az adatokat a Financial-News-Multisource gyűjteményből~\cite{Ferrell2025} vettem, és a Bloomberg, illetve Reuters címeket használtam: a mintegy 8 millió cikkből a válság időszakára szűrve 2 millió maradt.
+Az adatokat a Financial-News-Multisource gyűjteményből~\cite{Ferrell2025} vettem, és a Bloomberg, illetve Reuters cikkek címét használtam: a mintegy 8 millió cikkből a válság időszakára szűrve 2 millió maradt.
 A rendelkezésre álló számítási kapacitás miatt a címekből húszezer cikkes mintát vettem.
-Ezen BERTopic modellt~\cite{Grootendorst2022} futtattam, és két beágyazó modellt -- \texttt{all-MiniLM-L6-v2}~\cite{all-MiniLM-L6-v2} és \texttt{ProsusAI/finbert}~\cite{ProsusAI-finbert} -- hasonlítottam össze UMAP dimenziócsökkentés~\cite{McInnes2018} és HDBSCAN klaszterezés~\cite{Campello2013} mellett.\footnote{Forrás: \path{doc/old_template.tex.ignore}, az előző félévi jegyzőkönyv 2.1--2.2. szakasza.}
+Ezen BERTopic modellt~\cite{Grootendorst2022} futtattam, és két beágyazó modellt -- \texttt{all-MiniLM-L6-v2}~\cite{all-MiniLM-L6-v2} és \texttt{ProsusAI/finbert}~\cite{ProsusAI-finbert} -- hasonlítottam össze UMAP dimenziócsökkentés~\cite{McInnes2018} és HDBSCAN klaszterezés~\cite{Campello2013} mellett.
 
-A kapott témák koherensek voltak, de narratívaként nem bizonyultak használhatónak, a klaszterek elsősorban hasonló jelentésű szavakat csoportosítottak, nem azt írták le, hogy ki mit tesz kivel.
+A kapott témák koherensek voltak, és jól jelezték, mely témák kerültek előtérbe, narratívaként azonban korlátozottan használhatók: a klaszterek elsősorban hasonló jelentésű szavakat csoportosítottak, a szövegkörnyezetről, kontextusról nem adtak információt.
 Egy gyógyszeripari klaszter kulcsszavai például a \texttt{'fda'}, \texttt{'phase'} és \texttt{'clinical trial'} szavak köré szerveződtek, egy másik klaszterben pedig egyszerre jelent meg a \texttt{'buy'} és a \texttt{'sell'} szó.
 Végül a témákat manuálisan végignézve kiválasztottam néhány gazdaságilag releváns témát, és a címbeli előfordulásaikat napi szinten összevetettem az S\&P 500 indexet követő SPY ETF árával és forgalmával statikus, valamint $-5$ és $+5$ nap közötti késleltetett Pearson-korrelációkkal, továbbá Prophet-regresszióval~\cite{Taylor2018}.
 Az eredmények feltáró jellegűek voltak, és arra utaltak, hogy a narratívák hatása nemlineáris, rövid távú mechanizmusokon keresztül érvényesülhet.
@@ -219,70 +228,78 @@ A fejezet először az adatokat és az előfeldolgozást mutatja be, majd a két
 \subsubsection{Adatok és előfeldolgozás}
 
 Az elemzéshez egy nagy, nyilvánosan elérhető pénzügyi hírekből álló adatbázist választottam, amelynek előnye, hogy több éven át, viszonylag egységes formában tartalmazza a gazdasági híreket.
-A Reuters Financial News gyűjtemény mintegy 105 ezer cikket tartalmaz a 2006 októbere és 2013 novembere közötti időszakból.\footnote{Forrás: \path{src/data.py} (adatbetöltők) és \path{src/dataset_preprocess.py} (előfeldolgozás).} A Reuters adathalmaz négy szöveges mezőt kínál (\texttt{Headline}, \texttt{Summary}, \texttt{Article}, \texttt{Journalists}); a kísérletekben az \texttt{Article} mezőre építettem.
+A Reuters Financial News gyűjtemény~\cite{reuters_financial_news_2006_2013,BloombergReutersDataset2015} mintegy 105 ezer cikket tartalmaz a 2006 októbere és 2013 novembere közötti időszakból. A Reuters adathalmaz négy szöveges mezőt kínál (\texttt{Headline}, \texttt{Summary}, \texttt{Article}, \texttt{Journalists}); a kísérletekben az \texttt{Article} mezőre építettem.
 A korábbi félévhez képest előny, hogy a Reuters adathalmazban a cikkek teljes szövege elérhető, így a kinyeréshez nem csak a címekre, hanem a teljes cikktörzsre is lehet támaszkodni.
 
-A kinyerést költségtakarékosságból mintán végeztem. A bemutatott eredmények egy 1\,000 cikkes futásból származnak, amelyet rögzített random seeddel mintáztam, így a kísérlet megismételhető.\footnote{Forrás: \path{src/main.py} (\texttt{-{}-num-extract}, \texttt{-{}-seed}); a minta: \path{output/news_triplets_deepseek_1000.json}.}
+A kinyerést költségtakarékosságból mintán végeztem. A bemutatott eredmények egy 1\,000 cikkes futásból származnak, amelyet rögzített random seeddel mintáztam, így a kísérlet megismételhető. A továbbiakban \emph{kis mintának} ezt az 1\,000 cikket, \emph{nagy korpusznak} pedig a teljes gyűjteményt nevezem; utóbbiból a kiértékelést a cikkek felén, mintegy 50 ezer cikken végeztem el.
 
 \subsubsection{Relatio-alapú kiinduló módszer}
 
 Elsőként egy olyan megoldást próbáltam ki, amely a mondatok nyelvtani szerkezetéből, nyelvi szerepek címkézésével (SRL) nyeri ki a cselekvéseket és szereplőiket.
 Ennek előnye, hogy tanítóadat nélkül, determinisztikusan működik, hátránya viszont, hogy a szöveg felszíni szerkezetéhez kötődik.
-TODO: nyelvi korlát
-A Relatio csomag az SRL-t az AllenNLP nyílt információs kinyerő modelljével végzi.
-A szöveget először spaCy \texttt{en\_core\_web\_sm} modellel dolgoztam fel: kisbetűsítés, lemmatizálás, írásjelek és számjegyek eltávolítása.\footnote{Forrás: \texttt{relatio.ipynb} 8. cella.}
-Ezután az \texttt{ARG0} (ágens), \texttt{B-V} (ige), \texttt{ARG1}/\texttt{ARG2} (beteg, illetve kiegészítés), valamint a modalitást és tagadást jelölő szerepek kinyerése következett, majd ezek rendezése, csoportosítása hármasokká.\footnote{Forrás: \path{src/relatio_news_compare.py}, \texttt{USED\_ROLES}.}
+A Relatio csomag az SRL-t az AllenNLP nyílt információs kinyerő modelljével végzi~\cite{ash2024relatio,gardner2018allennlp}.
+A szöveget először a spaCy csomag \texttt{en\_core\_web\_sm} modelljével dolgoztam fel~\cite{honnibal2020spacy}: kisbetűsítés, lemmatizálás, írásjelek és számjegyek eltávolítása.
+Ezután az \texttt{ARG0} (alany), \texttt{B-V} (ige), \texttt{ARG1}/\texttt{ARG2} (tárgy, illetve kiegészítés), valamint a modalitást és tagadást jelölő szerepek kinyerése következett, majd ezek rendezése, csoportosítása hármasokká.
 A Relatio emellett a hármasok klaszterezésére is kínál eszközt, de a jelen munkában csak az SRL-kinyerést használtam.
 
-A módszert ugyanazon a három cikken futtattam le, amelyeken az LLM-kimeneteket is vizsgáltam.
-A Relatio 28, míg a DeepSeek 14 hármast adott (cikkenként négy-ötöt, ez a rendszerpromptban megadott korlátnak köszönhető).
-A Relatio által kinyert hármasok csaknem felében az ágenst névmás vagy mutatószó jelölte, öt esetben az ige a ,,say/said'' pár valamelyike volt, négy esetben pedig a beteg mező több mondatnyi egybefüggő szöveget tartalmazott.\footnote{A Relatio futtatása a \path{src/relatio_news_compare.py} scripttel történt; az eredmény: \path{output/relatio_news_roles.json}. A cikkek azonosítói: 54683, 102993 és 81075 a \path{output/news_triplets_deepseek_10.json} fájlból.}
-A kimenet tipikus hibái közé tartozik, hogy a névmásokat megtartja, és a beteg mező gyakran a mondat hátralévő részét tartalmazza, emiatt a narratívák azonosítása nehezebb.
-A módszer előnye ugyanakkor, hogy olcsó, offline és determinisztikus, ezért referenciaként továbbra is hasznos.
+A módszer előnye, hogy olcsó, offline és determinisztikus, ezért referenciaként továbbra is hasznos; a kimenete azonban nyers, mert a névmásokat és a töredékes, hosszú tárgyakat gyakran megtartja.
 
 \subsubsection{LLM-alapú kinyerés}
 
-Az LLM-alapú kinyeréshez egy részletes rendszerpromptot készítettem.
-A prompt két lépésben irányítja a modellt: először minden jelölt hármast ki kell nyernie a szövegből, majd a pénzügyi hatás alapján a 2--5 legrelevánsabbat kell kiválasztania.
-A szabályok kitérnek a gazdasági relevanciára, a tömör de kontextusmegőrző megfogalmazásra, az igék egyszerű jelen idejű, aktív alakjára, a névmások teljes entitásnévre cserélésére, az összetett mondatok felbontására, valamint a beágyazott állítások önálló hármasként való kezelésére.
-A kimenetnek kötelezően érvényes JSON-nak kell lennie, előre megadott sémával.\footnote{Forrás: \path{src/triplet_extraction.py}, \texttt{NEWS\_SYSTEM\_INSTRUCTION}.}
-A hívások aszinkron módon, párhuzamosan futnak, alacsony hőmérséklettel (0,05), így a kimenet determinisztikusabbnak érződik, a modell jobban követi a promptban megadott szabályokat, és a kimenetben kevesebb a hibás JSON.
-A kísérletek során több különböző szolgáltatót és modellt kipróbáltam, a továbbikban a DeepSeek \texttt{DeepSeek-V4.1-Flash-1017} modelljét használtam.\footnote{Forrás: \path{src/main.py} 978--988. sor.}
-A félévben erre nem került sor, de a jövőben érdemes lenne a kísérleteket több, különböző méretű és architektúrájú modellel is elvégezni, valamint a rendsempromptot finomhangolni, hogy minél inkább az elvárt kimenetet kapjuk.
+Az LLM-alapú kinyeréshez egy részletes rendszerpromptot készítettem, amelyet a gazdasági narratívák azonosításával foglalkozó irodalom, elsősorban Schmidt és munkatársai tanulmánya ihletett~\cite{schmidt2025narratives}
+A prompt a szerzők által hangsúlyozott szigorú narratívadefinícióra és a strukturált kimenetre támaszkodik.
+A prompt a szöveg minden gazdaságilag releváns relációját hármasként kéri vissza, a szabályok kitérnek a tömör, de kontextusmegőrző megfogalmazásra, az igék egyszerű jelen idejű, aktív alakjára, a névmások teljes entitásnévre cserélésére, az összetett mondatok felbontására, valamint a beágyazott állítások önálló hármasként való kezelésére.
+A kimenetnek előirt JSON sémának kell lennie.
+A hívások aszinkron módon, párhuzamosan futnak, alacsony hőmérséklettel (0,05), ami stabilabbá teszi a kimenetet, javítja a promptban megadott szabályok követését, és csökkenti a hibás JSON arányát.
+A prompt~\aref{app:prompt}. függelékben olvasható.
 
-Az 1000 cikkes futás közel 4900 hármast eredményezett, cikkenként átlagosan négy-ötöt, és több mint 2500 különböző ágenst.
-A névmásszerű ágensek aránya elhanyagolható volt, ami éles ellentétben áll a Relatio kimenetével.\footnote{Saját számítások a \path{output/news_triplets_deepseek_1000.json} fájlon.}
-\Aref{tab:relatio-vs-llm}. táblázat ugyanazon három cikk feldolgozását szemlélteti.
+A kísérletek során a Mistral \texttt{ministral-8b-2512} és a Google \texttt{gemini-3.5-flash-lite} modelljét is kipróbáltam, a további munkában azonban a DeepSeek V4.1-Flash-1017~\cite{deepseekai2026deepseekv41flashpushinglimitskv} modelljét használtam.
+Ez a modell kifejezetten jól követte a promptban megadott szabályokat, a kimenete nem tartalmazott hibás JSON-t, és gyorsabban, költséghatékonyabban futott, mint a többi kipróbált modell.
+A kinyerés minőségét 100 véletlenszerűen választott cikken hasonlítottam össze a Relatio kimenetével.
+
+A 100 cikkből a Relatio 3136, a DeepSeek 2137 hármast nyert ki, cikkenként átlagosan 31,4-et, illetve 21,4-et.
+A mennyiségnél fontosabb a különbség jellege: a Relatio hármasainak 24\%-ában az alany névmás vagy mutatószó volt, 18\%-ában pedig a tárgy több mint 20 szóból állt, a tárgyak átlagos hossza 14 szó volt.
+A DeepSeek kimenetében egyetlen névmási alany sem fordult elő, a hosszú tárgyak aránya elhanyagolható volt, a tárgyak átlagos hossza pedig 5,8 szó.
+Az LLM névmásfeloldását néhány kiválasztott esetben kézzel is ellenőriztem, ezekben nem találtam hibát.
+A két módszer kimenete nem szóról szóra azonos: a hármasok között csak kevés esetben van pontos egyezés, gyakran viszont ugyanazt az eseményt írja le más részletességgel és szerkezettel.
+Egyszerűbb szerkezetű mondatoknál a kimenetük szinte megegyezik, összetettebb mondatoknál viszont a Relatio gyakran adott nehezen értelmezhető hármasokat, például ,,they -- said -- [az összetett mondat hátralévő része]'', míg ilyenekből az LLM a releváns részt ki tudta választani.
+Fontos ugyanakkor, hogy a Relatio nyers kimenete utólagos entitásfelismeréssel és -normalizálással (\emph{named entity recognition}) javítható lenne, ezért az összehasonlítás a jelenlegi, feldolgozás nélküli konfigurációt méri, nem a módszer elvi korlátját.
 
 \begin{table}[htbp]
 \centering
 \scriptsize
-\caption{A Relatio és az LLM-alapú kinyerés kimenete ugyanazon három hírcikken.}
-\label{tab:relatio-vs-llm}
+\caption{A Relatio és az LLM-alapú kinyerés kimenete három kiválasztott cikken a 100 cikkes mintából.}
+\label{tab:relatio-vs-llm-100}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.39\textwidth}>{\raggedright\arraybackslash}p{0.39\textwidth}@{}}
 \toprule
 Cikk & Relatio (SRL) & LLM (DeepSeek) \\
 \midrule
-Dell (54683.) &
-,,they -- taken -- a write-off''; ,,they -- generated -- \$1.3 billion in cash flow''; ,,this quarter they -- reported -- \$913 million'' &
-,,Dell -- report -- gross margin of 20 percent''; ,,Dell -- generate -- cash flow from operations of \$913 million''; ,,component pricing -- contribute to -- gross margins'' \\
+Insider trading (74927.) &
+,,they -- used -- court approved telephone wire taps''; ,,He -- said -- the scheme made more than \$20 million in illegal profits'' &
+,,investigators -- use -- court-approved telephone wire taps''; ,,Raj Rajaratnam -- make -- illegal profits'' \\
 \addlinespace
-Vale/Xstrata (102993.) &
-,,One trader -- said -- [a hír hátralévő része]''; ,,Vale -- said -- it was in talks with Xstrata\ldots''; ,,analysts -- said -- could top \$100 billion\ldots'' &
-,,Vale -- be in talks with -- Xstrata about a takeover''; ,,analysts -- say -- deal could top \$100 billion''; ,,Xstrata shares -- be up -- 1.5 percent at 3,848 pence'' \\
+Monte Paschi (73345.) &
+,,chief executive Fabrizio Viola, who took office about a year ago -- told -- Viola said it took a while to discover the document\ldots'' &
+,,discovery of secret document about derivative trade Alexandria -- prompt -- internal probe''; ,,Monte Paschi -- release -- information in November'' \\
 \addlinespace
-Merck (81075.) &
-,,The second-biggest U.S. drugmaker -- said -- [a hír hátralévő része]''; ,,it -- earned -- \$906 million\ldots''; ,,Merck -- earned -- 84 cents per share\ldots'' &
-,,Merck -- earn -- \$906 million in second quarter''; ,,generic competition for Singulair -- hurt -- global company revenue''; ,,stronger dollar -- lower -- value of overseas sales'' \\
+Bank of Canada (1880.) &
+,,it -- said -- were \emph{materializing, and in some respects, intensifying}'' &
+,,the central bank -- signal -- important downside risks'' \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-A táblázat jól mutatja a különbséget.
-A Relatio kimenetei között névmásos, önmagukban nehezen értelmezhető töredékek és mondathatárokat átlépő, több mondatnyi beteg mezők szerepelnek, míg az LLM konkrét entitásokat (Dell, Vale, Merck, generic competition) és konkrét gazdasági relációkat emel ki.
-A három cikk azonban túl kicsi minta ahhoz, hogy kimerítő összehasonlítást adjon, a cél inkább a kimenet jellegének illusztrálása volt.
+\Aref{tab:relatio-vs-llm-100}. táblázat három jellemző példát mutat. A Relatio megtartja a névmásokat (,,they'', ,,He'', ,,it''), és a tárgy mezőbe gyakran a mondat hátralévő részét, olykor több mondatnyi szöveget másol, ezért a hármas önmagában nehezen értelmezhető.
+Az LLM ezzel szemben feloldja a névmásokat, és a mondatot tömörebb, önállóan is érthető hármassá alakítja.
+Ez a beavatkozás azonban nem kockázatmentes, az LLM a névmást esetenként rossz entitásra cserélheti, a mondatszerkezetet átalakíthatja, és a tömörítés során olyan relációt is létrehozhat, amely a szövegben nem szerepelt (bár ilyenre a kézi ellenőrzés során nem találtam példát).
+A Relatio kimenete tehát nyersebb, de hűbb a felszíni szöveghez, az LLM kimenete pedig olvashatóbb, de ellenőrzést igényel.
 Összességében az első szakasz tapasztalata az, hogy az LLM-alapú kinyerés a további, nagy korpuszos elemzéshez közvetlenül felhasználható narratívákat ad, míg a Relatio-alapú megoldás végeredményét további feldolgozásnak kell alávetni, hogy a narratívák azonosíthatók legyenek.
-A második szakasz ezért az LLM-mel kinyert hármasokra épül: ezeket Sentence-BERT beágyazásokkal vektorizálom, klaszterezem, majd a nagy korpuszon koszinusz-hasonlósággal azonosítom az előfordulásaikat~\cite{reimers2019sbert}.\footnote{A második szakasz implementációja: \path{src/triplet_grouping.py}, \path{src/triplet_verification.py}; a teljes folyamat leírása: \texttt{README.md}.}
+
+A második szakasz ezért az LLM-mel kinyert hármasokra épül, a könnyebb feldolgozás érdekében azonban a promptot úgy módosítottam, hogy csak a 2--5 legrelevánsabb hármast adja vissza.
+A módosított prompt két lépésben irányítja a modellt: először minden jelölt hármast ki kell nyernie a szövegből, majd a pénzügyi hatás alapján a 2--5 legrelevánsabbat kell kiválasztania.
+A felső korlátot az indokolja, hogy az eredeti, korlát nélküli változat cikkenként átlagosan több mint húsz hármast ad, ami a klaszterezést és a kézi ellenőrzést megnehezítené; a korlátozás így a pénzügyileg legfontosabb relációkra összpontosít.
+A módosított prompt \aref{app:prompt-capped}. függelékben olvasható.
+Az előzetes kinyeréshez képest itt nagyobb, 1000 cikkből álló mintát használtam, amelyen a továbbiakban a 2--5 hármasos kimenetet vizsgálom.
 
 \subsection{A narratívák azonosítása a nagy korpuszban}
 \label{sec:masodik-resz}
@@ -290,16 +307,18 @@ A második szakasz ezért az LLM-mel kinyert hármasokra épül: ezeket Sentence
 A narratívák azonosítását két szakaszra bontottam.
 Az első szakaszban a kis mintán kinyert hármasokból klasztereket képeztem, és minden klaszterhez kiválasztottam egy reprezentatív hármast, a medoidot.
 A második szakaszban a medoid hármasokat használtam mintaként arra, hogy a nagy korpuszban megkeressem a velük szemantikailag rokon mondatokat, majd az előfordulásokat az idő függvényében vizsgáljam.
+Ez a felépítés az Ash féle cikkben ismertetett módszert veszi alapul~\cite{ash2024relatio}.
+A kinyerést nagy nyelvi modellekkel hajtottam végre, a narratívákat klasztereztem, majd a belőlük kapott idősorokat piaci adatokkal vetettem össze.
 
 \subsubsection{Beágyazás és hierarchikus klaszterezés}
 \label{sec:klaszterezes}
 
-A hármasok csoportosításához olyan reprezentációra volt szükség, amely a jelentést, nem pedig a szó szerinti alakot veszi figyelembe
+A hármasok csoportosításához olyan reprezentációra volt szükség, amely a jelentést, nem pedig a szó szerinti alakot veszi figyelembe.
 Erre a célra mondatbeágyazásokat használtam.
-A hármasokat először természetes nyelvű mondattá alakítottam (,,ágens ige beteg''), majd a Sentence-BERT családba tartozó \texttt{all-MiniLM-L6-v2} modellel ágyaztam be~\cite{reimers2019sbert,all-MiniLM-L6-v2}.
+A hármasokat először természetes nyelvű mondattá alakítottam (,,alany ige tárgy''), majd a Sentence-BERT családba tartozó \texttt{all-MiniLM-L6-v2} modellel ágyaztam be~\cite{reimers2019sbert,all-MiniLM-L6-v2}.
 A modell 384 dimenziós, normalizált vektorokat ad, így a vektorok közötti koszinusz-hasonlóság közvetlenül értelmezhető.
-A klaszterezéshez a scikit-learn \texttt{AgglomerativeClustering} osztályát használtam~\cite{Pedregosa2011}: a távolságmetrika koszinusz, a távolságküszöb pedig 0,35 volt, ami 0,65-es koszinusz-hasonlóságnak felel meg.\footnote{Forrás: \path{src/triplet_grouping.py}, \texttt{cluster\_agglomerative} és \texttt{group\_triplets}; a beágyazó modell: \path{src/triplet_verification.py}, \texttt{get\_embedding\_model}.}
-A küszöb értéke egy rövid kísérlet alapján lett kiválasztva, melyben próbáltam megtalálni az egyensúlyt a klaszterek koherenciája és a klaszterek mérete között.
+A klaszterezéshez a scikit-learn \texttt{AgglomerativeClustering} osztályát használtam~\cite{Pedregosa2011}: a távolságmetrika koszinusz, a távolságküszöb pedig 0,35 volt, ami 0,65-es koszinusz-hasonlóságnak felel meg.
+A küszöb értéke szubjektív módon lett kiválasztva, próbáltam megtalálni az egyensúlyt a klaszterek koherenciája és a klaszterek mérete között.
 
 A hierarchikus módszert azért választottam, mert nem kell előre rögzíteni a klaszterek számát, és a távolságküszöb közvetlenül szabályozza, milyen szemantikai távolságig tartoznak össze a hármasok.
 A csomag emellett K-Means és gráfalapú klaszterezést is kínál.
@@ -315,11 +334,11 @@ A klaszterezés eredményeként a hármasok egy része értelmes, többtagú cso
 Ez nem meglepő, az LLM-mel feldolgozott hírekben sok reláció csak egyszer fordul elő, ezért nincs párja a mintában.
 Az 1000 cikkes futás hármasain a klaszterezés mintegy 3700 klasztert eredményezett.
 Ezek több mint háromnegyede egytagú klaszter maradt, a többtagú klaszterek száma nagyjából 800 volt.
-A legnagyobb klaszter 11 tagot tartalmazott.\footnote{Saját számítások a \path{output/news_triplets_deepseek_1000.json} fájlon; a klaszterezés eredménye: \path{output/draft_clusters_deepseek_1000.json}. A futtatás a \path{src/triplet_grouping.py} \texttt{group\_triplets} függvényével, rögzített véletlen maggal történt.}
+A legnagyobb klaszter 11 tagot tartalmazott.
 
 A többelemű klaszterek viszont jól mutatják, hogy a beágyazás képes felismerni az azonos értelmű, eltérő megfogalmazású hármasokat.
 \Aref{tab:klaszter-peldak}. táblázat az öt legnagyobb klasztert mutatja a medoiddal és a klaszter koherenciájával.
-A görög mentőcsomag klaszterében például egyszerre szerepelt a ,,euro zone finance ministers agree 130 billion euro bailout for Greece'' medoid, a ,,Greece receive EUR130bn bailout monies'' és az ,,Euro zone agree second bailout of Greece'' változat.\footnote{Forrás: \path{output/draft_clusters_deepseek_1000.json}; a tagok listája a \path{output/evaluated_triplets.json} harmadik rekordjában is megtalálható.}
+A görög mentőcsomag klaszterében például egyszerre szerepelt a ,,euro zone finance ministers agree 130 billion euro bailout for Greece'' medoid, a ,,Greece receive EUR130bn bailout monies'' és az ,,Euro zone agree second bailout of Greece'' változat.
 
 \begin{table}[htbp]
 \centering
@@ -348,12 +367,13 @@ A további korlátokat, köztük a küszöbök hatását, \aref{sec:korlatok}. s
 A következő lépésben azt vizsgáltam, hogy a kiválasztott narratívák milyen gyakran fordulnak elő a nagy korpuszban, és hogyan változik a jelenlétük az időben.
 
 A klaszterekben a medoidot, vagyis a középponthoz legközelebb eső hármast tekintettem az adott narratíva kanonikus megfogalmazásának.
-A nagy korpuszon ezután minden cikket mondatokra bontottam, a mondatokat ugyanazzal az \texttt{all-MiniLM-L6-v2} modellel ágyaztam be, és koszinusz-hasonlóságot számoltam a narratíva vektorával.
-Egy cikket akkor tekintettem találatnak, ha legalább egy mondat hasonlósága elérte a 0,50-es küszöböt.\footnote{Forrás: \path{src/triplet_verification.py}, \texttt{check\_triplet\_in\_text} és \texttt{evaluate\_triplets\_on\_articles\_batch}; a küszöb alapértéke: \path{src/main.py}, \texttt{-{}-threshold}. A kötegelt kiértékelés alapértelmezésben egy mondatos egységekkel dolgozik, de a kétmondatos csúszóablak is támogatott.}
-A 0,50-es érték a klaszterezés 0,65-es hasonlósági szintjénél alacsonyabb, tehát viszonylag megengedő beállítás. Az illesztés tisztán szemantikai: a program a mondat beágyazását veti össze a narratíva vektorával, entitások nevét külön nem ellenőrzi.
+A nagy korpuszon ezután minden cikket mondatokra bontottam, a mondatokat ugyanazzal az \texttt{all-MiniLM-L6-v2} modellel ágyaztam be, és koszinusz-hasonlóságot számoltam a narratíva vektorával~\cite{reimers2019sbert}. A mondatszintű vektorok és a narratíva vektorának összevetése a szemantikus szövegkeresés bevett megoldása, amely a szó szerinti egyezés helyett a jelentést hasonlítja össze.
+Egy cikket akkor tekintettem találatnak, ha legalább egy mondat hasonlósága elérte a 0,50-es küszöböt.
+A 0,50-es érték a klaszterezés 0,65-es hasonlósági szintjénél alacsonyabb, tehát viszonylag megengedő beállítás. A küszöböt empirikusan, 0,40 és 0,60 közötti értékek kipróbálásával választottam: 0,40-nél a találatok száma érezhetően megnőtt, de a csak rokon témájú, téves találatok aránya is, 0,60 felett viszont a ritkább, eltérő megfogalmazású előfordulások estek ki. Az illesztés tisztán szemantikai: a program a mondat beágyazását veti össze a narratíva vektorával, entitások nevét külön nem ellenőrzi.
 Ez a megoldás egyszerű és gyors, de a hasonló megfogalmazású, más szereplőkről szóló mondatokat is összekapcsolhatja, ennek következményeire \aref{sec:korlatok}. szakaszban térek vissza.
 
-A kiértékelést a korpusz felén, 50 ezer cikken és csaknem egymillió mondategységen végeztem, és a legnagyobb klaszterek medoidjait vizsgáltam.\footnote{Forrás: \path{output/evaluated_triplets.json} és \path{output/evaluated_triplets_summary.csv}; a mintavétel rögzített véletlen maggal történt.}
+A kiértékelést a korpusz felén, 50 ezer cikken és csaknem egymillió mondategységen végeztem, és a legnagyobb klaszterek medoidjait vizsgáltam.
+A kiértékelés alapfeltevése, hogy egy narratíva akkor tekinthető ,,aktívnak'', ha a szövegben legalább egy mondat kellően hasonlít a medoidjához, és hogy ez a szövegszintű jelenlét a gazdasági szereplők figyelmének használható közelítése.
 A találatokat a cikk dátumához rendeltem, majd napi, heti, vagy havi szinten aggregáltam.
 A \emph{darabszám} azt jelenti, hány olyan cikk jelent meg az adott napon vagy héten, amely tartalmazott legalább egy küszöb feletti mondatot.
 Az \emph{arány} a küszöböt elérő mondatok számának és az adott időszakban kiértékelt összes mondatnak a hányadosa; a nevező tehát a teljes híráramlás, így az arány a hírek mennyiségének ingadozását próbálja kiszűrni.
@@ -361,15 +381,14 @@ Az \emph{arány} a küszöböt elérő mondatok számának és az adott időszak
 \subsection{A görög mentőcsomag narratívájának időbeli alakulása}
 \label{sec:greek-narrative}
 
-Az elkészült lánc működését egy jól ismert, gazdaságilag releváns narratíván mutatom be, a görög mentőcsomag történetén. Ezt azért választottam, mert több éven át jelen volt, és a válság különböző szakaszaiban eltérő intenzitással bukkant fel. A klaszter viszonylag koherens, nyolctagú csoport volt, medoidja pedig az ,,euro zone finance ministers agree 130 billion euro bailout for Greece'' hármas. A medoidot mintegy 1400 cikkben, a minta közel 3\%-ában találtam meg.\footnote{Forrás: \path{output/evaluated_triplets.json}, harmadik rekord; a számításokat a \path{src/narrative_timeline.py} script végzi.}
+Az elkészült lánc működését egy jól ismert, gazdaságilag releváns narratíván mutatom be, a görög mentőcsomag történetén. Ezt azért választottam, mert több éven át jelen volt, és a válság különböző szakaszaiban eltérő intenzitással bukkant fel. A klaszter viszonylag koherens, nyolctagú csoport volt, medoidja pedig az ,,euro zone finance ministers agree 130 billion euro bailout for Greece'' hármas. A medoidot mintegy 1400 cikkben, a minta közel 3\%-ában találtam meg.
 
 Az időbeli lefutást~\aref{fig:greek-narrative}. ábra mutatja heti bontásban, két panelen: a bal oldali a narratívát tartalmazó cikkek számát, a jobb oldali a küszöböt elérő mondatok arányát.
 A napi bontást azért hagytam el, mert a hétvégi és munkanapi ingadozás, valamint az egyes napok alacsony hírszáma miatt a napi görbék túlságosan zajosak lennének; a heti összesítés stabilabb képet ad, miközben a válság néhány hónapos szakaszait még kellően felbontja.
 A narratíva már 2007 augusztusában felbukkan, bár ez még nem a válság kezdete, hanem egyéb, hasonló gazdasági hírekhez kapcsolódó előfordulás.
-Az érdemi felfutása 2010 februárjától indul, ekkor kezdtek el terjedni a a görög államadósággról és a költségvetési hiányról szóló hírek, majd 2010 májusában az első görög mentőcsomag bejelentésekor éri el a csúcsot, amikor egyetlen héten 20 cikk tartalmazta a narratívát, a heti mondatarány pedig 1,5\% volt.
+Az érdemi felfutása 2010 februárjától indul, ekkor kezdtek el terjedni a görög államadósággról és a költségvetési hiányról szóló hírek, majd 2010 májusában az első görög mentőcsomag bejelentésekor éri el a csúcsot, amikor egyetlen héten 20 cikk tartalmazta a narratívát, a heti mondatarány pedig 1,5\% volt.
 Ezután több hullám követi egymást: 2010 végén, 2011 nyarán és őszén (ekkor döntöttek a Görögországnak nyújtott hitel meghosszabbításán, valamint az adósság egy részének eltörléséről), majd 2012 februárjában éri el a csúcsot, amikor egyetlen héten közel 30 cikk tartalmazta a narratívát, a heti mondatarány pedig 2,3\% volt.
-TODO 2012
-2012 júniusában még egy újabb hullám látható, 2013-ra pedig a narratíva előfordulása jelentősen visszaesik.\footnote{A csúcsértékek saját számítások a \path{output/evaluated_triplets.json} alapján; a heti bontás hétfőtől vasárnapig tartó hetekre vonatkozik.}
+2012 júniusában még egy újabb hullám látható, 2013-ra pedig a narratíva előfordulása jelentősen visszaesik.
 
 \begin{figure}[htbp]
   \centering
@@ -380,72 +399,74 @@ TODO 2012
 
 A cikkszám és a mondatarány együtt azt jelzi, hogy a narratíva jelenléte nem csupán a hírek számának növekedésével magyarázható, a csúcsokban a teljes híráramláson belül is nagyobb arányban fordult elő a görög mentőcsomag témája.
 A két görbe lefutása hasonló, de nem azonos: a cikkszám inkább a szerkesztőségi figyelmet, a mondatarány pedig a téma relatív súlyát méri.
-Az arány emellett kevésbé érzékeny arra, hogy egy adott héten összességében több vagy kevesebb hír jelent meg, ezért a két mutató együttes használata robusztusabb képet ad, mintha csak a darabszámot követnénk.
+Az arány emellett kevésbé érzékeny arra, hogy egy adott héten összességében több vagy kevesebb hír jelent meg, ezért a két mutató együttes használata robusztusabb képet ad, mintha csak a darabszámot követnénk. A darabszám ugyanis a híráramlás nagyságával együtt nő, ezért a csúcsok értelmezésekor mindig ellenőriztem, hogy a normalizált mondatarány is emelkedett-e; a bemutatott hullámok mindkét mutatóban megjelennek.
 
 A görbe alakja szemre hasonlít Shiller járványmodelljéhez és az empirikus narratíva-görbékhez~\cite{shiller2019,Kermack1927}: a kezdeti lassú szakaszt gyorsulás, majd csúcs és lecsengés követi.
 A görög narratíva azonban nem egyetlen haranggörbe, hanem egymásra rakódó hullámok sorozata.
-Ennek egyik oka magában a klaszterben is tetten érhető: a tagok között egyszerre szerepelnek a 12 milliárd eurós részlet kifizetéséről, a második mentőcsomagról folytatott tárgyalásokról és a 130 milliárd eurós megállapodásról szóló változatok, vagyis a narratíva minden újabb tárgyalási fordulóval újra aktivizálódik.\footnote{A klasztertagok listája a \path{output/evaluated_triplets.json} harmadik rekordjában található.}
-A formális SIR-illesztés nem része ennek a dolgozatnak, a piaci változókkal való összevetést a következő szakasz tárgyalja.
+Ennek egyik oka magában a klaszterben is tetten érhető: a tagok között egyszerre szerepelnek a 12 milliárd eurós részlet kifizetéséről, a második mentőcsomagról folytatott tárgyalásokról és a 130 milliárd eurós megállapodásról szóló változatok, vagyis a narratíva minden újabb tárgyalási fordulóval újra aktivizálódik.
+A járványmodell formális illesztése nem része ennek a dolgozatnak, a piaci változókkal való összevetést a következő szakasz tárgyalja.
 
 \section{A narratívák és a piaci változók összevetése}
 \label{sec:piaci-osszevetes}
 
-A harmadik szakaszban azt vizsgáltam, hogy a kiválasztott narratívák előfordulása együtt mozog-e a kapcsolódó piaci instrumentumok árfolyam-ingadozásával, és hogy ez az összefüggés felülmúlja-e az egyszerű, összesített szentimentre épülő viszonyítási alapot.
-A kérdés azért fontos, mert a narratív közgazdaságtan állítása szerint a történetek nem csupán leírják, hanem alakítják is a gazdasági döntéseket~\cite{shiller2019}, ehhez először azt kell megmutatni, hogy a narratívák mérhető nyomot hagynak a piaci adatokban.
+A harmadik szakaszban azt vizsgáltam, hogy a kiválasztott narratívák előfordulása együtt mozog-e a kapcsolódó piaci eszközök árfolyam-ingadozásával, és hogy ez az összefüggés felülmúlja-e az egyszerű, összesített szentimentre épülő viszonyítási alapot.
+A kérdés azért fontos, mert a narratív közgazdaságtan állítása szerint a történetek nem csupán leírják, hanem alakítják is a gazdasági döntéseket~\cite{shiller2019}, ehhez először azt kell megvizsgálni, hogy a narratívák mérhető nyomot hagynak a piaci adatokban.
 
 \subsection{A jelöltpárok átvizsgálása}
 \label{sec:piaci-modszer}
 
-A vizsgálatot 52 olyan piaci instrumentumra végeztem, amelyhez a 2006 és 2014 közötti időszakra napi árfolyamadatok álltak rendelkezésre; a kör részvényeket, indexeket, ETF-eket, határidős termékeket és devizapárokat is tartalmazott.\footnote{Forrás: \path{output/cache/}; a tickerek listája és a piaci adatok betöltése: \path{src/market_correlation.py}, \texttt{load\_market\_data}.} A narratívák közül a húsz legnagyobb klaszterének medoidját használtam. Minden (instrumentum, narratíva) párra napi és heti bontásban is kiszámoltam a jelölteket, majd a piaci hozamokhoz igazítottam őket.
+A vizsgálatot 52 olyan piaci eszközre végeztem, amelyhez a 2006 és 2014 közötti időszakra napi árfolyamadatok álltak rendelkezésre; a kör részvényeket, indexeket, ETF-eket, határidős termékeket és devizapárokat is tartalmazott. A narratívák közül a húsz legnagyobb klaszterének medoidját használtam. Minden (eszköz, narratíva) párra napi és heti bontásban is kiszámoltam a jelölteket, majd a piaci hozamokhoz igazítottam őket.
 
 Hét jelöltet hasonlítottam össze.
-A narratíva-specifikus jelöltek a \emph{találatszám} (triplet count, az adott periódusban illeszkedő cikkek száma), a \emph{találatarány} (triplet rate, az illeszkedő mondatok aránya a napi mondatokhoz képest) és a \emph{találatarány-változás} (triplet rate change, a rate első differenciája) voltak.
-A viszonyítási oldalon, baselineként az összes hírre számolt átlagos szentiment (mean sentiment), az abszolút átlagos szentiment (mean abs legutóbbi időszaktól számított különbség) és a hírek száma (news volume) szerepelt.
-Ezen kívül az adott narratívához tartozó cikkek szentimentjét is megvizsgáltam külön jelöltként, mert ez nem csak az előfordulás mennyiségét, hanem annak tónusát méri, viszont a gyenge eredmények miatt a továbbiakban ezt nem fogom részletezni.\footnote{Forrás: \path{src/signal_comparison.py}, \texttt{build\_daily\_signal\_frame} és \texttt{aggregate\_signal\_frame}; a jelöltek leírása: \path{scripts/combo_scan/README.md}. A szentimentelemzés VADER-alapú~\cite{hutto2014vader}; a számítás: \path{src/sentiment_analysis.py}.}
+A narratíva-specifikus jelöltek a \emph{találatszám} (triplet count, az adott periódusban illeszkedő cikkek száma), a \emph{találatarány} (triplet rate, az illeszkedő mondatok aránya a napi mondatokhoz képest) és a \emph{találatarány-változás} (triplet rate change, a találatarány egyszerű additív különbsége) voltak.
+A viszonyítási oldalon, baselineként az összes hírre számolt átlagos szentiment (mean sentiment), az abszolút átlagos szentiment (mean absolute sentiment) és a hírek száma (news volume) szerepelt. A szentimentértékeket a VADER szótár- és szabályalapú modellje állítja elő~\cite{hutto2014vader}. A VADER mellett szándékosan a legegyszerűbb, GPU nélkül, gyorsan és determinisztikusan futó megoldást választottam, amely a teljes, százezer cikkes korpuszon is kezelhető; a pénzügyi szövegekre hangolt FinBERT pontosabb lehetne, de jóval költségesebb, így a viszonyítási alap szándékosan konzervatív maradt.
+Ezen kívül az adott narratívához tartozó cikkek szentimentjét is megvizsgáltam külön jelöltként, mert ez nem csak az előfordulás mennyiségét, hanem annak tónusát méri, viszont a gyenge eredmények miatt a továbbiakban ezt nem fogom részletezni.
 
 A találatszám és a találatarány nem ugyanazt méri. A találatszám expozíciós mutató, azt mondja meg, hány cikk foglalkozott a narratívával, ezért a hírek összmennyiségével együtt nő.
 A találatarány intenzitás, az illeszkedő mondatok számát a kiértékelt mondatok számával osztja, így függetlenebb a híráramlás nagyságától, viszont csendes napokon zajosabb.
-Heti bontásban a találatszám egyszerű összeg, a találatarány pedig a heti mondatszámokkal súlyozott arány, nem a napi arányok átlaga.\footnote{Forrás: \path{src/signal_comparison.py}, \texttt{aggregate\_signal\_frame}; a súlyozott heti aggregációt a \texttt{test\_aggregate\_signal\_frame\_weighted\_weekly} teszt ellenőrzi.}
-A piaci célváltozó a heti logaritmikus hozam és annak abszolút értéke, azaz a hozam nagysága volt, ez utóbbi egyfajta volatilitási proxynak tekinthető. A korrelációkat $-5$ és $+5$ periódus közötti késleltetéssel számoltam, és a csúcskésleltetés mellett az azonos napi (lag 0) értéket is rögzítettem.\footnote{Forrás: \path{src/market_correlation.py}, \texttt{compute\_financial\_metrics}; a késleltetett korrelációk számítása: \path{src/signal_comparison.py}.}
+Heti bontásban a találatszám egyszerű összeg, a találatarány pedig a heti mondatszámokkal súlyozott arány, nem a napi arányok átlaga.
+A piaci célváltozó a heti logaritmikus hozam és annak abszolút értéke, azaz a hozam nagysága volt, ez utóbbi egyfajta volatilitási proxynak tekinthető. A korrelációkat $-5$ és $+5$ periódus közötti késleltetéssel számoltam, ahol a periódus egysége a bontásnak megfelelő: napi adatoknál nap, heti adatoknál hét. A csúcskésleltetés mellett az azonos napi (lag 0) értéket is rögzítettem.
 
-Az átvizsgálás során az egyes klaszterekhez választottam néhány releváns piaci instrumentumot -- például egy adott országhoz tartozó árfolyam, a hármasban megjelenő réßzvény árfolyama, a szektorhoz tartozó index --, és minden (instrumentum, narratíva) párra kiszámoltam a jelöltek és a piaci hozamok közötti korrelációt.
+Az átvizsgálás során az egyes klaszterekhez választottam néhány releváns piaci eszközt -- például egy adott országhoz tartozó árfolyam, a hármasban megjelenő részvény árfolyama, a szektorhoz tartozó index --, és minden (eszköz, narratíva) párra kiszámoltam a jelöltek és a piaci hozamok közötti korrelációt.
 Mivel ennyi összehasonlításból könnyű véletlenül is szignifikáns eredményt találni, a p-értékeket Benjamini--Hochberg-eljárással korrigáltam~\cite{benjamini1995fdr}: először az egyes párokon belül a késleltetések és jelöltek között, majd a teljes átvizsgálásra is.
-Egy párt akkor tekintettem nyertesnek, ha a legjobb narratíva-jelölt az adott késleltetésnél FDR mellett is szignifikáns volt, abszolút korrelációja meghaladta az ugyanahhoz az instrumentumhoz tartozó legjobb viszonyítási alapét, és a különbség legalább 0,05 volt.
+Egy párt akkor tekintettem nyertesnek, ha a legjobb narratíva-jelölt az adott késleltetésnél FDR mellett is szignifikáns volt, abszolút korrelációja meghaladta az ugyanahhoz az eszközhöz tartozó legjobb viszonyítási alapét, és a különbség legalább 0,05 volt.
 Ez a szabály tehát egy leíró, additív $|r|$-különbségen alapuló szűrő, nem pedig a két összefüggő korreláció különbségének formális próbája; a listára került párokat ezért utólag a korrelációk különbségére vonatkozó próbákkal is ellenőriztem.
-A döntő párokat ezután több ellenőrzésnek vetettem alá: Spearman-rangkorreláció, részleges korreláció a hírmennyiség kontrollálásával, félidős stabilitás, a 2008--09-es, illetve a 2007--10-es válságidőszak kizárása, a három legkiugróbb hét elhagyása és cirkuláris eltolásos permutációs teszt.\footnote{Forrás: \path{scripts/combo_scan/sweep\_final\_check.py}, \path{sweep\_addendum.py}, \path{sweep\_deepdive.py} és \path{sweep\_stability.py}; az eredmények: \path{output/combo_scan/final\_check.txt}, \path{addendum.txt}, \path{deepdive.txt}, \path{stability.txt}.}
+A döntő párokat ezután több ellenőrzésnek vetettem alá: Spearman-rangkorreláció, részleges korreláció a hírmennyiség kontrollálásával, félidős stabilitás, a 2008--09-es, illetve a 2007--10-es válságidőszak kizárása, a három legkiugróbb hét elhagyása és cirkuláris eltolásos permutációs teszt.
 
 \subsection{Esettanulmányok: az AIG és az OPEC narratívája}
 \label{sec:piaci-esettanulmanyok}
 
-A legerősebb összefüggést az AIG-hez kapcsolódó, 18. rangú narratíva adta: ,,AIG take charge of more than \$4 billion''.
+A legerősebb összefüggést az American International Grouphoz (AIG) kapcsolódó, 18. rangú narratíva adta: ,,AIG take charge of more than \$4 billion''.
 Heti bontásban a narratívát tartalmazó cikkek száma és az AIG részvény abszolút hozama között $r = 0{,}710$ volt ($n = 374$, $p < 10^{-50}$), míg a legjobb viszonyítási alap, az átlagos abszolút szentiment csak $r = 0{,}127$ értéket ért el.
 A rangkorreláció is hasonló képet mutatott ($\rho = 0{,}414$), és a hírmennyiség kontrollálása után is erős maradt (részleges $r = 0{,}678$); a narratíva előfordulása csak gyengén korrelált a hírek számával ($r = 0{,}218$), az ,,aznap volt-e egyáltalán hír'' jelzővel pedig gyakorlatilag nem ($r = 0{,}037$).
-Ez arra utal, hogy a jel nem egyszerűen a híráramlás mennyiségét méri.\footnote{Forrás: \path{output/combo_scan/final_check.txt}, \path{addendum.txt} és \path{deepdive.txt}. A permutációs teszt $p = 0{,}001$; a három legkiugróbb hét elhagyása után $r = 0{,}450$.}
+Ez arra utal, hogy a jel nem egyszerűen a híráramlás mennyiségét méri.
 
 Az eredmény értelmezéséhez azonban hozzátartozik, hogy a kapcsolat nagy része a válság időszakára esik.
 A minta első felében $r = 0{,}732$, a másodikban csak $0{,}133$ volt ($p = 0{,}069$).
 A 2007--10-es időszak kizárása után a heti korreláció $0{,}136$-ra esett vissza, és már nem volt szignifikáns.
 A napi bontás viszont a szigorúbb kizárás mellett is megőrizte a kapcsolatot ($r = 0{,}154$), ami arra utal, hogy a jel nem tűnik el teljesen, csak a heti aggregálásban veszít erejéből.
-Az AIG 13. és 5. rangú narratívája hasonló képet mutat, de ezek nem független felfedezések, hanem ugyanannak az AIG-válságnarratívának a változatai.\footnote{Forrás: \path{output/combo_scan/addendum.txt} és \path{stability.txt}; az AIG \#13 esetében a 2008--09 nélküli korreláció $0{,}275$ ($p < 10^{-5}$), a 2007--10 nélküli pedig $0{,}110$ ($p = 0{,}159$).}
+Az AIG 13. és 5. rangú narratívája hasonló képet mutat, de ezek nem független felfedezések, hanem ugyanannak az AIG-válságnarratívának a változatai.
 
 A stabilitás szempontjából meggyőzőbb az OPEC-narratíva (6. rang: ,,OPEC not increase supply'').
 A nyers együttható kisebb ($r = 0{,}350$), de a két félidőben közel azonos ($0{,}293$, illetve $0{,}258$), és a 2007--10-es időszak kizárása után nemhogy eltűnik, hanem erősödik ($r = 0{,}247$).
 A narratíva előfordulása csak gyengén korrelált a hírmennyiséggel ($r = 0{,}100$), és az USO ETF-en ugyanarra a narratívára hasonló eredmény adódik ($r = 0{,}317$).
-Ez a példa arra utal, hogy a módszer nemcsak válságidőszakban működik, hanem egy tartósan jelen lévő, ágazati narratívánál is.\footnote{Forrás: \path{output/combo_scan/final_check.txt} és \path{addendum.txt}; a permutációs teszt $p = 0{,}004$.}
+Ez a példa arra utal, hogy a módszer nemcsak válságidőszakban működik, hanem egy tartósan jelen lévő, ágazati narratívánál is.
 
 \subsection{A kiemelt párok és a robusztusság}
 \label{sec:piaci-rovidlista}
 
-\Aref{tab:piaci-rovidlista}. táblázat a legjobban teljesítő párokat foglalja össze. A táblázat háromféle képet mutat. Az AIG 18. narratívája a legerősebb, de a legkevésbé stabil; a 13. rangú változat ugyanennek a családnak a tagja, és a 2008--09-es időszak kizárása után is megőrzi a kapcsolatot, a szigorúbb, 2007--10-es kizárás után viszont már nem. A Fannie Mae/Freddie Mac narratíva esetében a találatarány bizonyult jobbnak, és a viszonyítási alap nagyon gyenge volt. A görög mentőcsomag 3. rangú narratívája a korábban bemutatott példa, itt a minta csak 105 hét, a viszonyítási alap pedig negatív előjelű, ezért ez az eredmény csak jelzésértékű.
+\Aref{tab:piaci-rovidlista}. táblázat a legjobban teljesítő párokat foglalja össze. A táblázat háromféle képet mutat. Az AIG 18. narratívája a legerősebb, de a legkevésbé stabil; a 13. rangú változat ugyanennek a családnak a tagja, és a 2008--09-es időszak kizárása után is megőrzi a kapcsolatot, a szigorúbb, 2007--10-es kizárás után viszont már nem. A Fannie Mae (FNMA) és a Freddie Mac (FMCC) részvényéhez kötődő narratíva esetében a találatarány bizonyult jobbnak, és a viszonyítási alap nagyon gyenge volt. A görög mentőcsomag 3. rangú narratívája a korábban bemutatott példa, itt a minta csak 105 hét, a viszonyítási alap pedig negatív előjelű, ezért ez az eredmény csak jelzésértékű.
+A táblázat baseline-értékeit abszolút értékben érdemes a narratíva-jelhez hasonlítani, mert a célváltozó a hozam nagysága; a negatív előjelű baseline (FMCC, GREK) nem hiba, hanem azt jelzi, hogy az adott eszköznél a szentiment és a volatilitás ellentétesen mozgott.
+A teljes átvizsgálás 52 eszköz és 20 narratíva 1040 párosításából indult; a szűrő és a robusztussági vizsgálatok végül 12 jelöltet hagytak meg, ezek közül a táblázat a legerősebbeket mutatja.
 
 \begin{table}[htbp]
 \centering
 \scriptsize
-\caption{A piaci összevetés kiemelt párosításai heti bontásban, $|\mathrm{log\ return}|$ célváltozóra. A táblázat a Pearson-féle $r$ értékeket, a legjobb összesített szentiment-baseline-t, a két félidő korrelációját és a 2007--10-es időszak nélküli értéket mutatja.}
+\caption{A piaci összevetés kiemelt párosításai heti bontásban, $|\mathrm{log\ return}|$ célváltozóra. A táblázat a Pearson-féle $r$ értékeket, a legjobb összesített szentiment-baseline-t, a két félidő korrelációját és a 2007--10-es időszak nélküli értéket mutatja; az ,,n.s.'' az 5\%-os szinten nem szignifikáns értéket jelöli; a többi feltüntetett korreláció 5\%-os szinten szignifikáns.}
 \label{tab:piaci-rovidlista}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth}cccc>{\raggedright\arraybackslash}p{0.15\textwidth}@{}}
 \toprule
-Pár (instrumentum $\times$ narratíva) & Jel & $r$ & Baseline $r$ & H1 / H2 & 2007--10 nélkül \\
+Pár (eszköz $\times$ narratíva) & Jel & $r$ & Baseline $r$ & H1 / H2 & 2007--10 nélkül \\
 \midrule
 AIG $\times$ \#18 & count & 0,710 & 0,127 & 0,732 / 0,133 & 0,136 (n.s.) \\
 AIG $\times$ \#13 & count & 0,675 & 0,127 & 0,684 / 0,108 & 0,110 (n.s.) \\
@@ -459,13 +480,14 @@ GREK $\times$ \#3 & count & 0,307 & $-0,165$ & 0,344 / 0,232 & 0,307 \\
 \end{table}
 
 A formális összehasonlítás a kiemelt párok eredményeit megerősítette, egyedül a görög párt nem.
-Mivel a kiválasztási szabály csak a nyers $|r|$-különbséget nézte, a párokra Williams-próbát futtattam, amely az összefüggő korrelációk különbségét vizsgálja.
-Az AIG, a CL=F, valamint a Fannie Mae és Freddie Mac párosításában az eltérés szignifikáns maradt, a GREK $\times$ \#3 esetében viszont a bootstrap nem igazolta az $|r|$-különbséget, ami összhangban van a jelzésértékű minősítéssel.\footnote{Williams-próba: az AIG $\times$ \#18 esetében $t(368) = 11{,}49$, $p < 10^{-25}$; a CL=F $\times$ \#6 esetében $t(368) = 2{,}80$, $p = 0{,}005$; a FNMA és FMCC $\times$ \#9 esetében $p < 10^{-11}$. A mozgóblokkos bootstrap (8 hetes blokkok, 4\,000 ismétlés) 95\%-os intervalluma az AIG-nál $[0{,}25; 0{,}68]$, a CL=F-nél $[0{,}02; 0{,}31]$. A próbák utólagosak, a kiválasztási torzítást nem küszöbölik ki.}
+Mivel a kiválasztási szabály csak a nyers $|r|$-különbséget nézte, a párokra Williams-próbát futtattam~\cite{williams1959}, amely az összefüggő korrelációk különbségét vizsgálja.
+Az AIG, a CL=F, valamint a Fannie Mae és Freddie Mac párosításában az eltérés szignifikáns maradt, a GREK $\times$ \#3 esetében viszont a mozgóblokkos bootstrap~\cite{kunsch1989} nem igazolta az $|r|$-különbséget, ami összhangban van a jelzésértékű minősítéssel.
 
 Az összesített szinten a narratíva-alapú találatszám egy kicsivel erősebb, mint az abszolút szentiment az SPY-n, mind heti, mind napi bontásban szorosabban korrelált a hozam nagyságával.
 Ez az előny azonban nagyrészt abból fakad, hogy a találatszám együtt mozog a hírek számával, a volumen kontrollálása után a két jel gyakorlatilag egyformán erős.
+A darabszám-alapú pároknál a normalizált találatarány is hasonló irányú, bár rendszerint gyengébb összefüggést ad (az AIG 18. esetében $r = 0{,}567$ a $0{,}710$-hez képest), ami arra utal, hogy az eredmény nem pusztán a híráramlás nagyságát követi.
 A konkrét narratívák ezzel szemben nem pusztán a híráramlást követik, az AIG 18. narratívája a volumen kiszűrése után is erős maradt -- bár a stabilitása gyenge, a magas korreláció nagy mértékben a válság időszakára esett --, és a 6. rangú OPEC-narratíva is megőrizte a kapcsolatot a hírmennyiség kontrollálása után, ráadásul a két félidőben is közel azonos volt.
-A találatarány-változás sehol nem bizonyult robusztusnak, az adott narratívához tartozó cikkek szentimentje pedig nem vert meg stabilan viszonyítási alapot.\footnote{A találatszám és a hozam nagysága közötti korreláció heti bontásban $r = 0{,}311$, napi bontásban $0{,}315$; a szentimenté $0{,}224$, illetve $0{,}141$. A találatszám és a hírvolumen között $r = 0{,}524$; a volumen kontrollálása után a részleges korreláció $0{,}203$, szemben a szentiment $0{,}174$-es értékével. Az AIG $\times$ \#18 esetében a részleges korreláció $0{,}678$. A legjobb esetek az ICE, az EWP és a NDAQ a 15. narratívával. Forrás: \path{output/combo_scan/compare_spy_weekly.txt}, \path{compare_spy_daily.txt}, \path{signal\_weekly\_series.csv}; a párokra \path{final\_check.txt} és \path{stability.txt}.}
+A találatarány-változás sehol nem bizonyult robusztusnak, az adott narratívához tartozó cikkek szentimentje pedig nem vert meg stabilan viszonyítási alapot.
 
 \subsection{A piaci összevetés korlátai}
 \label{sec:piaci-korlatok}
@@ -481,7 +503,7 @@ Nagy mennyiségű kombinációból utólag választottam ki a nyerteseket, és b
 Az eredmények értelmezésénél figyelembe kell venni a célváltozó természetét is. A vizsgált cél a $|\mathrm{log\ return}|$, azaz a hozam nagysága, nem annak előjele; a módszer tehát a figyelem és a volatilitás együttmozgását méri, nem pedig a hozam előrejelzését.
 Az AIG $\times$ \#18 erős, de instabil: a második félidőben és a szigorúbb, 2007--10-es időszak kizárása után gyengül, míg a CL=F $\times$ \#6 szerényebb, de stabilabb.
 Ez a kettősség önmagában is mutatja, hogy egyetlen kiugró együttható alapján nem érdemes általánosítani.
-Végül a vizsgálat 52 választott instrumentumra korlátozódott, a szentiment-baseline pedig szótáralapú VADER-érték, amely a pénzügyi szövegek árnyalatait csak részben ragadja meg.\footnote{Forrás: \path{output/combo_scan/final_check.txt}, \path{addendum.txt}, \path{stability.txt}; a korlátok részletesebb kifejtése: \path{doc/combo_scan_summary.md}.}
+Végül a vizsgálat 52 választott eszközre korlátozódott, a szentiment-baseline pedig szótáralapú VADER-érték, amely a pénzügyi szövegek árnyalatait csak részben ragadja meg.
 
 \section{A módszer korlátai}
 \label{sec:korlatok}
@@ -497,20 +519,21 @@ A legfontosabb tartalmi korlát a tisztán szemantikai illesztésből fakad.
 Mivel a program a mondat jelentését hasonlítja össze a narratíva vektorával, és a szereplők nevét külön nem ellenőrzi, a hasonló megfogalmazású, más szereplőkről szóló mondatok könnyen összekeveredhetnek.
 A klaszterméret szerinti rangsor tizedik helyén álló, a Procter \& Gamble negyedéves eredmény-előrejelzését leíró narratíva például olyan cikkekre is illeszkedett, amelyek a Merck, a Sun Microsystems, a Heinz, a General Mills, a HP vagy a Gap eredményeiről szóltak,
 Az egyik legjobb találat csupán annyi volt, hogy az elemzők átlagosan 83 centet várnak részvényenként.
-Ez jól mutatja, hogy az illesztést nem a vállalat, hanem a ,,negyedéves eredmény'' és az ,,elemzői várakozás'' fordulat vezérli.\footnote{Forrás: \path{output/evaluated_triplets.json}, a 10. rangú rekord; a példák a \texttt{best\_match} mezőből származnak.}
+Ez jól mutatja, hogy az illesztést nem a vállalat, hanem a ,,negyedéves eredmény'' és az ,,elemzői várakozás'' fordulat vezérli.
 
 A keveredés azonban gyakran egy-egy szakterületen belül marad, és ilyenkor ágazati szinten kifejezetten hasznos lehet.
 A Ford amerikai értékesítésének júniusi visszaesését leíró narratíva találatai szinte kivétel nélkül az autóiparban maradtak: megjelentek a Honda, a Nissan, a Toyota, a GM és a Chrysler értékesítési hírei között, sőt a ,,júniusi újautó-eladások ötéves csúcsot érhetnek el'' típusú összefoglalókban is.
 Ilyenkor a módszer nem egy konkrét vállalatot követ, hanem az ágazat egészének eseményeit és hangulatát, a név szerinti pontosság rovására az ágazati követésben robusztus.
+Egy vállalatspecifikus narratívánál ez a fajta szóródás részben elkerülhetetlen, hiszen az azonos ágazat szereplői hasonló fordulatokkal írják le ugyanazt az eseményt.
 Viszont ahogyan az előző mondat is mutatja, az irányt ez a fajta illesztés nem feltétlenül őrzi meg.
-Ugyanez a narratíva a Ford júliusi értékesítés-növekedését leíró mondatra is illeszkedett, mert a mondat szerkezete és témája hasonló.\footnote{Forrás: \path{output/evaluated_triplets.json}, a 11. rangú rekord; a példák a \texttt{headline} és a \texttt{best\_match} mezőkből származnak.}
+Ugyanez a narratíva a Ford júliusi értékesítés-növekedését leíró mondatra is illeszkedett, mert a mondat szerkezete és témája hasonló.
 Ez a jelenség részben a viszonylag alacsonyan tartott 0,50-es hasonlósági küszöb mellékhatása.
 A klaszterezés 0,65-es hasonlósági szintjénél megengedőbb beállítás több találatot, de több téves párosítást is beenged.
 A küszöb szigorítása csökkentené ugyan a keveredést, de elveszítenénk az eltérően megfogalmazott, ritkább eseteket is.
 A találatok mennyisége és pontossága közötti egyensúly megtalálása ezért külön hangolást igényelne.
 
 Hasonló keveredés figyelhető meg a görög narratívánál is, csak itt nem ágazatok, hanem országok között.
-A találatok mintegy harmadában sem a cím, sem a legjobban illeszkedő mondat nem tartalmazza Görögország nevét, itt az esetek nagy részében egy másik euróövezeti tagállam volt a téma (Spanyolország, Portugália, Ciprus, Írország, Olaszország).\footnote{Saját számítások a \path{output/evaluated_triplets.json} harmadik rekordján: az 1\,435 találatból 490 esetben sem a cím, sem a \texttt{best\_match} nem tartalmazza a Görögország/Görög szót; ezek 223 esetben említenek más euróövezeti tagállamot.}
+A találatok mintegy harmadában sem a cím, sem a legjobban illeszkedő mondat nem tartalmazza Görögország nevét, itt az esetek nagy részében egy másik euróövezeti tagállam volt a téma (Spanyolország, Portugália, Ciprus, Írország, Olaszország).
 A görög görbe ezért a szűkebb görög narratíva mellett az euróövezeti országok pénzügyi problémáinak tágabb témáját is méri.
 Ez a vizsgált kérdés szempontjából nem feltétlenül hiba, hiszen a narratívák hatása nemcsak egyetlen országra, hanem az egész régióra kiterjedhet.
 
@@ -523,21 +546,21 @@ Vállalati szintű követéshez a szereplők név szerinti egyeztetése, illetve
 
 Az önálló laboratóriumi munka során egy három szakaszból álló módszert dolgoztam ki a narratívák gazdasági szövegekből történő kinyerésére, nagy korpuszon való követésére és piaci változókkal való összevetésére.
 Az első szakaszban a Relatio SRL-alapú megoldását hasonlítottam össze LLM-alapú kinyeréssel.
-A Relatio kimenetében az ágensek jelentős része névmás vagy mutatószó volt, és a beteg mező gyakran több mondatnyi szöveget tartalmazott.
-Ezzel szemben az LLM cikkenként négy-öt tömör, konkrét entitásokat használó hármast adott.
+A Relatio kimenetében az alanyok jelentős része névmás vagy mutatószó volt, és a tárgy mező gyakran több mondatnyi szöveget tartalmazott.
+Ezzel szemben az LLM a korlátozott prompttal cikkenként négy-öt, a korlát nélkülivel átlagosan 21 tömör, konkrét entitásokat használó hármast adott, és a 100 cikkes összehasonlításban a névmási alanyok aránya gyakorlatilag nulla volt.
 Az LLM tehát a további feldolgozásra alkalmasabb narratívákat ad, míg a Relatio olcsó, offline és determinisztikus referenciaként őrzi meg értékét.
 
 A második szakaszban az LLM-mel kinyert hármasokat Sentence-BERT beágyazásokkal klasztereztem, a medoidokat narratívaként használtam, és a nagy korpuszban mondatszintű koszinusz-hasonlósággal kerestem az előfordulásaikat.
 A klaszterek nagy része egytagú maradt, a többtagúak viszont értelmezhető narratívákat adtak.
-A görög mentőcsomag narratívája mintegy 1400 cikkben jelent meg, és a heti ábrán a 2010 és 2012 közötti több hullámban felfutó, 2012 februárjában csúcsosodó, majd lecsengő mintázatot mutatta.
+A görög mentőcsomag narratívája mintegy 1400 cikkben jelent meg, és mind a darabszám, mind a normalizált mondatarány szerint a 2010 és 2012 közötti több hullámban felfutó, 2012 februárjában csúcsosodó, majd lecsengő mintázatot mutatta.
 Ez a lefutás szemre hasonlít a Shiller könyvében leírt modellhez (pontosabban több, átfedő görbéhez).
 A módszer fő korlátai a kis kinyerési minta, az egytagú klaszterek magas aránya, a rögzített küszöbök, valamint a tisztán szemantikai illesztésből fakadó név- és iránytévesztés.
 
-A harmadik szakaszban a narratívák heti előfordulását releváns piaci instrumentumok hozamával vetettem össze, viszonyítási alapként az összesített szentimenttel.
-Az eredmény narratíva- és instrumentum-specifikus: az összesített találatszám az SPY-n ugyan erősebb volt az abszolút szentimentnél, de ez az előny nagyrészt a hírmennyiségből fakadt, az AIG és az OPEC konkrét narratívája viszont a hírvolumen kontrollálása után is erős maradt.
+A harmadik szakaszban a narratívák heti előfordulását releváns piaci eszközök hozamával vetettem össze, viszonyítási alapként az összesített szentimenttel.
+Az eredmény narratíva- és eszközspecifikus: az összesített találatszám az SPY-n ugyan erősebb volt az abszolút szentimentnél, de ez az előny nagyrészt a hírmennyiségből fakadt, az AIG és az OPEC konkrét narratívája viszont a hírvolumen kontrollálása után is erős maradt.
 Az AIG 18. narratívája adta a legerősebb hatást ($r \approx 0{,}71$), de ez a kapcsolat a második félidőben és a szigorúbb, 2007--10-es időszak kizárása után gyengül.
 Az OPEC 6. narratívája szerényebb ($r \approx 0{,}35$), viszont stabilabb, és a 2007--10-es időszak kizárása után is megmarad.
-Ez megerősíti a kiinduló feltevést: a narratívák értéke nem egyetlen aggregált jelben, hanem a konkrét narratíva és instrumentum párosításában rejlik.
+Ez megerősíti a kiinduló feltevést: a narratívák értéke nem egyetlen aggregált jelben, hanem a konkrét narratíva és eszköz párosításában rejlik.
 
 A görög mentőcsomag példája azt mutatja, hogy a módszer képes egy több éven át futó narratíva fő hullámait kirajzolni, összhangban a Shiller-féle görbékkel.
 A görbe az euróövezeti mentőcsomagok témájának intenzitását méri, nem kizárólag a görög eseményekét.
@@ -554,7 +577,6 @@ A következő lépések a nagyobb mintán történő kinyerés, a küszöbök ha
 \footnotesize
 % Include all entries from references.bib even if they are not cited yet;
 % otherwise BibTeX produces an empty bibliography and LaTeX fails.
-\nocite{*}
 \bibliographystyle{huplain}
 \bibliography{references}
 \endgroup
@@ -565,9 +587,110 @@ A következő lépések a nagyobb mintán történő kinyerés, a küszöbök ha
 \section{Az LLM-alapú kinyerés rendszerpromptja}
 \label{app:prompt}
 
-Az alábbiakban szó szerint közlöm a rendszerpromptot. A szöveg a \path{src/triplet_extraction.py}\allowbreak{} fájlban található \texttt{NEWS\_SYSTEM\_INSTRUCTION} állandó tartalma. A prompt a kinyerés első lépését, majd a pénzügyi hatás szerinti szűrést írja le, és előírja a kimenet JSON-sémáját.
+Az alábbiakban szó szerint közlöm a rendszerpromptot. A szöveg a \path{src/triplet_extraction.py}\allowbreak{} fájlban található \texttt{NEWS\_SYSTEM\_INSTRUCTION\_ALL} állandó tartalma. A prompt a szöveg minden gazdaságilag releváns relációját hármasként kéri vissza, nem szab felső korlátot a kimenet hosszára, és előírja a kimenet JSON-sémáját.
 
-\begin{lstlisting}
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{5.1}{5.5}\selectfont,aboveskip=0.2em,belowskip=0.2em]
+You are an expert NLP system specializing in financial domain text analysis and Information Extraction (IE). Your task is to extract **all economically relevant** (Agent, Verb, Patient) triplets from financial news. Do not impose a fixed cap on the number of triplets: extract every distinct, materially relevant relationship that the text supports, while discarding trivial or purely background statements.
+
+### Processing Strategy (Extract All, Then Consolidate):
+
+1. **Extract All Candidate Triplets**: Identify every potential (Agent, Verb, Patient) triplet present in the text.
+2. **Deduplicate and Merge**: Eliminate exact duplicates and merge near-duplicate relationships (same Agent--Verb--Patient semantics) into a single canonical triplet.
+3. **Filter for Economic Relevance**: Keep only relationships that carry financial or economic meaning (e.g., prices, earnings, policy decisions, deals, production, investment, risk). Drop purely narrative or incidental relations that have no economic content, drop triplets whose meaning cannot be recovered from the text, and drop tautological triplets whose agent and patient are the same.
+4. **No Fixed Upper Bound**: Return as many distinct triplets as the text supports. A short article may yield two or three, a long one ten or more; do not stop at 2--5.
+
+### Normalization and Representation Rules:
+
+1. **Entity Naming**: Prefer specific named entities (organizations, countries, banks) over generic terms.
+2. **Concise yet Contextual**:
+- Keep entities (Agent, Patient) and actions (Verb) concise.
+- Include necessary modifiers, qualifiers, or context if omitting them alters the financial meaning (e.g., "interest rates" instead of "rates", "hike by 25 bps" instead of "hike").
+
+3. **Verb Normalization & Voice**:
+- **Simple Present**: Convert all verbs to their simple present tense form (e.g., "signal", "persist", "raise" instead of continuous or past forms).
+- **Active Voice**: Convert passive constructions into active voice by rearranging the entities if necessary (e.g., if the text says "rates were raised by the Fed", flip it so the Agent is "the Fed", the Verb is "raise", and the Patient is "interest rates").
+
+4. **Named Entity Substitution**:
+- Always substitute pronouns and contextual shorthand (such as "we", "the Committee", "our policy", "he", "she", or "it") with the full named entity or proper financial subject they refer to (e.g., replace "we" with "the Federal Open Market Committee", or "its benchmark rate" with "the Federal Reserve's benchmark rate").
+
+5. **Split Causes and Causations**:
+- Break down compound sentences, multiple causes, or multi-step causal chains into distinct, individual triplets before consolidating the output.
+
+6. **De-nest Subordinate Assertions & Arguments**:
+- When an assertion, claim, or argument contains an underlying financial action (e.g., *"Milton Friedman and Anna J. Schwartz argue that the Federal Reserve failed to stabilize the money supply"*), extract the direct underlying action as its own standalone triplet (e.g., `["the Federal Reserve", "fail to stabilize", "the money supply"]`) alongside any relevant meta-statement triplet.
+
+7. **Core Elements**:
+- **Agent**: The subject initiating or experiencing the action (fully resolved named entity).
+- **Verb**: The normalized simple present predicate conveying the financial action.
+- **Patient**: The target object or receiving state.
+
+### Output Format:
+- Output strictly valid JSON without any markdown code blocks, preamble, or commentary.
+- The number of triplets is determined by the text; there is no fixed maximum.
+- The JSON must follow this exact schema:
+
+{
+  "triplets": [
+    {
+      "agent": "string",
+      "verb": "string",
+      "patient": "string"
+    }
+  ]
+}
+
+### Examples:
+
+**Example 1**:
+- **Input Text**:
+  "Thank you for joining today. Milton Friedman and Anna J. Schwartz argue that the Federal Reserve's failure to stabilize the money supply turned what might have been a severe recession into a Great Depression, which severely damaged commercial banking liquidity."
+- **Output**:
+  {
+    "triplets": [
+      {
+        "agent": "the Federal Reserve",
+        "verb": "fail to stabilize",
+        "patient": "the money supply"
+      },
+      {
+        "agent": "money supply instability",
+        "verb": "turn",
+        "patient": "severe recession into Great Depression"
+      },
+      {
+        "agent": "Great Depression",
+        "verb": "damage",
+        "patient": "commercial banking liquidity"
+      }
+    ]
+  }
+
+**Example 2**:
+- **Input Text**:
+  "As we look at the economy today, the Federal Open Market Committee remains firmly committed to returning inflation to our 2 percent target, and price pressures are felt by consumers across the services sector."
+- **Output**:
+  {
+    "triplets": [
+      {
+        "agent": "the Federal Open Market Committee",
+        "verb": "remain committed to return",
+        "patient": "inflation to 2 percent target"
+      },
+      {
+        "agent": "price pressures",
+        "verb": "affect",
+        "patient": "consumers across services sector"
+      }
+    ]
+  }
+\end{lstlisting}
+
+\section{A későbbi kísérletekhez használt rendszerprompt}
+\label{app:prompt-capped}
+
+A 1000 cikkes futáshoz a promptot úgy módosítottam, hogy a könnyebb feldolgozás érdekében csak a 2--5 legrelevánsabb hármast adja vissza. A szöveg a \path{src/triplet_extraction.py}\allowbreak{} fájlban található \texttt{NEWS\_SYSTEM\_INSTRUCTION} állandó tartalma.
+
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{5.1}{5.5}\selectfont,aboveskip=0.2em,belowskip=0.2em]
 You are an expert NLP system specializing in financial domain text analysis and Information Extraction (IE). Your task is to extract the **2 to 5 most relevant** (Agent, Verb, Patient) triplets from financial news by first extracting all candidate triplets and then selecting the top 2 to 5 based on financial impact.
 
 ### Processing Strategy (Extract First, Then Filter):

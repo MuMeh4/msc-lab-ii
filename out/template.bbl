@@ -95,14 +95,24 @@
 
 \bibitem{ash2024relatio}
 Elliott Ash\bibAnd 0Germain Gauthier\bibAnd 2Philine Widmer:
-\bibNewBlock Relatio: Text semantics capture political and economic narratives.
-\bibNewBlock {\em Political Analysis}, 32. \'evf. (2024) 1. sz., 115--132.~p.
+\bibNewBlock Relatio: Text semantics capture political and economic narratives,
+  2022.
+\bibNewBlock
+\bibUrll{URL} >https://arxiv.org/abs/2108.01720>.
+
+\bibitem{reuters_financial_news_2006_2013}
+Dan Benayoun:
+\bibNewBlock Processed dataset of financial news articles from reuters
+  (2006-2013).
+\bibNewBlock
+\bibUrll{URL}
+  >https://huggingface.co/datasets/danidanou/Reuters_Financial_News>.
 
 \bibitem{benjamini1995fdr}
 Yoav Benjamini\bibAnd 1Yosef Hochberg:
-\bibNewBlock Controlling the false discovery rate: A practical and powerful
+\bibNewBlock Controlling the false discovery rate: a practical and powerful
   approach to multiple testing.
-\bibNewBlock {\em Journal of the Royal Statistical Society: Series B
+\bibNewBlock {\em Journal of the Royal statistical society: series B
   (Methodological)}, 57. \'evf. (1995) 1. sz., 289--300.~p.
 
 \bibitem{Campello2013}
@@ -111,6 +121,13 @@ Ricardo Campello\bibAnd 0Davoud Moulavi\bibAnd 2Joerg Sander:
 \bibNewBlock \bibVolume {7819.}.
 \bibNewBlock 2013.\ 04, 160--172.~p.
 \bibNewBlock ISBN 978-3-642-37455-5.
+
+\bibitem{deepseekai2026deepseekv41flashpushinglimitskv}
+DeepSeek-AI\bibEtAl .:
+\bibNewBlock Deepseek-v4.1-flash: Pushing the limits of kv cache compression,
+  2026.
+\bibNewBlock
+\bibUrll{URL} >https://arxiv.org/abs/2609.19969>.
 
 \bibitem{Dohmen2006}
 Thomas Dohmen\bibAnd 0Armin Falk\bibAnd 0David~B. Huffman\bibAnd 2Uwe Sunde:
@@ -130,10 +147,12 @@ Brian Ferrell:
 
 \bibitem{gardner2018allennlp}
 Matt Gardner\bibAnd 0Joel Grus\bibAnd 0Mark Neumann\bibAnd 0Oyvind
-  Tafjord\bibAnd 0Pradeep Dasigi\bibAnd 0Nelson~F. Liu\bibAnd 0Matthew
-  Peters\bibAnd 0Michael Schmitz\bibAnd 2Luke~S. Zettlemoyer:
-\bibNewBlock {AllenNLP}: A deep semantic natural language processing platform,
+  Tafjord\bibAnd 0Pradeep Dasigi\bibAnd 0Nelson Liu\bibAnd 0Matthew
+  Peters\bibAnd 0Michael Schmitz\bibAnd 2Luke Zettlemoyer:
+\bibNewBlock Allennlp: A deep semantic natural language processing platform,
   2018.
+\bibNewBlock
+\bibUrll{URL} >https://arxiv.org/abs/1803.07640>.
 
 \bibitem{NBERw22143}
 William~N Goetzmann\bibAnd 0Dasol Kim\bibAnd 2Robert~J Shiller:
@@ -150,13 +169,20 @@ Maarten Grootendorst:
 \bibNewBlock
 \bibUrll{URL} >https://arxiv.org/abs/2203.05794>.
 
+\bibitem{honnibal2020spacy}
+Matthew Honnibal\bibAnd 0Ines Montani\bibAnd 0Sofie Van~Landeghem\bibAnd
+  0Adriane Boyd\bibEtAl .:
+\bibNewBlock spacy: Industrial-strength natural language processing in python,
+  2020.
+
 \bibitem{hutto2014vader}
-Clayton~J. Hutto\bibAnd 1Eric Gilbert:
-\bibNewBlock {VADER}: A parsimonious rule-based model for sentiment analysis of
+C.~Hutto\bibAnd 1Eric Gilbert:
+\bibNewBlock Vader: A parsimonious rule-based model for sentiment analysis of
   social media text.
-\bibNewBlock In {\em Proceedings of the Eighth International {AAAI} Conference
-  on Weblogs and Social Media ({ICWSM})} (kon\-fe\-ren\-cia\-anyag).
-\bibNewBlock 2014, 216--225.~p.
+\bibNewBlock {\em Proceedings of the International AAAI Conference on Web and
+  Social Media}, 8. \'evf. (2014.\ May) 1. sz., 216–225.~p.
+\bibNewBlock
+\bibUrll{URL} >https://ojs.aaai.org/index.php/ICWSM/article/view/14550>.
 
 \bibitem{Kermack1927}
 William~Ogilvy Kermack\bibAnd 1A.~G. McKendrick:
@@ -167,6 +193,12 @@ William~Ogilvy Kermack\bibAnd 1A.~G. McKendrick:
 \bibNewBlock ISSN 0950-1207.
 \bibNewBlock
 \bibUrll{URL} >https://doi.org/10.1098/rspa.1927.0118>.
+
+\bibitem{kunsch1989}
+Hans~R K\"unsch:
+\bibNewBlock The jackknife and the bootstrap for general stationary
+  observations.
+\bibNewBlock {\em The annals of Statistics}, 1989., 1217--1241.~p.
 
 \bibitem{McInnes2018}
 Leland McInnes\bibAnd 0John Healy\bibAnd 2James Melville:
@@ -187,6 +219,12 @@ Fabian Pedregosa\bibAnd 0Ga\"el Varoquaux\bibAnd 0Alexandre Gramfort\bibAnd
 \bibNewBlock {\em Journal of Machine Learning Research}, 12. \'evf. (2011),
   2825--2830.~p.
 
+\bibitem{BloombergReutersDataset2015}
+Xiao~Ding Philippe~Remy:
+\bibNewBlock Financial news dataset from bloomberg and reuters.
+\bibNewBlock \url{https://github.com/philipperemy/financial-news-dataset},
+  2015.
+
 \bibitem{ProsusAI-finbert}
 {ProsusAI}:
 \bibNewBlock {ProsusAI/finbert} model.
@@ -195,12 +233,18 @@ Fabian Pedregosa\bibAnd 0Ga\"el Varoquaux\bibAnd 0Alexandre Gramfort\bibAnd
 
 \bibitem{reimers2019sbert}
 Nils Reimers\bibAnd 1Iryna Gurevych:
-\bibNewBlock Sentence-{BERT}: Sentence embeddings using siamese
-  {BERT}-networks.
-\bibNewBlock In {\em Proceedings of the 2019 Conference on Empirical Methods in
-  Natural Language Processing and the 9th International Joint Conference on
-  Natural Language Processing (EMNLP-IJCNLP)} (kon\-fe\-ren\-cia\-anyag).
-\bibNewBlock 2019, 3982--3992.~p.
+\bibNewBlock Sentence-bert: Sentence embeddings using siamese bert-networks,
+  2019.
+\bibNewBlock
+\bibUrll{URL} >https://arxiv.org/abs/1908.10084>.
+
+\bibitem{schmidt2025narratives}
+Tobias Schmidt\bibAnd 0Kai-Robin Lange\bibAnd 0Matthias Reccius\bibAnd 0Henrik
+  M\"uller\bibAnd 0Michael Roos\bibAnd 2Carsten Jentsch:
+\bibNewBlock Identifying economic narratives in large text corpora---an
+  integrated approach using large language models, 2025.
+\bibNewBlock
+\bibUrll{URL} >https://arxiv.org/abs/2506.15041>.
 
 \bibitem{all-MiniLM-L6-v2}
 {SentenceTransformers}:
@@ -223,5 +267,34 @@ Sean~J Taylor\bibAnd 1Benjamin Letham:
 \bibNewBlock Forecasting at scale.
 \bibNewBlock {\em The American Statistician}, 72. \'evf. (2018) 1. sz.,
   37--45.~p.
+
+\bibitem{wei2022finetuned}
+Jason Wei\bibAnd 0Maarten Bosma\bibAnd 0Vincent~Y. Zhao\bibAnd 0Kelvin
+  Guu\bibAnd 0Adams~Wei Yu\bibAnd 0Brian Lester\bibAnd 0Nan Du\bibAnd
+  0Andrew~M. Dai\bibAnd 2Quoc~V. Le:
+\bibNewBlock Finetuned language models are zero-shot learners.
+\bibNewBlock In {\em International Conference on Learning Representations
+  (ICLR)} (kon\-fe\-ren\-cia\-anyag).
+\bibNewBlock 2022.
+\bibNewBlock
+\bibUrll{URL} >https://arxiv.org/abs/2109.01652>.
+
+\bibitem{wei2022chain}
+Jason Wei\bibAnd 0Xuezhi Wang\bibAnd 0Dale Schuurmans\bibAnd 0Maarten
+  Bosma\bibAnd 0Brian Ichter\bibAnd 0Fei Xia\bibAnd 0Ed~H. Chi\bibAnd 0Quoc~V.
+  Le\bibAnd 2Denny Zhou:
+\bibNewBlock Chain-of-thought prompting elicits reasoning in large language
+  models.
+\bibNewBlock In {\em Advances in Neural Information Processing Systems
+  (NeurIPS)} (kon\-fe\-ren\-cia\-anyag).
+\bibNewBlock 2022.
+\bibNewBlock
+\bibUrll{URL} >https://arxiv.org/abs/2201.11903>.
+
+\bibitem{williams1959}
+Evan~J Williams:
+\bibNewBlock The comparison of regression variables.
+\bibNewBlock {\em Journal of the Royal Statistical Society: Series B
+  (Methodological)}, 21. \'evf. (1959) 2. sz., 396--399.~p.
 
 \end{thebibliography}
