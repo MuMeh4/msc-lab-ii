@@ -268,29 +268,6 @@ Sean~J Taylor\bibAnd 1Benjamin Letham:
 \bibNewBlock {\em The American Statistician}, 72. \'evf. (2018) 1. sz.,
   37--45.~p.
 
-\bibitem{wei2022finetuned}
-Jason Wei\bibAnd 0Maarten Bosma\bibAnd 0Vincent~Y. Zhao\bibAnd 0Kelvin
-  Guu\bibAnd 0Adams~Wei Yu\bibAnd 0Brian Lester\bibAnd 0Nan Du\bibAnd
-  0Andrew~M. Dai\bibAnd 2Quoc~V. Le:
-\bibNewBlock Finetuned language models are zero-shot learners.
-\bibNewBlock In {\em International Conference on Learning Representations
-  (ICLR)} (kon\-fe\-ren\-cia\-anyag).
-\bibNewBlock 2022.
-\bibNewBlock
-\bibUrll{URL} >https://arxiv.org/abs/2109.01652>.
-
-\bibitem{wei2022chain}
-Jason Wei\bibAnd 0Xuezhi Wang\bibAnd 0Dale Schuurmans\bibAnd 0Maarten
-  Bosma\bibAnd 0Brian Ichter\bibAnd 0Fei Xia\bibAnd 0Ed~H. Chi\bibAnd 0Quoc~V.
-  Le\bibAnd 2Denny Zhou:
-\bibNewBlock Chain-of-thought prompting elicits reasoning in large language
-  models.
-\bibNewBlock In {\em Advances in Neural Information Processing Systems
-  (NeurIPS)} (kon\-fe\-ren\-cia\-anyag).
-\bibNewBlock 2022.
-\bibNewBlock
-\bibUrll{URL} >https://arxiv.org/abs/2201.11903>.
-
 \bibitem{williams1959}
 Evan~J Williams:
 \bibNewBlock The comparison of regression variables.
