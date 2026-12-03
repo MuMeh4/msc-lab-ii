@@ -45,6 +45,7 @@ from src.sentiment_analysis import align_sentiment_to_trading_days
 
 SIGNAL_LABELS: dict[str, str] = {
     "triplet_count": "Aggregate triplet count",
+    "triplet_article_rate": "Aggregate matched-article rate",
     "triplet_rate": "Aggregate triplet occurrence rate",
     "triplet_rate_change": "Change in triplet occurrence rate",
     "mean_sentiment": "Mean sentiment",
@@ -93,12 +94,14 @@ def signal_label_map(
     if triplet_rank is None:
         triplet_labels = {
             "triplet_count": SIGNAL_LABELS["triplet_count"],
+            "triplet_article_rate": SIGNAL_LABELS["triplet_article_rate"],
             "triplet_rate": SIGNAL_LABELS["triplet_rate"],
             "triplet_rate_change": SIGNAL_LABELS["triplet_rate_change"],
         }
     else:
         triplet_labels = {
             "triplet_count": f"Triplet #{triplet_rank} matched articles",
+            "triplet_article_rate": f"Triplet #{triplet_rank} matched-article rate",
             "triplet_rate": f"Triplet #{triplet_rank} occurrence rate",
             "triplet_rate_change": f"Change in Triplet #{triplet_rank} occurrence rate",
         }
@@ -276,10 +279,12 @@ def build_daily_signal_frame(
     Build the aggregate daily news signals on the market trading calendar.
 
     Triplet count uses every evaluated match (or only entity-confirmed matches
-    when ``use_confirmed_only``). The occurrence rate is matched sentences summed
-    across groups divided by the shared daily evaluated-sentence total. It can
-    exceed 1 because each sentence is counted once per triplet group. It requires
-    ``daily_sentence_totals`` on the evaluated records.
+    when ``use_confirmed_only``). The article rate is the number of matched
+    articles divided by the shared daily evaluated-article total. It requires
+    ``daily_article_totals`` on the evaluated records. The sentence-level
+    occurrence rate is matched sentences summed across groups divided by the
+    shared daily evaluated-sentence total; it can exceed 1 because each sentence
+    is counted once per triplet group and requires ``daily_sentence_totals``.
 
     ``triplet_rate_change`` is the first difference of the daily occurrence rate
     (``rate_t - rate_{t-1}``); the first trading day is NaN.
@@ -313,16 +318,42 @@ def build_daily_signal_frame(
 
     all_matches: list[dict[str, Any]] = []
     rate_records: list[dict[str, Any]] = []
+    article_total_records: list[dict[str, Any]] = []
     for item in selected_items:
         all_matches.extend(item.get("matches", []))
         if item.get("daily_sentence_totals"):
             rate_records.append(item)
+        if item.get("daily_article_totals"):
+            article_total_records.append(item)
 
     count_series = align_triplet_counts_to_trading_days(
         all_matches,
         trading_index,
         use_confirmed_only=use_confirmed_only,
     ).reindex(trading_index)
+
+    if article_total_records:
+        shared_article_totals = article_total_records[0]["daily_article_totals"]
+        for other in article_total_records[1:]:
+            if dict(other["daily_article_totals"]) != dict(shared_article_totals):
+                print(
+                    "Warning: evaluated triplets have different daily article totals; "
+                    "using the first record's totals for the aggregate article rate."
+                )
+                break
+        article_totals = _align_sentence_totals_to_trading_days(
+            shared_article_totals, trading_index
+        )
+        article_rate_series = count_series.div(
+            article_totals.where(article_totals > 0)
+        ).fillna(0.0)
+    else:
+        article_totals = pd.Series(0.0, index=trading_index, dtype=float)
+        article_rate_series = pd.Series(np.nan, index=trading_index, dtype=float)
+        print(
+            "Warning: evaluated triplets have no 'daily_article_totals'; "
+            "the matched-article rate is unavailable."
+        )
 
     if rate_records:
         shared_totals = rate_records[0]["daily_sentence_totals"]
@@ -388,6 +419,7 @@ def build_daily_signal_frame(
 
     columns: dict[str, Any] = {
         "triplet_count": count_series.astype(float),
+        "triplet_article_rate": article_rate_series.astype(float),
         "triplet_rate": rate_series.astype(float),
         "triplet_rate_change": rate_series.astype(float).diff(),
         "mean_sentiment": mean_sentiment,
@@ -397,6 +429,7 @@ def build_daily_signal_frame(
         columns[TRIPLET_SENTIMENT_SIGNAL] = triplet_sentiment.astype(float)
     columns["news_volume"] = news_volume
     # Internal denominators, used to build weighted period aggregates.
+    columns["_article_total"] = article_totals.astype(float)
     columns["_sentence_total"] = sentence_totals.astype(float)
     if triplet_sentiment_sum is not None and triplet_sentiment_n is not None:
         columns["_triplet_sentiment_sum"] = triplet_sentiment_sum.astype(float)
@@ -417,6 +450,9 @@ def aggregate_signal_frame(
     Aggregate the daily signal frame to weekly or monthly periods.
 
     - ``triplet_count`` and ``news_volume``: period sums.
+    - ``triplet_article_rate``: matched articles are summed and divided by the
+      summed evaluated-article denominator, so the period rate is properly
+      weighted.
     - ``triplet_rate``: matched sentences are summed and divided by the summed
       evaluated-sentence denominator, so the period rate is properly weighted.
     - ``triplet_rate_change``: period-over-period difference of the aggregated
@@ -426,15 +462,20 @@ def aggregate_signal_frame(
     - ``triplet_sentiment``: article-weighted period mean over the matched
       articles of the selected triplet; periods without a match stay NaN.
 
-    Internal denominator columns (``_sentence_total``, ``_triplet_sentiment_*``)
-    are consumed here and dropped from the output.
+    Internal denominator columns (``_article_total``, ``_sentence_total``,
+    ``_triplet_sentiment_*``) are consumed here and dropped from the output.
     """
     aggregation = validate_aggregation(aggregation)
     rule = AGGREGATIONS[aggregation]
     if rule is None:
         internal = [
             column
-            for column in ("_sentence_total", "_triplet_sentiment_sum", "_triplet_sentiment_n")
+            for column in (
+                "_article_total",
+                "_sentence_total",
+                "_triplet_sentiment_sum",
+                "_triplet_sentiment_n",
+            )
             if column in daily_frame.columns
         ]
         return daily_frame.drop(columns=internal, errors="ignore").copy()
@@ -444,6 +485,13 @@ def aggregate_signal_frame(
 
     result = pd.DataFrame(index=grouped.size().index)
     result["triplet_count"] = grouped["triplet_count"].sum(min_count=1)
+    if "_article_total" in daily_frame.columns:
+        article_denominator = grouped["_article_total"].sum(min_count=1)
+        result["triplet_article_rate"] = result["triplet_count"].div(
+            article_denominator.where(article_denominator > 0)
+        )
+    else:
+        result["triplet_article_rate"] = np.nan
     result["news_volume"] = grouped["news_volume"].sum(min_count=1)
 
     numerator = (
@@ -478,6 +526,7 @@ def aggregate_signal_frame(
 
     columns = [
         "triplet_count",
+        "triplet_article_rate",
         "triplet_rate",
         "triplet_rate_change",
         "mean_sentiment",

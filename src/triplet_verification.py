@@ -337,6 +337,7 @@ def check_triplet_on_random_articles(
     matches = []
     rejected_matches = []
     daily_sentence_totals: dict[str, int] = {}
+    daily_article_totals: dict[str, int] = {}
 
     for idx, row in sampled_df.iterrows():
         article_text = row.get("Article")
@@ -359,6 +360,7 @@ def check_triplet_on_random_articles(
             daily_sentence_totals[date_key] = (
                 daily_sentence_totals.get(date_key, 0) + int(res.get("num_chunks", 0))
             )
+            daily_article_totals[date_key] = daily_article_totals.get(date_key, 0) + 1
 
         if res["found"]:
             found_articles += 1
@@ -414,6 +416,7 @@ def check_triplet_on_random_articles(
         "found_articles": found_articles,
         "matches": matches,
         "daily_sentence_totals": daily_sentence_totals,
+        "daily_article_totals": daily_article_totals,
     }
     if entity_check:
         result["rejected_matches"] = rejected_matches
@@ -472,6 +475,8 @@ def evaluate_triplets_on_articles_batch(
     total_valid_articles = 0
     # Calendar date -> number of evaluated sentence chunks across all sampled articles.
     daily_sentence_totals: dict[str, int] = {}
+    # Calendar date -> number of evaluated articles across all sampled articles.
+    daily_article_totals: dict[str, int] = {}
 
     # Stream articles in chunks to prevent memory explosion
     num_chunks = int(np.ceil(n_samples / article_chunk_size))
@@ -502,6 +507,7 @@ def evaluate_triplets_on_articles_batch(
                 daily_sentence_totals[date_key] = (
                     daily_sentence_totals.get(date_key, 0) + len(windows)
                 )
+                daily_article_totals[date_key] = daily_article_totals.get(date_key, 0) + 1
             article_spans.append((idx, row.get("Headline", "N/A"), date_value, s_idx, e_idx))
 
         if not chunk_sentences:
@@ -572,6 +578,7 @@ def evaluate_triplets_on_articles_batch(
                 "found_articles": len(matches),
                 "matches": matches,
                 "daily_sentence_totals": daily_sentence_totals,
+                "daily_article_totals": daily_article_totals,
             }
         )
         if entity_check:

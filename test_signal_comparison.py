@@ -47,6 +47,7 @@ def _sentiment_frame(dates: pd.DatetimeIndex) -> pd.DataFrame:
 
 def _evaluated_records(dates: pd.DatetimeIndex) -> list:
     totals = {date.strftime("%Y-%m-%d"): 100 for date in dates}
+    article_totals = {date.strftime("%Y-%m-%d"): 10 for date in dates}
     first = dates[0]
     second = dates[1]
     return [
@@ -66,6 +67,7 @@ def _evaluated_records(dates: pd.DatetimeIndex) -> list:
                 },
             ],
             "daily_sentence_totals": totals,
+            "daily_article_totals": article_totals,
         },
         {
             "rank": 2,
@@ -78,6 +80,7 @@ def _evaluated_records(dates: pd.DatetimeIndex) -> list:
                 }
             ],
             "daily_sentence_totals": totals,
+            "daily_article_totals": article_totals,
         },
     ]
 
@@ -93,6 +96,10 @@ def test_build_daily_signal_frame_counts_rates_and_masks():
     assert frame.loc[dates[0], "triplet_count"] == 2
     assert frame.loc[dates[1], "triplet_count"] == 1
     assert frame.loc[dates[2], "triplet_count"] == 0
+
+    # Two matched articles / 10 evaluated articles = 0.2 on day one.
+    assert np.isclose(frame.loc[dates[0], "triplet_article_rate"], 0.2)
+    assert np.isclose(frame.loc[dates[1], "triplet_article_rate"], 0.1)
 
     # (2 + 3) matched sentences / 100 evaluated sentences = 0.05 on day one.
     assert np.isclose(frame.loc[dates[0], "triplet_rate"], 0.05)
@@ -153,9 +160,10 @@ def test_run_signal_correlation_comparison_outputs(tmp_path):
     assert len(lag_df) == len(SIGNAL_LABELS) * 3 * 5
 
     daily = pd.read_csv(result["signal_path"])
-    assert list(daily.columns[:7]) == [
+    assert list(daily.columns[:8]) == [
         "date",
         "triplet_count",
+        "triplet_article_rate",
         "triplet_rate",
         "triplet_rate_change",
         "mean_sentiment",
@@ -270,9 +278,10 @@ def test_run_signal_correlation_comparison_weekly_outputs(tmp_path):
 
     weekly = pd.read_csv(result["signal_path"])
     assert len(weekly) <= len(dates) // 4
-    assert list(weekly.columns[:7]) == [
+    assert list(weekly.columns[:8]) == [
         "date",
         "triplet_count",
+        "triplet_article_rate",
         "triplet_rate",
         "triplet_rate_change",
         "mean_sentiment",

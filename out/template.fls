@@ -213,11 +213,11 @@ INPUT /usr/share/texmf-dist/fonts/vf/adobe/times/ptmr8t.vf
 INPUT /usr/share/texmf-dist/fonts/tfm/adobe/times/ptmr8r.tfm
 INPUT /usr/share/texmf-dist/fonts/vf/adobe/times/ptmri8t.vf
 INPUT /usr/share/texmf-dist/fonts/tfm/adobe/times/ptmri8r.tfm
-INPUT ./figs/narrative_greece_bailout_combined_weekly.pdf
-INPUT ./figs/narrative_greece_bailout_combined_weekly.pdf
-INPUT ./figs/narrative_greece_bailout_combined_weekly.pdf
-INPUT ./figs/narrative_greece_bailout_combined_weekly.pdf
-INPUT ./figs/narrative_greece_bailout_combined_weekly.pdf
+INPUT ./figs/narrative_greece_bailout_combined_weekly_article_rate.pdf
+INPUT ./figs/narrative_greece_bailout_combined_weekly_article_rate.pdf
+INPUT ./figs/narrative_greece_bailout_combined_weekly_article_rate.pdf
+INPUT ./figs/narrative_greece_bailout_combined_weekly_article_rate.pdf
+INPUT ./figs/narrative_greece_bailout_combined_weekly_article_rate.pdf
 INPUT /usr/share/texmf-dist/fonts/tfm/adobe/times/ptmr8t.tfm
 INPUT /home/zeleim/Documents/9felev/onlab/out/template.bbl
 INPUT /home/zeleim/Documents/9felev/onlab/out/template.bbl

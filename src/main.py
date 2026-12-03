@@ -895,6 +895,10 @@ def save_evaluation_results(
             str(day): int(total)
             for day, total in (res.get("daily_sentence_totals") or {}).items()
         }
+        daily_article_totals = {
+            str(day): int(total)
+            for day, total in (res.get("daily_article_totals") or {}).items()
+        }
 
         record = {
             "rank": rank,
@@ -907,6 +911,7 @@ def save_evaluation_results(
             "found_articles": int(res["found_articles"]),
             "occurrence_rate": float(res["found_articles"] / max(1, res["checked_articles"])),
             "daily_sentence_totals": daily_sentence_totals,
+            "daily_article_totals": daily_article_totals,
             "matches": clean_matches,
         }
         if "rejected_matches" in res:
